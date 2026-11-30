@@ -1,12 +1,11 @@
 import type { MetadataRoute } from "next";
 import { caseStudySlugs } from "@/lib/case-studies";
 import { cvVariantSlugs } from "@/lib/cv";
-import { CONTENT_DATE } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { writingSlugs } from "@/lib/writing";
 
-const lastModified = new Date(`${CONTENT_DATE}T00:00:00-06:00`);
-
+// No global lastModified stamp: per-item publication dates live on Writing
+// pages; case studies and CVs do not carry verified modification dates.
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     "",
@@ -29,8 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
 
     return [
-      { url: enUrl, lastModified, alternates },
-      { url: esUrl, lastModified, alternates },
+      { url: enUrl, alternates },
+      { url: esUrl, alternates },
     ];
   });
 }

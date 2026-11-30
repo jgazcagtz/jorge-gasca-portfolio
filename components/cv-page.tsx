@@ -137,10 +137,10 @@ export function CvHubPage({ locale }: { locale: Locale }) {
           tone="inverse"
         />
         <div className={styles.sharedStats}>
-          <div><strong>4</strong><span>{locale === "en" ? "verified experience chapters" : "etapas de experiencia verificadas"}</span></div>
+          <div><strong>4</strong><span>{locale === "en" ? "experience chapters" : "etapas de experiencia"}</span></div>
           <div><strong>8</strong><span>{locale === "en" ? "product builds" : "productos construidos"}</span></div>
-          <div><strong>{cvSkillGroupsCount()}</strong><span>{locale === "en" ? "complete skill groups" : "grupos completos de habilidades"}</span></div>
-          <div><strong>3</strong><span>{locale === "en" ? "working languages" : "idiomas de trabajo"}</span></div>
+          <div><strong>{cvSkillGroupsCount()}</strong><span>{locale === "en" ? "skill groups" : "grupos de habilidades"}</span></div>
+          <div><strong>3</strong><span>{locale === "en" ? "languages" : "idiomas"}</span></div>
         </div>
       </section>
     </main>

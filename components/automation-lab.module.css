@@ -15,10 +15,11 @@
 }
 
 .recruiterStrip p,
-.graphHeader p,
 .caseHeading p,
 .detailGrid p,
 .detailGrid li,
+.nodeDetail p,
+.graphHint,
 .note {
   margin: 0;
   color: var(--text-muted);
@@ -31,11 +32,11 @@
 }
 
 .sectionMeta,
-.graphHeader span,
 .graphNode span,
 .caseHeading span,
 .detailGrid section > span,
-.systemTab span {
+.systemTab span,
+.nodeDetail > span {
   font-size: 0.66rem;
   font-weight: 760;
   letter-spacing: 0.08em;
@@ -74,28 +75,41 @@
   opacity: 0.34;
 }
 
-.graphHeader {
+.graphToolbar {
   position: relative;
   z-index: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(280px, 0.78fr);
-  gap: 22px;
-  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.graphHeader h3,
-.caseHeading h3 {
-  margin: 0;
-  font-family: var(--font-display), Georgia, serif;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-wrap: balance;
+.graphHint {
+  max-width: 640px;
+  font-size: 0.78rem;
 }
 
-.graphHeader h3 {
-  margin-top: 12px;
-  font-size: clamp(2.8rem, 4rem, 4.6rem);
-  line-height: 0.92;
+.motionToggle {
+  padding: 9px 14px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--canvas) 82%, transparent);
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.66rem;
+  font-weight: 760;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    background var(--motion-fast) ease,
+    border-color var(--motion-fast) ease;
+}
+
+.motionToggle:hover,
+.motionToggle:focus-visible,
+.motionToggle[aria-pressed="true"] {
+  border-color: var(--tone);
+  background: color-mix(in srgb, var(--surface-raised) 86%, var(--tone) 8%);
 }
 
 .graphStage {
@@ -179,11 +193,31 @@
   opacity: 0.78;
 }
 
-.graphNode[data-active="true"],
+/* Membership of the current system (data-active) stays quieter than the
+   node the person is inspecting (aria-pressed). */
+.graphNode[data-active="true"] {
+  border-color: color-mix(in srgb, var(--tone) 62%, var(--border-strong));
+  background: color-mix(in srgb, var(--surface-raised) 94%, var(--tone) 6%);
+}
+
+.graphNode[data-active="true"]::after {
+  background: var(--tone);
+  opacity: 1;
+}
+
+.graphNode[aria-pressed="true"] {
+  border-color: var(--tone);
+  background: color-mix(in srgb, var(--surface-raised) 88%, var(--tone) 12%);
+  box-shadow: 0 16px 44px color-mix(in srgb, var(--tone) 18%, transparent);
+}
+
+.graphNode[aria-pressed="true"]::after {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 26%, transparent);
+}
+
 .graphNode:hover,
 .graphNode:focus-visible {
   border-color: var(--tone);
-  background: color-mix(in srgb, var(--surface-raised) 96%, var(--tone) 4%);
   box-shadow: 0 16px 44px color-mix(in srgb, var(--tone) 16%, transparent);
   transform: translate(-50%, -50%) translateY(-4px);
 }
@@ -206,6 +240,64 @@
 
 .graphNode[data-lane="ops"] {
   --node-tone: var(--accent-cyan);
+}
+
+.nodeDetail {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--surface-raised) 74%, transparent);
+}
+
+.nodeDetail > span {
+  color: var(--text-muted);
+}
+
+.nodeDetail[data-lane="intake"] {
+  border-left: 3px solid var(--accent-blue);
+}
+
+.nodeDetail[data-lane="data"] {
+  border-left: 3px solid var(--accent-lime);
+}
+
+.nodeDetail[data-lane="ai"] {
+  border-left: 3px solid var(--accent-violet);
+}
+
+.nodeDetail[data-lane="action"] {
+  border-left: 3px solid var(--accent-coral);
+}
+
+.nodeDetail[data-lane="ops"] {
+  border-left: 3px solid var(--accent-cyan);
+}
+
+.nodeDetailTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.nodeDetailTitle strong {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 420;
+  letter-spacing: 0;
+}
+
+.nodeDetailTitle span {
+  font-size: 0.66rem;
+  font-weight: 760;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.nodeDetailMeta {
+  font-size: 0.74rem;
 }
 
 .systemTabs {
@@ -264,6 +356,11 @@
 }
 
 .caseHeading h3 {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-wrap: balance;
   font-size: clamp(2.4rem, 3.4rem, 3.8rem);
   line-height: 0.94;
 }
@@ -317,19 +414,27 @@
   --tone: var(--accent-cyan);
 }
 
+/* Every indefinite animation is gated behind the graph being on screen and
+   can be frozen with the motion toggle. Reduced motion keeps them off. */
 @media (prefers-reduced-motion: no-preference) {
-  .graphShell::before {
+  .graphShell[data-inview="true"]::before {
     animation: drift-grid 18s linear infinite;
   }
 
-  .activeLink {
+  .graphShell[data-inview="true"] .activeLink {
     animation: dash-flow 3.8s linear infinite;
     animation-delay: var(--link-delay, 0ms);
   }
 
-  .graphNode[data-active="true"]::after {
+  .graphShell[data-inview="true"] .graphNode[data-active="true"]::after {
     animation: node-pulse 1.8s ease-in-out infinite;
     animation-delay: var(--node-delay, 0ms);
+  }
+
+  .graphShell[data-paused="true"]::before,
+  .graphShell[data-paused="true"] .activeLink,
+  .graphShell[data-paused="true"] .graphNode[data-active="true"]::after {
+    animation-play-state: paused;
   }
 }
 
@@ -358,28 +463,11 @@
   }
 }
 
+/* The percentage-positioned canvas only holds up on wide screens; below
+   1120px the same nodes render as an ordered list so nothing overlaps. */
 @media (max-width: 1120px) {
-  .graphStage {
-    height: 700px;
-    min-height: 700px;
-  }
-
-  .graphNode {
-    width: 150px;
-  }
-}
-
-@media (max-width: 900px) {
-  .recruiterStrip,
-  .graphHeader,
-  .caseStudy,
-  .detailGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .detailGrid section:nth-child(2),
-  .detailGrid section:nth-child(5) {
-    grid-column: auto;
+  .systemTabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .graphStage {
@@ -406,7 +494,6 @@
     transform: none;
   }
 
-  .graphNode[data-active="true"],
   .graphNode:hover,
   .graphNode:focus-visible {
     transform: translateX(4px);
@@ -416,9 +503,18 @@
     top: 50%;
     transform: translateY(-50%);
   }
+}
 
-  .systemTabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 900px) {
+  .recruiterStrip,
+  .caseStudy,
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .detailGrid section:nth-child(2),
+  .detailGrid section:nth-child(5) {
+    grid-column: auto;
   }
 }
 
@@ -429,11 +525,11 @@
 
   .recruiterStrip,
   .graphShell,
-  .detailGrid section {
+  .detailGrid section,
+  .nodeDetail {
     padding: 15px;
   }
 
-  .graphHeader h3,
   .caseHeading h3 {
     font-size: 2.35rem;
   }

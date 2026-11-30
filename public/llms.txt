@@ -12,7 +12,7 @@ Jorge Gasca is a bilingual Product Specialist, hands-on product builder, and sal
 
 ## Curriculum vitae
 
-Jorge publishes four role-focused CVs in English and Spanish. Every version uses the same verified employment history, complete skills inventory, credentials, languages, and product evidence. The suggested titles describe role fit and are not represented as past employment.
+Jorge publishes four role-focused CVs in English and Spanish. Every version uses the same employment history, skills inventory, credentials, languages, and selected product evidence. The suggested titles describe role fit and are not represented as past employment.
 
 - English CV hub: https://jgasca.io/cv
 - Spanish CV hub: https://jgasca.io/es/cv
@@ -40,6 +40,15 @@ The HTML CV pages are canonical and indexable. Downloadable PDFs are provided fo
 - PizzaGo: live pickup-ordering product with a public demo store; private source.
 
 Each case study states Jorge's ownership, the current product stage, what can be seen publicly, and what remains limited. Public media uses public or synthetic content and excludes customer and account data.
+
+## Writing
+
+Short notes on product delivery, GTM systems, and AI automation. The verified label is scoped per case: each case study states what was checked and what stays outside the claim.
+
+- English writing hub: https://jgasca.io/writing
+- Spanish writing hub: https://jgasca.io/es/writing
+- What verified means when I ship an automation (English): https://jgasca.io/writing/what-verified-means
+- Qué significa verificado cuando entrego una automatización (Spanish): https://jgasca.io/es/writing/what-verified-means
 
 ## Marblism partnership
 

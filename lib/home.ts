@@ -57,7 +57,11 @@ export type HomeCopy = {
     eyebrow: string;
     title: string;
     intro: string;
-    steps: Array<{ title: string; body: string }>;
+    steps: Array<{
+      title: string;
+      body: string;
+      capabilities: { title: string; items: string[] };
+    }>;
   };
   experience: {
     eyebrow: string;
@@ -65,11 +69,6 @@ export type HomeCopy = {
     intro: string;
     items: Array<{ period: string; title: string; body: string }>;
     cta: string;
-  };
-  skills: {
-    eyebrow: string;
-    title: string;
-    groups: Array<{ title: string; items: string[] }>;
   };
   partner: {
     label: string;
@@ -118,7 +117,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       eyebrow: "Product systems · Sales automation · Delivery / Mexico City",
       headline: "I make complex product systems easier to understand, use, and ship.",
       summary:
-        "I connect customer insight, product UX, CRM and AI automation, and hands-on delivery—from the first useful workflow to a verified release.",
+        "I connect customer insight, product UX, CRM and AI automation, and hands-on delivery—from the first useful workflow to a release you can check.",
       availability:
         "Open to roles in GTM systems, AI automation, and product, plus selected client work across SaaS, CRM, and AI workflows.",
       languages: "Spanish and English",
@@ -173,18 +172,34 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         {
           title: "Discover",
           body: "I listen to the customer, watch the workflow, and identify the moment progress stops or confidence drops.",
+          capabilities: {
+            title: "Customer context",
+            items: ["Customer discovery", "Journey mapping", "Onboarding", "Documentation"],
+          },
         },
         {
           title: "Design",
           body: "I turn the desired outcome into a sequence the customer and the team can both understand.",
+          capabilities: {
+            title: "Product UX and QA",
+            items: ["Responsive UX", "Prototyping", "Accessibility", "Behavioral QA"],
+          },
         },
         {
           title: "Automate",
           body: "I connect the interface, CRM, automation, and APIs needed to make the journey work end to end.",
+          capabilities: {
+            title: "Sales and CRM workflows",
+            items: ["Apollo.io", "HubSpot", "Zapier / Make", "Webhooks"],
+          },
         },
         {
           title: "Verify",
           body: "I check desktop and mobile behavior, document what is still limited, and improve the flow from what I observe.",
+          capabilities: {
+            title: "Web and API quality",
+            items: ["Release verification", "REST APIs", "React / Next.js", "Vercel"],
+          },
         },
       ],
     },
@@ -212,28 +227,6 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       ],
       cta: "Explore role-focused CVs",
     },
-    skills: {
-      eyebrow: "Skills",
-      title: "What I bring to a team.",
-      groups: [
-        {
-          title: "Customer enablement",
-          items: ["Onboarding", "Journey mapping", "Enablement", "Documentation", "Customer discovery"],
-        },
-        {
-          title: "Sales automation & CRM",
-          items: ["Apollo.io", "HubSpot", "Salesforce", "Zapier / Make", "Webhooks"],
-        },
-        {
-          title: "Product UX & QA",
-          items: ["Responsive UX", "Accessibility", "Behavioral QA", "Prototyping", "Release verification"],
-        },
-        {
-          title: "Web & API delivery",
-          items: ["TypeScript / JavaScript", "React / Next.js", "Firebase / Supabase", "Vercel", "REST APIs"],
-        },
-      ],
-    },
     partner: {
       label: "Marblism partner",
       body:
@@ -259,7 +252,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         },
         {
           question: "What does the portfolio evidence show?",
-          answer: "Seven shipped products with clear ownership, verified results, and honest limitations. Each case study separates what shipped, what it changed, and what stayed hard, with privacy-reviewed desktop, mobile, and walkthrough media."
+          answer: "Seven products with clear ownership and honest limitations. Each case study labels its stage (live MVP, live pilot, simulated POC), separates what shipped from what it changed, and states which checks were verified and what stayed hard, with privacy-reviewed desktop, mobile, and walkthrough media."
         },
         {
           question: "Where can I see role-focused CVs?",
@@ -302,7 +295,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       eyebrow: "Sistemas de producto · Automatización de ventas · Entrega / Ciudad de México",
       headline: "Convierto sistemas de producto complejos en experiencias claras, útiles y listas para operar.",
       summary:
-        "Conecto conocimiento del cliente, UX de producto, CRM y automatización con IA, y entrega práctica: del primer flujo útil a una versión verificada.",
+        "Conecto conocimiento del cliente, UX de producto, CRM y automatización con IA, y entrega práctica: del primer flujo útil a una versión que se puede comprobar.",
       availability:
         "Estoy abierto a puestos de sistemas GTM, automatización con IA y producto, además de proyectos seleccionados de SaaS, CRM y flujos con IA.",
       languages: "Español e inglés",
@@ -357,18 +350,34 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         {
           title: "Descubrir",
           body: "Escucho al cliente, observo el flujo y ubico el momento en que se detiene el avance o aparecen dudas.",
+          capabilities: {
+            title: "Contexto del cliente",
+            items: ["Descubrimiento", "Diseño de recorridos", "Onboarding", "Documentación"],
+          },
         },
         {
           title: "Diseñar",
           body: "Convierto el resultado esperado en una secuencia clara para el cliente y para el equipo.",
+          capabilities: {
+            title: "UX de producto y QA",
+            items: ["UX responsive", "Prototipado", "Accesibilidad", "QA de comportamiento"],
+          },
         },
         {
           title: "Automatizar",
           body: "Conecto la interfaz, el CRM, las automatizaciones y las APIs necesarias para completar el recorrido.",
+          capabilities: {
+            title: "Flujos de ventas y CRM",
+            items: ["Apollo.io", "HubSpot", "Zapier / Make", "Webhooks"],
+          },
         },
         {
           title: "Verificar",
           body: "Reviso el comportamiento en desktop y móvil, documento los límites y ajusto el flujo según lo que encuentro.",
+          capabilities: {
+            title: "Calidad web y de APIs",
+            items: ["Verificación de releases", "APIs REST", "React / Next.js", "Vercel"],
+          },
         },
       ],
     },
@@ -396,28 +405,6 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       ],
       cta: "Explorar CVs por tipo de puesto",
     },
-    skills: {
-      eyebrow: "Habilidades",
-      title: "Lo que aporto a un equipo.",
-      groups: [
-        {
-          title: "Habilitación de clientes",
-          items: ["Diseño de recorridos", "Habilitación", "Documentación", "Descubrimiento", "Claridad de flujos"],
-        },
-        {
-          title: "Automatización de ventas y CRM",
-          items: ["Apollo.io", "HubSpot", "Salesforce", "Zapier / Make", "Webhooks"],
-        },
-        {
-          title: "UX de producto y QA",
-          items: ["UX responsive", "Accesibilidad", "QA de comportamiento", "Prototipado", "Verificación de releases"],
-        },
-        {
-          title: "Entrega web y APIs",
-          items: ["TypeScript / JavaScript", "React / Next.js", "Firebase / Supabase", "Vercel", "APIs REST"],
-        },
-      ],
-    },
     partner: {
       label: "Partner de Marblism",
       body:
@@ -443,7 +430,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         },
         {
           question: "¿Qué muestra la evidencia del portafolio?",
-          answer: "Siete productos entregados con responsabilidad clara, resultados verificados y limitaciones honestas. Cada caso distingue qué se lanzó, qué cambió y qué siguió difícil, con medios revisados en privacidad."
+          answer: "Siete productos con responsabilidad clara y límites honestos. Cada caso etiqueta su etapa (MVP en vivo, piloto en vivo, POC simulado), distingue qué se lanzó de qué cambió, y señala qué revisiones quedaron verificadas y qué siguió difícil, con medios revisados en privacidad."
         },
         {
           question: "¿Dónde puedo ver los CVs por tipo de puesto?",

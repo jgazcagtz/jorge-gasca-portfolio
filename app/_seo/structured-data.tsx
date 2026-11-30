@@ -12,10 +12,12 @@ import {
   type CvVariant,
 } from "@/lib/cv";
 import { homeCopy } from "@/lib/home";
+import { HOME_TITLES } from "@/lib/seo";
 import {
-  CONTENT_DATE_ISO,
-  HOME_TITLES,
-} from "@/lib/seo";
+  writingHubPath,
+  writingPostPath,
+  type WritingPost,
+} from "@/lib/writing";
 import {
   absoluteUrl,
   CONTACT,
@@ -101,17 +103,11 @@ export function homeStructuredData(locale: Locale) {
         name: HOME_TITLES[locale],
         description: homeCopy[locale].hero.summary,
         inLanguage: locale,
-        dateCreated: CONTENT_DATE_ISO,
-        dateModified: CONTENT_DATE_ISO,
         mainEntity: { "@id": PERSON_ID },
         isPartOf: { "@id": WEBSITE_ID },
         hasPart: caseStudies.map((study) => ({
           "@id": `${absoluteUrl(localePath(locale, `/work/${study.slug}`))}#case-study`,
         })),
-        speakable: {
-          "@type": "SpeakableSpecification",
-          cssSelector: ["h1", ".heroSummary"],
-        },
       },
       personNode(locale),
       {
@@ -123,24 +119,20 @@ export function homeStructuredData(locale: Locale) {
         author: { "@id": PERSON_ID },
         publisher: { "@id": PERSON_ID },
       },
-      ...(locale === "en"
-        ? [
-            {
-              "@type": "FAQPage",
-              "@id": `${pageUrl}#faq`,
-              url: pageUrl,
-              inLanguage: locale,
-              mainEntity: homeCopy[locale].faq.items.map((item) => ({
-                "@type": "Question",
-                name: item.question,
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: item.answer,
-                },
-              })),
-            },
-          ]
-        : []),
+      {
+        "@type": "FAQPage",
+        "@id": `${pageUrl}#faq`,
+        url: pageUrl,
+        inLanguage: locale,
+        mainEntity: homeCopy[locale].faq.items.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
+      },
     ],
   };
 }
@@ -166,8 +158,6 @@ export function caseStudyStructuredData(
         abstract: copy.summary,
         creditText: copy.ownership,
         inLanguage: locale,
-        dateCreated: CONTENT_DATE_ISO,
-        dateModified: CONTENT_DATE_ISO,
         image: absoluteUrl(study.media.desktop.src),
         author: { "@id": PERSON_ID },
         creator: { "@id": PERSON_ID },
@@ -225,7 +215,6 @@ export function cvHubStructuredData(locale: Locale) {
         name: locale === "en" ? "Jorge Gasca CV collection" : "Colección de CV de Jorge Gasca",
         description: copy.hubSummary,
         inLanguage: locale,
-        dateModified: CONTENT_DATE_ISO,
         mainEntity: {
           "@type": "ItemList",
           itemListElement: cvVariants.map((variant, index) => ({
@@ -267,8 +256,6 @@ export function cvStructuredData(locale: Locale, variant: CvVariant) {
         name: variant.seoTitle[locale],
         description: variant.seoDescription[locale],
         inLanguage: locale,
-        dateCreated: CONTENT_DATE_ISO,
-        dateModified: CONTENT_DATE_ISO,
         mainEntity: { "@id": PERSON_ID },
         isPartOf: { "@id": WEBSITE_ID },
         about: [
@@ -296,6 +283,84 @@ export function cvStructuredData(locale: Locale, variant: CvVariant) {
             "@type": "ListItem",
             position: 3,
             name: variant.title[locale],
+            item: pageUrl,
+          },
+        ],
+      },
+      personNode(locale),
+      {
+        "@id": WEBSITE_ID,
+        "@type": "WebSite",
+        name: "Jorge Gasca",
+        url: SITE_URL,
+        inLanguage: ["en", "es"],
+        author: { "@id": PERSON_ID },
+      },
+    ],
+  };
+}
+
+export function writingPostStructuredData(
+  locale: Locale,
+  post: WritingPost,
+) {
+  const copy = post.copy[locale];
+  const pageUrl = absoluteUrl(writingPostPath(locale, post.slug));
+  const hubUrl = absoluteUrl(writingHubPath(locale));
+  // Dates only when known per post; never a global stamp or a fabricated value.
+  const publishedIso = post.date
+    ? `${post.date}T00:00:00-06:00`
+    : undefined;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@id": `${pageUrl}#blog-posting`,
+        "@type": "BlogPosting",
+        url: pageUrl,
+        name: copy.title,
+        headline: copy.seoTitle,
+        description: copy.dek,
+        alternativeHeadline: copy.dek,
+        inLanguage: locale,
+        ...(publishedIso
+          ? { datePublished: publishedIso, dateModified: publishedIso }
+          : {}),
+        author: { "@id": PERSON_ID },
+        creator: { "@id": PERSON_ID },
+        publisher: { "@id": PERSON_ID },
+        copyrightHolder: { "@id": PERSON_ID },
+        isPartOf: {
+          "@id": `${hubUrl}#writing-collection`,
+          "@type": "Blog",
+          url: hubUrl,
+          name: locale === "en" ? "Jorge Gasca — Writing" : "Jorge Gasca — Escritos",
+          inLanguage: locale,
+          author: { "@id": PERSON_ID },
+        },
+        mainEntityOfPage: pageUrl,
+      },
+      {
+        "@id": `${pageUrl}#breadcrumb`,
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: locale === "en" ? "Jorge Gasca portfolio" : "Portafolio de Jorge Gasca",
+            item: absoluteUrl(localePath(locale)),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: locale === "en" ? "Writing" : "Escritos",
+            item: hubUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: copy.title,
             item: pageUrl,
           },
         ],
@@ -342,4 +407,14 @@ export function CvStructuredData({
   variant: CvVariant;
 }) {
   return <StructuredData data={cvStructuredData(locale, variant)} />;
+}
+
+export function WritingPostStructuredData({
+  locale,
+  post,
+}: {
+  locale: Locale;
+  post: WritingPost;
+}) {
+  return <StructuredData data={writingPostStructuredData(locale, post)} />;
 }

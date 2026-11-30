@@ -20,7 +20,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <Link href={localePath(locale, "/writing")}>{homeCopy[locale].nav.writing}</Link>
           <a href={CONTACT.linkedIn} target="_blank" rel="noreferrer">LinkedIn</a>
           <a href={CONTACT.github} target="_blank" rel="noreferrer">GitHub</a>
-          <a href={CONTACT.emailHref}>Email</a>
+          <a href={CONTACT.emailHref}>{locale === "en" ? "Email" : "Correo"}</a>
         </nav>
       </div>
       <div className="footerLegal">
