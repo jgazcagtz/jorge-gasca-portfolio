@@ -3,7 +3,8 @@ import { track } from "@vercel/analytics";
 export type AnalyticsEventName =
   | "case_study_open"
   | "cv_pdf_download"
-  | "writing_post_open";
+  | "writing_post_open"
+  | "writing_case_link_open";
 
 export type AnalyticsEventData = Record<
   string,

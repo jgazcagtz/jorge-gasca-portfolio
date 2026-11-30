@@ -15,6 +15,7 @@ import {
   cvLanguages,
   cvProjects,
   cvSkillGroups,
+  cvUiCopy,
   cvVariantSlugs,
   cvVariants,
   getCvProjects,
@@ -26,8 +27,21 @@ import {
   cvMetadata,
   HOME_TITLES,
   homeMetadata,
+  writingHubMetadata,
+  writingPostMetadata,
 } from "../lib/seo";
-import { MARBLISM_PARTNER_URL } from "../lib/site";
+import {
+  parseWritingLinks,
+  writingPosts,
+  writingSlugs,
+  writingUiCopy,
+} from "../lib/writing";
+import {
+  caseStudyStructuredData,
+  homeStructuredData,
+  writingPostStructuredData,
+} from "../app/_seo/structured-data";
+import { MARBLISM_PARTNER_URL, SITE_URL } from "../lib/site";
 
 const expectedLaunchSlugs = [
   "zentix",
@@ -217,6 +231,46 @@ describe("portfolio content contract", () => {
     expect(homeCopy.en.hero.secondaryCta).toBe("Start a conversation");
     expect(homeCopy.es.hero.primaryCta.trim().length).toBeGreaterThan(12);
     expect(homeCopy.es.hero.secondaryCta.trim().length).toBeGreaterThan(12);
+  });
+
+  it("maps approach steps to intentional capability groups in both locales", () => {
+    for (const locale of locales) {
+      const steps = homeCopy[locale].approach.steps;
+      expect(steps).toHaveLength(4);
+
+      const expectedTitles =
+        locale === "en"
+          ? ["Customer context", "Product UX and QA", "Sales and CRM workflows", "Web and API quality"]
+          : ["Contexto del cliente", "UX de producto y QA", "Flujos de ventas y CRM", "Calidad web y de APIs"];
+
+      steps.forEach((step, index) => {
+        expect(step.capabilities.title, `${locale} step ${index}`).toBe(expectedTitles[index]);
+        expect(step.capabilities.items.length).toBeGreaterThanOrEqual(3);
+        expect(step.capabilities.items.every((item) => item.length > 2)).toBe(true);
+      });
+
+      expect(steps[0].capabilities.items.join(" ").toLowerCase())
+        .toContain(locale === "en" ? "discovery" : "descubrimiento");
+      expect(steps[1].capabilities.items.join(" ").toLowerCase())
+        .toContain(locale === "en" ? "qa" : "qa");
+      expect(steps[2].capabilities.items).toContain("Apollo.io");
+      expect(steps[3].capabilities.items.join(" ").toLowerCase())
+        .toContain(locale === "en" ? "rest apis" : "apis rest");
+    }
+  });
+
+  it("stage-corrects the portfolio evidence answer instead of blanket verified claims", () => {
+    const enAnswer = homeCopy.en.faq.items.find((item) =>
+      item.question.includes("evidence"),
+    )?.answer ?? "";
+    const esAnswer = homeCopy.es.faq.items.find((item) =>
+      item.question.includes("evidencia"),
+    )?.answer ?? "";
+    expect(enAnswer).toContain("live MVP, live pilot, simulated POC");
+    expect(enAnswer.toLowerCase()).toContain("verified");
+    expect(enAnswer.toLowerCase()).not.toContain("verified results");
+    expect(esAnswer).toContain("MVP en vivo, piloto en vivo, POC simulado");
+    expect(esAnswer.toLowerCase()).not.toContain("resultados verificados");
   });
 
   it("keeps metadata concise, localized, natural, and free of meta keywords", () => {
@@ -449,6 +503,167 @@ describe("portfolio content contract", () => {
     expect(llms.toLowerCase()).not.toContain("official partner");
     expect(llms.toLowerCase()).not.toContain("strong fit");
     expect(llms.toLowerCase()).not.toContain("legitimate business inquiries");
+    expect(llms.toLowerCase()).not.toContain("complete skills inventory");
+    expect(llms.toLowerCase()).not.toContain("complete build inventory");
+    expect(llms.toLowerCase()).not.toContain("verified employment history");
+    for (const slug of writingSlugs) {
+      expect(llms).toContain(`https://jgasca.io/writing/${slug}`);
+      expect(llms).toContain(`https://jgasca.io/es/writing/${slug}`);
+    }
+    expect(llms).toContain("https://jgasca.io/writing");
+    expect(llms).toContain("https://jgasca.io/es/writing");
+  });
+});
+
+describe("writing content, dates, and schema", () => {
+  it("keeps per-post dates: known dates retained, none fabricated or global", () => {
+    expect(writingPosts).toHaveLength(1);
+    const post = writingPosts[0];
+    expect(post.slug).toBe("what-verified-means");
+    expect(post.date).toBe("2026-10-17");
+
+    for (const locale of locales) {
+      const metadata = writingPostMetadata(locale, post);
+      const openGraph = metadata.openGraph as Record<string, unknown> | undefined;
+      expect(openGraph?.publishedTime).toBe("2026-10-17T00:00:00-06:00");
+      expect(openGraph?.modifiedTime).toBe("2026-10-17T00:00:00-06:00");
+    }
+  });
+
+  it("provides distinct bilingual sections with headings and real case links", () => {
+    for (const post of writingPosts) {
+      for (const locale of locales) {
+        const copy = post.copy[locale];
+        expect(copy.title.length).toBeGreaterThan(12);
+        expect(copy.seoTitle.length).toBeLessThanOrEqual(70);
+        expect(copy.seoDescription.length).toBeGreaterThanOrEqual(70);
+        expect(copy.seoDescription.length).toBeLessThanOrEqual(180);
+
+        expect(copy.sections.length).toBeGreaterThanOrEqual(3);
+        expect(copy.sections.some((section) => section.heading)).toBe(true);
+        for (const section of copy.sections) {
+          expect(section.paragraphs.length).toBeGreaterThan(0);
+          for (const paragraph of section.paragraphs) {
+            expect(paragraph.length).toBeGreaterThan(40);
+          }
+        }
+
+        const links = copy.sections
+          .flatMap((section) => section.paragraphs)
+          .flatMap((paragraph) => parseWritingLinks(paragraph))
+          .filter((part) => part.kind === "link");
+        const hrefs = links.map((link) => (link.kind === "link" ? link.href : ""));
+        const casePrefix = locale === "en" ? "/work/" : "/es/work/";
+        expect(hrefs.some((href) => href.startsWith(`${casePrefix}minitiendai`))).toBe(true);
+        expect(hrefs.some((href) => href.startsWith(`${casePrefix}pizzago`))).toBe(true);
+      }
+
+      expect(post.copy.en.title).not.toBe(post.copy.es.title);
+    }
+  });
+
+  it("describes verification as scoped per case, not a universal assertion", () => {
+    for (const locale of locales) {
+      const copy = writingPosts[0].copy[locale];
+      const text = copy.sections
+        .flatMap((section) => [section.heading ?? "", ...section.paragraphs])
+        .join(" ")
+        .toLowerCase();
+      expect(text).toContain(
+        locale === "en" ? "not as a blanket claim" : "no como una afirmación general",
+      );
+      expect(text).toContain(
+        locale === "en" ? "limitations" : "limitaciones",
+      );
+    }
+  });
+
+  it("ships localized writing social-card image routes with alt text", () => {
+    // Next 16 serves file-convention images at build-hashed URLs, so the
+    // contract lives in the route files: every hub and [slug] route exports a
+    // localized static alt and renders the localized social card. The served
+    // og:image / og:image:alt output is verified end-to-end in writing.spec.
+    const routeFiles = [
+      "app/(en)/writing/opengraph-image.tsx",
+      "app/(en)/writing/twitter-image.tsx",
+      "app/(en)/writing/[slug]/opengraph-image.tsx",
+      "app/(en)/writing/[slug]/twitter-image.tsx",
+      "app/(es)/es/writing/opengraph-image.tsx",
+      "app/(es)/es/writing/twitter-image.tsx",
+      "app/(es)/es/writing/[slug]/opengraph-image.tsx",
+      "app/(es)/es/writing/[slug]/twitter-image.tsx",
+    ];
+    for (const file of routeFiles) {
+      const source = readFileSync(join(process.cwd(), file), "utf8");
+      expect(source, file).toContain("createWritingSocialCard(");
+      expect(source, file).toMatch(/export const alt = "Jorge Gasca — (Writing|Escritos)/);
+    }
+
+    // No stale hand-written image URLs in metadata: convention routes supply
+    // images at the hashed URLs Next generates.
+    for (const locale of locales) {
+      const hub = writingHubMetadata(locale);
+      expect(hub.openGraph?.images).toBeUndefined();
+      expect(hub.twitter?.images).toBeUndefined();
+      const post = writingPostMetadata(locale, writingPosts[0]);
+      expect(post.openGraph?.images).toBeUndefined();
+    }
+
+    expect(writingUiCopy.en.eyebrow).toBe("Writing");
+    expect(writingUiCopy.es.eyebrow).toBe("Escritos");
+  });
+
+  it("emits BlogPosting schema with the shared Person node and omits unknown dates", () => {
+    const post = writingPosts[0];
+    for (const locale of locales) {
+      const data = writingPostStructuredData(locale, post) as {
+        "@graph": Array<Record<string, unknown>>;
+      };
+      const posting = data["@graph"].find((node) => node["@type"] === "BlogPosting") as {
+        datePublished?: string;
+        dateModified?: string;
+        author: { "@id": string };
+        url: string;
+      };
+      expect(posting.datePublished).toBe("2026-10-17T00:00:00-06:00");
+      expect(posting.dateModified).toBe(posting.datePublished);
+      expect(posting.author["@id"]).toBe(`${SITE_URL}/#jorge-gasca`);
+      expect(posting.url).toContain(`/${locale === "es" ? "es/" : ""}writing/${post.slug}`);
+    }
+
+    for (const locale of locales) {
+      const home = homeStructuredData(locale) as {
+        "@graph": Array<Record<string, unknown>>;
+      };
+      const nodes = home["@graph"];
+      expect(nodes.some((node) => node["@type"] === "SpeakableSpecification")).toBe(false);
+
+      const faq = nodes.find((node) => node["@type"] === "FAQPage") as {
+        mainEntity: Array<{ name: string }>;
+      };
+      expect(faq).toBeDefined();
+      expect(faq.mainEntity.map((item) => item.name)).toEqual(
+        homeCopy[locale].faq.items.map((item) => item.question),
+      );
+    }
+
+    for (const study of caseStudies) {
+      for (const locale of locales) {
+        const data = caseStudyStructuredData(locale, study) as {
+          "@graph": Array<Record<string, unknown>>;
+        };
+        const creativeWork = data["@graph"].find(
+          (node) => node["@type"] === "CreativeWork",
+        ) as Record<string, unknown>;
+        expect(creativeWork.dateCreated).toBeUndefined();
+        expect(creativeWork.dateModified).toBeUndefined();
+      }
+    }
+
+    const enOpenGraph = caseStudyMetadata("en", caseStudies[0]).openGraph as Record<string, unknown> | undefined;
+    const esOpenGraph = caseStudyMetadata("es", caseStudies[0]).openGraph as Record<string, unknown> | undefined;
+    expect(enOpenGraph?.publishedTime).toBeUndefined();
+    expect(esOpenGraph?.modifiedTime).toBeUndefined();
   });
 });
 
@@ -505,7 +720,23 @@ describe("bilingual CV content contract", () => {
     });
     expect(cvExperience[1].title.en).toBe("Product Development Manager");
     expect(cvExperience[2].context.en).toBe("Concurrent independent work");
-    expect(cvExperience[3].context.en).toContain("no missing employers or dates inferred");
+    expect(cvExperience[3].context.en).toBe("Grouped earlier roles");
+    expect(cvExperience[3].context.es).toBe("Roles anteriores agrupados");
+    const employmentText = JSON.stringify(cvExperience).toLowerCase();
+    expect(employmentText).not.toContain("no missing employers");
+    expect(employmentText).not.toContain("dates inferred");
+  });
+
+  it("keeps the CV build and skills inventory selected, not claimed complete", () => {
+    const hubText = JSON.stringify(cvUiCopy).toLowerCase();
+    expect(hubText).not.toContain("complete");
+    expect(cvUiCopy.en.allBuilds).toBe("Selected build inventory");
+    expect(cvUiCopy.en.skills).toBe("Skills and systems");
+    expect(cvUiCopy.es.allBuilds).toBe("Inventario seleccionado de proyectos");
+    expect(cvUiCopy.es.skills).toBe("Habilidades y sistemas");
+    // The build inventory intentionally omits PizzaGo (not part of this CV set);
+    // labels must not claim completeness.
+    expect(cvProjects.map((project) => project.id)).not.toContain("pizzago");
   });
 
   it("includes every requested project, skill system, credential, and language", () => {

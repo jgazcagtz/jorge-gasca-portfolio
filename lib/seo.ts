@@ -15,8 +15,8 @@ import {
   type WritingPost,
 } from "@/lib/writing";
 
-export const CONTENT_DATE = "2026-10-17";
-export const CONTENT_DATE_ISO = `${CONTENT_DATE}T00:00:00-06:00`;
+/** Known per-post publication date (Mexico City offset). Unknown dates are omitted, never fabricated. */
+export const WRITING_KNOWN_DATE = "2026-10-17";
 
 export const HOME_TITLES: Record<Locale, string> = {
   en: "Jorge Gasca | Product Specialist · AI & Sales Automation",
@@ -118,8 +118,6 @@ export function caseStudyMetadata(
       siteName: SITE_NAME,
       title: copy.seoTitle,
       description: copy.seoDescription,
-      publishedTime: CONTENT_DATE_ISO,
-      modifiedTime: CONTENT_DATE_ISO,
       authors: [SITE_URL],
     },
     twitter: {
@@ -209,6 +207,12 @@ export function cvMetadata(locale: Locale, variant: CvVariant): Metadata {  cons
   };
 }
 
+/* Writing social images come from the file-convention routes (opengraph-image
+   / twitter-image next to the routes), mirroring how the work and CV pages
+   behave. Next serves those at build-hashed URLs and injects og:image plus
+   og:image:alt from each route's localized `alt` export — hand-written image
+   URLs here cannot match the hashed paths. */
+
 export function writingHubMetadata(locale: Locale): Metadata {
   const canonicalPath = writingHubPath(locale);
   const englishPath = writingHubPath("en");
@@ -258,7 +262,10 @@ export function writingPostMetadata(
   const canonicalPath = writingPostPath(locale, post.slug);
   const englishPath = writingPostPath("en", post.slug);
   const spanishPath = writingPostPath("es", post.slug);
-  const publishedIso = `${post.date}T00:00:00-06:00`;
+  // Per-post date only; posts without a known date omit timestamps entirely.
+  const publishedIso = post.date
+    ? `${post.date}T00:00:00-06:00`
+    : undefined;
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -283,8 +290,9 @@ export function writingPostMetadata(
       siteName: SITE_NAME,
       title: copy.seoTitle,
       description: copy.seoDescription,
-      publishedTime: publishedIso,
-      modifiedTime: publishedIso,
+      ...(publishedIso
+        ? { publishedTime: publishedIso, modifiedTime: publishedIso }
+        : {}),
       authors: [SITE_URL],
     },
     twitter: {

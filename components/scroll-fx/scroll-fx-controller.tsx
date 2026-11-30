@@ -218,13 +218,205 @@ export function ScrollFxController() {
             ),
           )
         : [];
-      const meterValueEl = byKey
-        .get("meter")
-        ?.querySelector<HTMLElement>("[data-fx-meter-value]");
       const trackEl = byKey.get("track");
       const morphParts = byKey.has("finale")
         ? collectMorphParts(byKey.get("finale")!)
         : [];
+
+      /* -------------------------------------------------------------------------
+       * Keyboard focus bring-into-view. The work track is a transformed strip
+       * inside an overflow: clip sticky viewport, so the browser cannot scroll
+       * a tabbed card into view on its own. On focusin we read fresh geometry
+       * (no caches), solve the pin progress that shows the focused card fully,
+       * and jump there instantly — no smooth animation, no hijack: wheel,
+       * touch, pointer, or scroll keys immediately hand control back.
+       * ---------------------------------------------------------------------- */
+
+      const workViewport = trackEl?.querySelector<HTMLElement>(
+        `:scope > .${styles.workViewport}`,
+      );
+      const trackStrip = workViewport?.querySelector<HTMLElement>(
+        `:scope > .${styles.signatureTrack}`,
+      );
+      const widthQuery = window.matchMedia("(min-width: 901px)");
+
+      type FocusSession = {
+        card: HTMLElement | null;
+        /** The focused link itself — the lift keeps *it* in view, since the
+         * card can be taller than the usable viewport on short laptops. */
+        link: HTMLElement | null;
+        targetY: number;
+        /** Re-assert the target scroll position until it is reached. */
+        enforceY: boolean;
+        /** User input (wheel/touch/pointer/scroll keys) released the page. */
+        liberated: boolean;
+        active: boolean;
+        deadline: number;
+      };
+      const session: FocusSession = {
+        card: null,
+        link: null,
+        targetY: 0,
+        enforceY: false,
+        liberated: false,
+        active: false,
+        deadline: 0,
+      };
+      let settledFrames = 0;
+
+      const endSession = () => {
+        session.active = false;
+        session.card = null;
+        session.link = null;
+        session.enforceY = false;
+        settledFrames = 0;
+        // The lift intentionally persists: it is keyed to article:focus-within
+        // and must hold for as long as focus stays inside that card, or the
+        // corrected position would revert right after the session settles.
+      };
+
+      /** Clears the lift once focus has left the strip entirely. */
+      const clearFocusLift = () => {
+        trackStrip?.style.removeProperty("--fx-focus-lift");
+      };
+
+      /** Keeps the focused link fully inside the pinned viewport with a
+       * transform-only lift on its card (no layout reflow): clear of the
+       * sticky header at the top, clear of the fold at the bottom. The card
+       * itself can be taller than the usable viewport on short laptops — the
+       * contract is that every focused link stays visible and usable.
+       * Measures the un-lifted position (subtracting the applied transform)
+       * so repeated calls converge instead of oscillating. */
+      const updateFocusLift = () => {
+        if (!trackStrip || !session.link) return;
+        const headerHeight =
+          Number.parseFloat(
+            getComputedStyle(document.documentElement).getPropertyValue(
+              "--header-height",
+            ),
+          ) || 0;
+        const vh = window.innerHeight;
+        const applied =
+          Number.parseFloat(
+            trackStrip.style.getPropertyValue("--fx-focus-lift"),
+          ) || 0;
+        const rect = session.link.getBoundingClientRect();
+        const top = rect.top - applied;
+        const bottom = rect.bottom - applied;
+        const headerClearance = headerHeight + 24;
+        // The lift must land within [min, max] for the link to clear both
+        // edges; pick the bound closest to the current lift (minimal move).
+        const min = headerClearance - top;
+        const max = vh - bottom;
+        const lift = min > max ? min : Math.min(max, Math.max(min, applied));
+        if (lift !== applied) {
+          trackStrip.style.setProperty("--fx-focus-lift", `${lift.toFixed(1)}px`);
+        }
+      };
+
+      /** Instant page scroll that bypasses the CSS `scroll-behavior: smooth`
+       * for this operation only. Keyboard correction must land at once. */
+      const instantScrollTo = (y: number) => {
+        const html = document.documentElement;
+        const previous = html.style.scrollBehavior;
+        html.style.scrollBehavior = "auto";
+        window.scrollTo(0, y);
+        html.style.scrollBehavior = previous;
+      };
+
+      /** Undo the horizontal drift the browser's own focus scrolling induces
+       * on html/body (overflow-x: hidden scroll containers); the clipped
+       * viewport itself is never a scroll container but is reset defensively. */
+      const resetHorizontalDrift = () => {
+        const html = document.documentElement;
+        const body = document.body;
+        if (html.scrollLeft !== 0) html.scrollLeft = 0;
+        if (body && body.scrollLeft !== 0) body.scrollLeft = 0;
+        if (workViewport && workViewport.scrollLeft !== 0) {
+          workViewport.scrollLeft = 0;
+        }
+      };
+
+      /** Reads fresh rects and returns the document scroll position that shows
+       * the focused card fully inside the pinned viewport — or null when it is
+       * already visible. Geometry is computed per call; nothing is cached. */
+      const computeTargetY = (card: HTMLElement): number | null => {
+        if (!trackEl || !workViewport || !trackStrip) return null;
+        const vh = window.innerHeight;
+        const stageRect = trackEl.getBoundingClientRect();
+        const pinRange = Math.max(1, stageRect.height - vh);
+        const y = window.scrollY;
+        const p = clamp(-stageRect.top / pinRange);
+        const trackRect = trackStrip.getBoundingClientRect();
+        const viewportWidth = workViewport.clientWidth;
+        const shift = viewportWidth - trackRect.width;
+        if (shift >= -1) return null; // track fits; nothing to correct
+        const trackLeft0 = trackRect.left - p * shift;
+        const cardRect = card.getBoundingClientRect();
+        const gutter =
+          Number.parseFloat(getComputedStyle(trackStrip).paddingLeft) || 24;
+        if (
+          cardRect.left >= gutter - 1 &&
+          cardRect.right <= viewportWidth - gutter + 1 &&
+          cardRect.top >= -1 &&
+          cardRect.bottom <= vh + 1
+        ) {
+          return null; // already fully visible
+        }
+        const anchor = trackLeft0 + (cardRect.left - trackRect.left);
+        const cardWidth = cardRect.width;
+        // cardScreenLeft(p) = anchor + p * shift, decreasing in p (shift < 0).
+        const pMin = (viewportWidth - gutter - cardWidth - anchor) / shift;
+        const pMax = (gutter - anchor) / shift;
+        let pTarget: number;
+        if (pMin <= pMax) {
+          // Minimal movement: clamp current progress into the visible band.
+          pTarget = clamp(p, pMin, pMax);
+        } else {
+          // Card wider than the visible span: center it instead of clipping.
+          pTarget = (viewportWidth / 2 - cardWidth / 2 - anchor) / shift;
+        }
+        return stageRect.top + y + clamp(pTarget) * pinRange;
+      };
+
+      /** Per-frame correction while a focus session is live. Returns true
+       * while the parked loop must stay awake. */
+      const runFocusCorrection = (): boolean => {
+        if (!session.active) return false;
+        if (!widthQuery.matches || !session.card?.isConnected) {
+          endSession();
+          return false;
+        }
+        resetHorizontalDrift();
+        const now = performance.now();
+        const freshTarget = computeTargetY(session.card);
+        if (freshTarget !== null) {
+          // Dynamic resize or layout shifts mid-focus: retarget from fresh
+          // geometry unless the user has taken over.
+          if (!session.liberated && now <= session.deadline) {
+            session.targetY = freshTarget;
+            session.enforceY = true;
+          }
+        }
+        const settled =
+          !session.enforceY ||
+          Math.abs(window.scrollY - session.targetY) < 1.5;
+        if (freshTarget === null && settled) {
+          settledFrames += 1;
+        } else {
+          settledFrames = 0;
+        }
+        if (session.enforceY && !settled && now <= session.deadline) {
+          instantScrollTo(session.targetY);
+        }
+        updateFocusLift();
+        if (now > session.deadline) session.enforceY = false;
+        if (settledFrames >= 2 || now > session.deadline + 250) {
+          endSession();
+          return false;
+        }
+        return true;
+      };
 
       let lastY = window.scrollY;
       let vel = 0;
@@ -232,7 +424,6 @@ export function ScrollFxController() {
       let lastVeln = 0;
       let lastStep = -1;
       let lastMeterState = "";
-      let lastMeterValue = -1;
       let raf = 0;
       let running = false;
 
@@ -324,11 +515,6 @@ export function ScrollFxController() {
               lastMeterState = state;
               t.el.setAttribute("data-fx-state", state);
             }
-            const value = Math.round(fill * 100);
-            if (value !== lastMeterValue && meterValueEl) {
-              lastMeterValue = value;
-              meterValueEl.textContent = String(value);
-            }
           }
 
           if (t.key === "finale") {
@@ -346,6 +532,10 @@ export function ScrollFxController() {
             }
           }
         }
+
+        // Keyboard focus correction rides the same parked loop; it may keep
+        // the loop awake briefly to absorb the browser's own focus scrolling.
+        if (runFocusCorrection()) dirty = true;
 
         // Park the loop once every input has settled; listeners wake it.
         if (dirty || Math.abs(vel) >= 0.092) {
@@ -372,12 +562,132 @@ export function ScrollFxController() {
       window.addEventListener("resize", wake);
       window.addEventListener("pageshow", wake);
 
+      const onFocusIn = (event: FocusEvent) => {
+        if (!widthQuery.matches) return;
+        const target = event.target;
+        if (!(target instanceof HTMLElement) || !trackStrip) return;
+        const card = target.closest<HTMLElement>("article");
+        if (!card || !trackStrip.contains(target)) return;
+        session.card = card;
+        session.link = target;
+        session.liberated = false;
+        session.active = true;
+        session.deadline = performance.now() + 1600;
+        settledFrames = 0;
+        resetHorizontalDrift();
+        const targetY = computeTargetY(card);
+        if (targetY !== null) {
+          session.targetY = targetY;
+          session.enforceY = true;
+          // Land immediately, synchronously with the focus event; the session
+          // then absorbs the browser's own post-focus smooth scrolling.
+          instantScrollTo(targetY);
+        } else {
+          // No correction needed; hold briefly to reset any horizontal drift
+          // the browser's focus pass may still induce.
+          session.targetY = window.scrollY;
+          session.enforceY = false;
+          session.deadline = performance.now() + 400;
+        }
+        updateFocusLift();
+        wake();
+      };
+
+      const onFocusOut = (event: FocusEvent) => {
+        const next = event.relatedTarget;
+        if (next instanceof Node && trackStrip?.contains(next)) return;
+        // Focus left the track: release control and clear the card lift so
+        // the browser's native return to before/after the stage happens
+        // untouched.
+        endSession();
+        clearFocusLift();
+      };
+
+      /** A resize mid-focus restarts the correction with fresh geometry —
+       * no focusin fires when only the viewport changes. */
+      const onViewportResize = () => {
+        if (!widthQuery.matches || !trackStrip) return;
+        const active = document.activeElement;
+        if (!(active instanceof HTMLElement) || !trackStrip.contains(active)) {
+          return;
+        }
+        const card = active.closest<HTMLElement>("article");
+        if (!card) return;
+        session.card = card;
+        session.link = active;
+        session.liberated = false;
+        session.active = true;
+        session.deadline = performance.now() + 1200;
+        settledFrames = 0;
+        resetHorizontalDrift();
+        const targetY = computeTargetY(card);
+        if (targetY !== null) {
+          session.targetY = targetY;
+          session.enforceY = true;
+          instantScrollTo(targetY);
+        } else {
+          session.targetY = window.scrollY;
+          session.enforceY = false;
+        }
+        updateFocusLift();
+        wake();
+      };
+
+      const liberateSession = () => {
+        if (!session.active) return;
+        session.liberated = true;
+        session.enforceY = false;
+        session.deadline = Math.min(session.deadline, performance.now());
+      };
+
+      const onScrollKeys = (event: KeyboardEvent) => {
+        if (
+          event.key !== "Tab" &&
+          [
+            "PageUp",
+            "PageDown",
+            "Home",
+            "End",
+            "ArrowUp",
+            "ArrowDown",
+            "ArrowLeft",
+            "ArrowRight",
+            " ",
+          ].includes(event.key)
+        ) {
+          liberateSession();
+        }
+      };
+
+      if (trackStrip && workViewport) {
+        trackStrip.addEventListener("focusin", onFocusIn);
+        trackStrip.addEventListener("focusout", onFocusOut);
+        window.addEventListener("resize", onViewportResize);
+        window.addEventListener("wheel", liberateSession, { passive: true });
+        window.addEventListener("touchstart", liberateSession, {
+          passive: true,
+        });
+        window.addEventListener("pointerdown", liberateSession);
+        window.addEventListener("keydown", onScrollKeys);
+      }
+
       return () => {
         cancelAnimationFrame(raf);
         layoutObserver.disconnect();
         window.removeEventListener("scroll", wake);
+        window.removeEventListener("resize", onViewportResize);
         window.removeEventListener("resize", wake);
         window.removeEventListener("pageshow", wake);
+        if (trackStrip && workViewport) {
+          trackStrip.removeEventListener("focusin", onFocusIn);
+          trackStrip.removeEventListener("focusout", onFocusOut);
+          window.removeEventListener("wheel", liberateSession);
+          window.removeEventListener("touchstart", liberateSession);
+          window.removeEventListener("pointerdown", liberateSession);
+          window.removeEventListener("keydown", onScrollKeys);
+        }
+        clearFocusLift();
+        endSession();
         root.classList.remove("fx-enhanced");
         root.style.removeProperty("--fx-progress");
         // Drop every trace of the enhanced layer so toggling reduced motion

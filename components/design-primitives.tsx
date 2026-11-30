@@ -42,6 +42,8 @@ export function ActionLink({
   href,
   children,
   variant = "primary",
+  /** "inverse" adapts secondary buttons to dark inverse-surface panels. */
+  tone = "default",
   external = false,
   transitionTypes,
   download = false,
@@ -50,6 +52,7 @@ export function ActionLink({
   href: string;
   children: ReactNode;
   variant?: "primary" | "secondary" | "quiet" | "inverse";
+  tone?: "default" | "inverse";
   external?: boolean;
   transitionTypes?: string[];
   download?: boolean;
@@ -59,6 +62,7 @@ export function ActionLink({
   };
 }) {
   const className = styles.actionLink;
+  const toneProp = tone === "inverse" ? { "data-tone": tone } : undefined;
   const content = (
     <>
       <span>{children}</span>
@@ -77,6 +81,7 @@ export function ActionLink({
         <TrackedAnchor
           className={className}
           data-variant={variant}
+          {...toneProp}
           href={href}
           target={external ? "_blank" : undefined}
           rel={external ? "noreferrer" : undefined}
@@ -92,6 +97,7 @@ export function ActionLink({
       <a
         className={className}
         data-variant={variant}
+        {...toneProp}
         href={href}
         target={external ? "_blank" : undefined}
         rel={external ? "noreferrer" : undefined}
@@ -107,6 +113,7 @@ export function ActionLink({
       <TrackedLink
         className={className}
         data-variant={variant}
+        {...toneProp}
         href={href}
         transitionTypes={transitionTypes}
         eventName={analyticsEvent.name}
@@ -121,6 +128,7 @@ export function ActionLink({
     <Link
       className={className}
       data-variant={variant}
+      {...toneProp}
       href={href}
       transitionTypes={transitionTypes}
     >

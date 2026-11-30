@@ -68,6 +68,12 @@
   box-shadow: 3px 3px 0 0 var(--accent-coral);
 }
 
+/* Pressed state: keep the lift story but settle back onto the surface. */
+.actionLink:active {
+  transform: translateY(0);
+  box-shadow: 1px 1px 0 0 var(--accent-coral);
+}
+
 .actionLink[data-variant="primary"] {
   background: var(--text-primary);
   color: var(--canvas);
@@ -89,6 +95,33 @@
   border-color: var(--text-inverse);
   background: var(--text-inverse);
   color: var(--inverse-canvas);
+}
+
+.actionLink[data-variant="inverse"]:hover,
+.actionLink[data-variant="inverse"]:focus-visible {
+  background: color-mix(in srgb, var(--text-inverse) 86%, var(--inverse-canvas));
+}
+
+/* Secondary actions that live on a dark inverse-surface panel (contact
+   bands). All four states are defined together so the button never falls
+   back to page-ink colors on the dark panel. */
+.actionLink[data-variant="secondary"][data-tone="inverse"] {
+  border-color: color-mix(in srgb, var(--text-inverse) 42%, transparent);
+  background: transparent;
+  color: var(--text-inverse);
+}
+
+.actionLink[data-variant="secondary"][data-tone="inverse"]:hover,
+.actionLink[data-variant="secondary"][data-tone="inverse"]:focus-visible {
+  border-color: color-mix(in srgb, var(--text-inverse) 68%, transparent);
+  background: color-mix(in srgb, var(--text-inverse) 12%, transparent);
+  box-shadow: 3px 3px 0 0 color-mix(in srgb, var(--accent-coral) 82%, transparent);
+}
+
+.actionLink[data-variant="secondary"][data-tone="inverse"]:active {
+  border-color: color-mix(in srgb, var(--text-inverse) 80%, transparent);
+  background: color-mix(in srgb, var(--text-inverse) 18%, transparent);
+  box-shadow: 1px 1px 0 0 color-mix(in srgb, var(--accent-coral) 82%, transparent);
 }
 
 .metaLabel {
@@ -136,6 +169,15 @@
     max-width: 620px;
   }
 
+  .evidenceCaption {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+/* Case-study proof figures are inline-size containers; a narrow desktop proof
+   column stacks the caption instead of forcing 130px+180px minimum tracks. */
+@container (max-width: 460px) {
   .evidenceCaption {
     grid-template-columns: 1fr;
     gap: 6px;

@@ -2,7 +2,7 @@
   "version": 1,
   "contentDate": "2026-08-15",
   "algorithm": "sha256",
-  "sourceDigest": "f4472f573c9cfc06558b61db5129b3105720d4708001e144c13b2bc275ed53e5",
+  "sourceDigest": "0239305085c510e6d18e1eb89551a638e9a93e44fa884eeda116a7ca32d1a192",
   "outputCount": 8,
   "outputs": [
     {
@@ -10,8 +10,8 @@
       "variant": "gtm-revops",
       "route": "/cv/gtm-revops",
       "path": "public/cv/downloads/jorge-gasca-gtm-revops-en.pdf",
-      "bytes": 340693,
-      "sha256": "6185b37b83c69565bf643210709ec0c6b8f71cbacdc6546e780ab98b1282efd0",
+      "bytes": 339465,
+      "sha256": "46f3db91aa01bcc8dfa9ad638afdafe6f9806de0baa62f7383a8720c059c1ea5",
       "pages": 2,
       "textChecks": [
         "Jorge Manuel Gasca Gutiérrez",
@@ -31,8 +31,8 @@
       "variant": "product-implementation",
       "route": "/cv/product-implementation",
       "path": "public/cv/downloads/jorge-gasca-product-implementation-en.pdf",
-      "bytes": 340530,
-      "sha256": "0c3c768f19342035237b5afcef6e233aaa6b0161d764b78c109377f659a41947",
+      "bytes": 338977,
+      "sha256": "fa3a9d9e062ada139855ffccb5c87a5e2ad90865c49106a16ff10a2df7c07293",
       "pages": 2,
       "textChecks": [
         "Jorge Manuel Gasca Gutiérrez",
@@ -52,8 +52,8 @@
       "variant": "ai-automation",
       "route": "/cv/ai-automation",
       "path": "public/cv/downloads/jorge-gasca-ai-automation-en.pdf",
-      "bytes": 343764,
-      "sha256": "c97ea31382e7f0a6cca080ddb6614558d2175e7c7b6867c45702fd839a5c4d76",
+      "bytes": 342539,
+      "sha256": "220dfe25c7634fddcb3c15e99049eed1a2252c2eb1011c46f057f39d541ef2e8",
       "pages": 2,
       "textChecks": [
         "Jorge Manuel Gasca Gutiérrez",
@@ -73,8 +73,8 @@
       "variant": "customer-solutions",
       "route": "/cv/customer-solutions",
       "path": "public/cv/downloads/jorge-gasca-customer-solutions-en.pdf",
-      "bytes": 343487,
-      "sha256": "c08094fd727bc5fde4a7d8ccca8c2f94924e2499dad04d13dbb15e5bf17a07c6",
+      "bytes": 342269,
+      "sha256": "9190382b159e587c6da730384feb594f4f9bc7b63caeeaf1b7be97dc49fa2534",
       "pages": 2,
       "textChecks": [
         "Jorge Manuel Gasca Gutiérrez",
@@ -94,8 +94,8 @@
       "variant": "gtm-revops",
       "route": "/es/cv/gtm-revops",
       "path": "public/cv/downloads/jorge-gasca-gtm-revops-es.pdf",
-      "bytes": 358303,
-      "sha256": "f5dc52877b6c4948d1a68132c703fba6c39fec08fc6b94974c3344d84c97a028",
+      "bytes": 356984,
+      "sha256": "ec14bc3f2f9a3d973ab1971d2e2261393ed28489777545d87a38ed6984c5579e",
       "pages": 2,
       "textChecks": [
         "Jorge Manuel Gasca Gutiérrez",
@@ -115,8 +115,8 @@
       "variant": "product-implementation",
       "route": "/es/cv/product-implementation",
       "path": "public/cv/downloads/jorge-gasca-product-implementation-es.pdf",
-      "bytes": 353290,
-      "sha256": "519a0fbeb1e56d0b171add4f78174a5579c05cfa628ce150adf54344f01d4e40",
+      "bytes": 351609,
+      "sha256": "7bbf7555ac97862e108ef90af6183c3319756952bbc7a60aec6bcec997021574",
       "pages": 2,
       "textChecks": [
         "Jorge Manuel Gasca Gutiérrez",
@@ -136,8 +136,8 @@
       "variant": "ai-automation",
       "route": "/es/cv/ai-automation",
       "path": "public/cv/downloads/jorge-gasca-ai-automation-es.pdf",
-      "bytes": 354842,
-      "sha256": "893d8e8b5ac0ff03d4a2c7cdab4480919ca5bde3867f5fb63eb0476032dbdb59",
+      "bytes": 353522,
+      "sha256": "2eb98b5cf6834b5198b1ec605f2fa7b03f0a2b51dd93f1ddc1db57c1cce75e7a",
       "pages": 2,
       "textChecks": [
         "Jorge Manuel Gasca Gutiérrez",
@@ -157,8 +157,8 @@
       "variant": "customer-solutions",
       "route": "/es/cv/customer-solutions",
       "path": "public/cv/downloads/jorge-gasca-customer-solutions-es.pdf",
-      "bytes": 356534,
-      "sha256": "6bd672ca30a1383700d87f6388cc7806425943389e79647f7767e5f131e035fc",
+      "bytes": 355221,
+      "sha256": "ccc0f8e2eee383d6e17282516c7f6265125dcafe989a6ab44bdd1c364c5086f1",
       "pages": 2,
       "textChecks": [
         "Jorge Manuel Gasca Gutiérrez",

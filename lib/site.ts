@@ -70,3 +70,26 @@ export function localePath(locale: Locale, path = "") {
 export function absoluteUrl(path: string) {
   return new URL(path, SITE_URL).toString();
 }
+
+/**
+ * Section fragments that exist with the same ID in both locales (home
+ * sections and case-study chapters). The locale switch preserves only these;
+ * utility anchors such as #main-content are intentionally dropped.
+ */
+export const SHARED_ANCHOR_IDS = [
+  "work",
+  "testimonials",
+  "automation-lab",
+  "approach",
+  "experience",
+  "faq",
+  "contact",
+  "overview",
+  "context",
+  "contribution",
+  "decision",
+  "result",
+  "evidence",
+  "limitations",
+  "technology",
+] as const;

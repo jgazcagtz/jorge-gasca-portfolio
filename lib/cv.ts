@@ -159,8 +159,8 @@ export const cvExperience: CvExperience[] = [
       es: "Roles comerciales y de atención bilingüe",
     },
     context: {
-      en: "Grouped summary - no missing employers or dates inferred",
-      es: "Resumen agrupado - sin inferir empleadores ni fechas faltantes",
+      en: "Grouped earlier roles",
+      es: "Roles anteriores agrupados",
     },
     bullets: {
       en: [
@@ -400,8 +400,8 @@ export const cvVariants: CvVariant[] = [
       es: "Adopción de producto | Implementación | Entrega práctica",
     },
     summary: {
-      en: "Product and implementation operator who translates customer goals into clear onboarding, connected workflows, responsive experiences, and verified releases from discovery through adoption.",
-      es: "Operador de producto e implementación que convierte objetivos del cliente en onboarding claro, flujos conectados, experiencias responsive y releases verificadas desde descubrimiento hasta adopción.",
+      en: "Product and implementation operator who translates customer goals into clear onboarding, connected workflows, responsive experiences, and documented releases from discovery through adoption.",
+      es: "Operador de producto e implementación que convierte objetivos del cliente en onboarding claro, flujos conectados, experiencias responsive y releases documentadas desde descubrimiento hasta adopción.",
     },
     seoTitle: {
       en: "Jorge Gasca | Product and Implementation CV",
@@ -537,9 +537,9 @@ export const cvUiCopy = {
     hubEyebrow: "Career profile | Four focused paths",
     hubTitle: "One track record, four ways to read the fit.",
     hubSummary:
-      "Choose the version closest to the role you are hiring for. Every CV keeps the same verified experience, complete skills inventory, credentials, and product evidence; only the emphasis and ordering change.",
+      "Choose the version closest to the role you are hiring for. Every CV keeps the same experience, skills inventory, credentials, and selected product evidence; only the emphasis and ordering change.",
     hubPrimary: "Choose a CV",
-    hubSecondary: "See verified work",
+    hubSecondary: "See selected work",
     hubProfiles: "Role-focused CVs",
     hubProfilesBody: "Responsive web profiles with matching two-page ATS PDFs.",
     sharedTitle: "Shared facts in every version",
@@ -549,8 +549,8 @@ export const cvUiCopy = {
     profile: "Professional profile",
     experience: "Experience",
     products: "Selected product evidence",
-    allBuilds: "Complete build inventory",
-    skills: "Complete skills and systems",
+    allBuilds: "Selected build inventory",
+    skills: "Skills and systems",
     credentials: "Credentials",
     languages: "Languages",
     contact: "Contact",
@@ -573,9 +573,9 @@ export const cvUiCopy = {
     hubEyebrow: "Perfil profesional | Cuatro rutas enfocadas",
     hubTitle: "Una trayectoria, cuatro formas de entender el encaje.",
     hubSummary:
-      "Elige la versión más cercana al puesto. Cada CV mantiene la misma experiencia verificada, inventario completo de habilidades, credenciales y evidencia de producto; solo cambian el énfasis y el orden.",
+      "Elige la versión más cercana al puesto. Cada CV mantiene la misma experiencia, inventario de habilidades, credenciales y evidencia de producto seleccionada; solo cambian el énfasis y el orden.",
     hubPrimary: "Elegir un CV",
-    hubSecondary: "Ver trabajo verificado",
+    hubSecondary: "Ver trabajo seleccionado",
     hubProfiles: "CVs enfocados por rol",
     hubProfilesBody: "Perfiles web responsive con PDFs ATS de dos páginas.",
     sharedTitle: "Hechos compartidos en cada versión",
@@ -585,8 +585,8 @@ export const cvUiCopy = {
     profile: "Perfil profesional",
     experience: "Experiencia",
     products: "Evidencia de producto seleccionada",
-    allBuilds: "Inventario completo de proyectos",
-    skills: "Habilidades y sistemas completos",
+    allBuilds: "Inventario seleccionado de proyectos",
+    skills: "Habilidades y sistemas",
     credentials: "Credenciales",
     languages: "Idiomas",
     contact: "Contacto",

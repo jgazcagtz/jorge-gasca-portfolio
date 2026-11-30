@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { WritingPostStructuredData } from "@/app/_seo/structured-data";
 import { TrackedLink } from "@/components/analytics/tracked-link";
 import { ActionLink, MetaLabel } from "@/components/design-primitives";
 import {
+  parseWritingLinks,
   writingHubPath,
   writingPostPath,
   writingPosts,
@@ -20,6 +22,18 @@ function formatDate(isoDate: string, locale: Locale) {
   }).format(new Date(`${isoDate}T00:00:00Z`));
 }
 
+function AuthorLine({ locale }: { locale: Locale }) {
+  const copy = writingUiCopy[locale];
+  return (
+    <>
+      {copy.by}{" "}
+      <Link href={localePath(locale)}>
+        {locale === "en" ? "Jorge Gasca" : "Jorge Gasca"}
+      </Link>
+    </>
+  );
+}
+
 export function WritingIndexPage({ locale }: { locale: Locale }) {
   const copy = writingUiCopy[locale];
 
@@ -36,7 +50,13 @@ export function WritingIndexPage({ locale }: { locale: Locale }) {
           {writingPosts.map((post) => (
             <article key={post.slug} className={styles.postCard}>
               <div className={styles.postCardMeta}>
-                <span>{formatDate(post.date, locale)}</span>
+                <AuthorLine locale={locale} />
+                {post.date ? (
+                  <span>
+                    {" · "}
+                    <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
+                  </span>
+                ) : null}
               </div>
               <h2>
                 <TrackedLink
@@ -49,8 +69,14 @@ export function WritingIndexPage({ locale }: { locale: Locale }) {
               </h2>
               <p>{post.copy[locale].dek}</p>
               <span className={styles.postReadMore}>
-                {copy.readPost}
-                <span aria-hidden="true">→</span>
+                <TrackedLink
+                  href={writingPostPath(locale, post.slug)}
+                  eventName="writing_post_open"
+                  eventData={{ slug: post.slug, locale, source: "read-link" }}
+                >
+                  {copy.readPost}
+                  <span aria-hidden="true">→</span>
+                </TrackedLink>
               </span>
             </article>
           ))}
@@ -72,6 +98,7 @@ export function WritingPostPage({
 
   return (
     <main id="main-content" className={styles.postMain}>
+      <WritingPostStructuredData locale={locale} post={post} />
       <nav className={styles.breadcrumbs} aria-label={locale === "en" ? "Breadcrumb" : "Ruta de navegación"}>
         <Link href={localePath(locale)}>{locale === "en" ? "Portfolio" : "Portafolio"}</Link>
         <span aria-hidden="true">/</span>
@@ -83,15 +110,47 @@ export function WritingPostPage({
       <article className={styles.postArticle} aria-labelledby="post-title">
         <header className={styles.postHeader}>
           <div className={styles.postHeaderMeta}>
-            <MetaLabel>{copy.published} · {formatDate(post.date, locale)}</MetaLabel>
+            <MetaLabel>
+              <AuthorLine locale={locale} />
+              {post.date
+                ? (
+                  <>
+                    {" · "}
+                    {copy.published}
+                    {" "}
+                    <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
+                  </>
+                )
+                : ""}
+            </MetaLabel>
           </div>
           <h1 id="post-title">{localized.title}</h1>
           <p className={styles.postDek}>{localized.dek}</p>
         </header>
 
         <div className={styles.postBody}>
-          {localized.body.map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
+          {localized.sections.map((section, sectionIndex) => (
+            <section key={sectionIndex}>
+              {section.heading ? <h2>{section.heading}</h2> : null}
+              {section.paragraphs.map((paragraph, paragraphIndex) => (
+                <p key={paragraphIndex}>
+                  {parseWritingLinks(paragraph).map((part, partIndex) =>
+                    part.kind === "text" ? (
+                      part.text
+                    ) : (
+                      <TrackedLink
+                        key={partIndex}
+                        href={part.href}
+                        eventName="writing_case_link_open"
+                        eventData={{ slug: post.slug, locale, href: part.href }}
+                      >
+                        {part.label}
+                      </TrackedLink>
+                    ),
+                  )}
+                </p>
+              ))}
+            </section>
           ))}
         </div>
 

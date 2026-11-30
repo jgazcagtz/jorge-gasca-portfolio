@@ -1043,9 +1043,9 @@ export const caseStudies: CaseStudy[] = [
         sourceLabel: "Private source",
         role: "Independent product builder",
         cardResult:
-          "Built a pickup storefront with a branch-aware panel, live order status, and payments the owner can rebrand and resell.",
+          "Built a pickup storefront with a branch-aware panel, live order status, and payment links: software the owner can rebrand and resell.",
         summary:
-          "PizzaGo is a pickup-ordering storefront plus an admin panel for small pizzerias: branches, live order status, an editable menu, payments, and reporting, with the brand defined in a single configuration file.",
+          "PizzaGo is a pickup-ordering storefront plus an admin panel for small pizzerias: branches, live order status, an editable menu, payment links, and reporting, with the brand defined in a single configuration file.",
         ownership:
           "I framed the product, built the storefront and the admin panel, wrote the Firestore rules and role model, produced the sales landing and its pricing, and tested the ordering journey on desktop and mobile.",
         challenge:
@@ -1085,9 +1085,9 @@ export const caseStudies: CaseStudy[] = [
         sourceLabel: "Código privado",
         role: "Creador independiente de producto",
         cardResult:
-          "Construí una tienda pickup con panel de sucursales, estado de pedidos en vivo y pagos que el dueño puede renombrar y revender.",
+          "Construí una tienda pickup con panel de sucursales, estado de pedidos en vivo y enlaces de pago: software que el dueño puede renombrar y revender.",
         summary:
-          "PizzaGo es una tienda de pedidos pickup con panel de administración para pizzerías pequeñas: sucursales, estado de pedidos en vivo, menú editable, pagos y reportes, con la marca definida en un solo archivo de configuración.",
+          "PizzaGo es una tienda de pedidos pickup con panel de administración para pizzerías pequeñas: sucursales, estado de pedidos en vivo, menú editable, enlaces de pago y reportes, con la marca definida en un solo archivo de configuración.",
         ownership:
           "Definí el producto, construí la tienda y el panel, escribí las reglas y el modelo de roles de Firestore, produje la landing de ventas con sus precios y probé el recorrido de pedido en desktop y móvil.",
         challenge:

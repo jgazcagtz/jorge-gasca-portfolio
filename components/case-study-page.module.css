@@ -500,6 +500,9 @@
 .evidenceGrid figure {
   min-width: 0;
   margin: 0;
+  /* Container for EvidenceCaption/videoCaption queries: the proof column can
+     be ~250px wide on desktop, far below the 900px viewport breakpoint. */
+  container-type: inline-size;
 }
 
 .mobileEvidence {
@@ -534,6 +537,14 @@
   color: var(--text-primary);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+/* Same narrow-proof-column stacking as EvidenceCaption. */
+@container (max-width: 460px) {
+  .videoCaption {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
 }
 
 .limitationsList {
@@ -589,6 +600,14 @@
   border-radius: var(--radius-panel);
   background: var(--inverse-canvas);
   color: var(--text-inverse);
+}
+
+/* The global focus ring uses --focus, a dark blue in the light theme, which
+   disappears on this dark inverse panel; lift the ring to the inverse ink. */
+.contactChapter :global(a:focus-visible),
+.contactChapter :global(button:focus-visible),
+.contactChapter :global([tabindex]:focus-visible) {
+  outline-color: var(--text-inverse);
 }
 
 .contactChapter .chapterHeader > span {

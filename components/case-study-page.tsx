@@ -38,7 +38,7 @@ const labels = {
     stage: "Stage",
     role: "My role",
     owned: "What I owned",
-    resultLabel: "Verified result",
+    resultLabel: "Result",
     contextLead: "The operating problem behind the interface.",
     contributionLead: "From customer signal to a system that can be used and shipped.",
     actions: "What moved",
@@ -57,6 +57,7 @@ const labels = {
     videoFallback: "Open the MP4 preview",
     watch: (name: string, seconds: number) =>
       `Watch the ${seconds}-second ${name} proof sequence`,
+    videoKicker: "Product proof / Case file",
     rolePrompt: "Hiring and product teams",
     roleTitle: "Need someone who can connect product judgment to delivery?",
     roleBody:
@@ -68,7 +69,7 @@ const labels = {
       "Bring the customer problem, the handoffs, and the constraints. I can help turn them into a clearer operating system.",
     projectAction: "Share a project brief",
     whatsapp: "Start on WhatsApp",
-    next: "Continue the atlas",
+    next: "Next case",
     nextAria: "Next case study",
     nextContext: "A related system, with a different operating constraint.",
     sourceFact: "Source",
@@ -88,7 +89,7 @@ const labels = {
     stage: "Etapa",
     role: "Mi rol",
     owned: "Lo que lideré",
-    resultLabel: "Resultado verificado",
+    resultLabel: "Resultado",
     contextLead: "El problema operativo detrás de la interfaz.",
     contributionLead: "De la señal del cliente a un sistema que se puede usar y entregar.",
     actions: "Qué cambió",
@@ -107,6 +108,7 @@ const labels = {
     videoFallback: "Abrir vista previa en MP4",
     watch: (name: string, seconds: number) =>
       `Ver la secuencia de evidencia de ${name} · ${seconds} s`,
+    videoKicker: "Evidencia de producto / Expediente del caso",
     rolePrompt: "Equipos de contratación y producto",
     roleTitle: "¿Buscas a alguien que conecte criterio de producto con ejecución?",
     roleBody:
@@ -118,7 +120,7 @@ const labels = {
       "Trae el problema del cliente, los traspasos y las restricciones. Puedo ayudar a convertirlos en un sistema operativo más claro.",
     projectAction: "Compartir un proyecto",
     whatsapp: "Empezar por WhatsApp",
-    next: "Continuar el atlas",
+    next: "Siguiente caso",
     nextAria: "Siguiente caso de estudio",
     nextContext: "Un sistema relacionado, con una restricción operativa distinta.",
     sourceFact: "Código",
@@ -402,6 +404,7 @@ export function CaseStudyPage({
                     sources={walkthrough.sources}
                     poster={walkthrough.poster}
                     label={ui.watch(productName, Math.round(walkthrough.durationSeconds))}
+                    kicker={ui.videoKicker}
                     description={copy.videoDescription}
                     transcript={copy.videoTranscript}
                     transcriptLabel={ui.transcript}
@@ -469,7 +472,7 @@ export function CaseStudyPage({
                   <ActionLink href={emailHref(locale, "project")} variant="inverse">
                     {ui.projectAction}
                   </ActionLink>
-                  <ActionLink href={whatsappHref(locale)} variant="secondary" external>
+                  <ActionLink href={whatsappHref(locale)} variant="secondary" tone="inverse" external>
                     {ui.whatsapp}
                   </ActionLink>
                 </div>

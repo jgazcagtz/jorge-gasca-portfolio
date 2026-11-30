@@ -9,6 +9,8 @@ type VideoWalkthroughProps = {
   };
   poster: string;
   label: string;
+  /** Localized decorative kicker shown on the poster button. */
+  kicker: string;
   description: string;
   transcript: string;
   transcriptLabel: string;
@@ -20,6 +22,7 @@ export function VideoWalkthrough({
   sources,
   poster,
   label,
+  kicker,
   description,
   transcript,
   transcriptLabel,
@@ -89,7 +92,7 @@ export function VideoWalkthrough({
           data-testid="walkthrough-play"
         >
           <span className="walkthroughPattern" aria-hidden="true" />
-          <span className="walkthroughKicker" aria-hidden="true">Product proof / Case file</span>
+          <span className="walkthroughKicker" aria-hidden="true">{kicker}</span>
           <span className="playControl" aria-hidden="true">
             <span>▶</span>
           </span>

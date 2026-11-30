@@ -920,9 +920,13 @@
   padding-top: 32px;
 }
 
-.contactGrid article > div a[data-variant="secondary"] {
-  border-color: color-mix(in srgb, var(--text-inverse) 42%, transparent);
-  color: var(--text-inverse);
+/* The global focus ring uses --focus, a dark blue in the light theme, which
+   disappears on this dark inverse panel; lift the ring to the inverse ink. */
+.contactSection :global(a:focus-visible),
+.contactSection :global(button:focus-visible),
+.contactSection :global([tabindex]:focus-visible),
+.contactSection :global(summary:focus-visible) {
+  outline-color: var(--text-inverse);
 }
 
 .faqSection {

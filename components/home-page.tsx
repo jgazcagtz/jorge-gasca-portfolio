@@ -8,6 +8,7 @@ import {
   MetaLabel,
 } from "@/components/design-primitives";
 import { TrackedLink } from "@/components/analytics/tracked-link";
+import { AutomationLabOverview } from "@/components/automation-lab-overview";
 import { LazyAutomationLab } from "@/components/lazy-automation-lab";
 import { RevealController } from "@/components/reveal-controller";
 import {
@@ -57,7 +58,7 @@ const fieldLabels = {
     top: "HUMAN / SYSTEMS",
     location: "MX / REMOTE",
     availability: "Availability",
-    result: "Verified result",
+    result: "Result",
     metrics: "Key metrics",
     role: "Jorge’s role",
     partnerAria: "Jorge Gasca’s Marblism partner disclosure",
@@ -72,7 +73,7 @@ const fieldLabels = {
     top: "HUMANO / SISTEMAS",
     location: "MX / REMOTO",
     availability: "Disponibilidad",
-    result: "Resultado verificado",
+    result: "Resultado",
     metrics: "Métricas clave",
     role: "Rol de Jorge",
     partnerAria: "Declaración del enlace de partner de Marblism de Jorge Gasca",
@@ -367,6 +368,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           body={copy.automationLab.intro}
           id="automation-title"
         />
+        <AutomationLabOverview locale={locale} />
         <LazyAutomationLab locale={locale} />
       </section>
 
@@ -398,8 +400,10 @@ export function HomePage({ locale }: { locale: Locale }) {
                 <h3>{step.title}</h3>
                 <p>{step.body}</p>
               </div>
-              <ul aria-label={copy.skills.groups[index].title}>
-                {copy.skills.groups[index].items.map((item) => <li key={item}>{item}</li>)}
+              {/* Capabilities are declared per step in content, not paired
+                  by array position with an unrelated skills list. */}
+              <ul aria-label={step.capabilities.title}>
+                {step.capabilities.items.map((item) => <li key={item}>{item}</li>)}
               </ul>
             </li>
           ))}
@@ -513,7 +517,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             <p>{copy.contact.rolesBody}</p>
             <div>
               <ActionLink href={emailHref(locale, "role")} variant="inverse">{copy.contact.email}</ActionLink>
-              <ActionLink href={CONTACT.linkedIn} variant="secondary" external>{copy.contact.linkedIn}</ActionLink>
+              <ActionLink href={CONTACT.linkedIn} variant="secondary" tone="inverse" external>{copy.contact.linkedIn}</ActionLink>
             </div>
           </article>
           <article>
@@ -522,7 +526,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             <p>{copy.contact.projectsBody}</p>
             <div>
               <ActionLink href={emailHref(locale, "project")} variant="inverse">{copy.contact.email}</ActionLink>
-              <ActionLink href={whatsappHref(locale)} variant="secondary" external>{copy.contact.whatsapp}</ActionLink>
+              <ActionLink href={whatsappHref(locale)} variant="secondary" tone="inverse" external>{copy.contact.whatsapp}</ActionLink>
             </div>
           </article>
         </div>

@@ -5,24 +5,27 @@ import styles from "./scroll-fx.module.css";
  * while the monogram deconstructs letterforms → circuit → iris, ending in an
  * ink flood that hands off into the contact section below. Decorative only;
  * without JS the monogram simply rests in its letterform state.
+ *
+ * Copy stays stage-correct and factual: it echoes the work section's own
+ * framing ("Selected work") and the honest stage range of the case studies
+ * (live products through pilots and demos). No blanket "zero failures"
+ * claims, no unsupported date range, and no non-route URL.
  */
 
 const labels = {
   en: {
     frame: "JG — SYSTEM PORTFOLIO",
-    url: "jgasca.io/work",
-    lineA: "Seven shipped systems. Zero handoffs lost.",
+    url: "jgasca.io",
+    lineA: "Selected work. From live products to pilots and demos.",
     lineB: "Sales · CRM · AI workflows",
     statA: "07 CASES",
-    statB: "2020—2026",
   },
   es: {
     frame: "JG — PORTAFOLIO DE SISTEMAS",
-    url: "jgasca.io/work",
-    lineA: "Siete sistemas entregados. Cero traspasos perdidos.",
+    url: "jgasca.io",
+    lineA: "Proyectos destacados. De productos en vivo a pilotos y demos.",
     lineB: "Ventas · CRM · flujos de IA",
     statA: "07 CASOS",
-    statB: "2020—2026",
   },
 } as const;
 
@@ -47,7 +50,6 @@ export function FinaleZoom({ locale }: { locale: "en" | "es" }) {
               <span>{t.lineB}</span>
               <span className={styles.finaleStats}>
                 <i>{t.statA}</i>
-                <i>{t.statB}</i>
               </span>
             </span>
           </span>

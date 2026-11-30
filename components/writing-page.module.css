@@ -53,6 +53,19 @@
   text-transform: uppercase;
 }
 
+.postCardMeta a,
+.postHeaderMeta a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.postCardMeta a:focus-visible,
+.postHeaderMeta a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
 .postCard h2 {
   margin: 0;
   font-family: var(--font-display), Georgia, serif;
@@ -142,6 +155,21 @@
   padding-top: clamp(28px, 4vw, 40px);
 }
 
+.postBody section {
+  display: grid;
+  gap: 18px;
+}
+
+.postBody h2 {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: var(--step-1);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
 .postBody p {
   margin: 0;
   font-size: var(--step-0);
@@ -152,12 +180,22 @@
   margin-block-start: 0;
 }
 
-.postBody p:first-of-type::first-letter {
+.postBody > section:first-of-type > p:first-of-type::first-letter {
   font-family: var(--font-display), Georgia, serif;
   font-size: 3.1em;
   float: left;
   line-height: 0.82;
   margin: 0.04em 0.12em 0 0;
+}
+
+.postBody a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.postBody a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
 }
 
 .postFooter {

@@ -2,9 +2,12 @@ import type { CSSProperties } from "react";
 import styles from "./scroll-fx.module.css";
 
 /**
- * "System readiness" gauge — a battery-style meter that charges as the
- * experience section scrolls past, with a counting readout and state label.
- * Purely decorative; the accessible timeline copy stays untouched.
+ * Process meter — a decorative scroll-driven illustration of the four-step
+ * working process. It deliberately carries no literal stats: no percentage,
+ * no counter, no readiness claim. The strip fills and the pulse dots light
+ * up as the section scrolls past, and the phase words below track the same
+ * progress. Without JS or with reduced motion it rests in a neutral state —
+ * never a "0%"-style readout.
  */
 
 const stateWords = {
@@ -12,17 +15,19 @@ const stateWords = {
   es: ["Señal", "Diseño", "Automatizar", "Verificar"],
 } as const;
 
+const titles = {
+  en: "Process in motion",
+  es: "Proceso en marcha",
+} as const;
+
 export function ExperienceMeter({ locale }: { locale: "en" | "es" }) {
   const words = stateWords[locale];
   return (
     <div className={styles.meter} data-fx="meter" data-fx-meter-block aria-hidden="true">
       <div className={styles.meterHead}>
-        <span className={styles.meterTitle}>
-          {locale === "en" ? "System readiness" : "Preparación del sistema"}
-        </span>
-        <span className={styles.meterReadout}>
-          <span data-fx-meter-value>0</span>
-          <i>%</i>
+        <span className={styles.meterTitle}>{titles[locale]}</span>
+        <span className={styles.meterPulse}>
+          <i /><i /><i />
         </span>
       </div>
       <div className={styles.meterTrack}>
