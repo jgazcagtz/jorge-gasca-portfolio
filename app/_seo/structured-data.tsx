@@ -1,5 +1,5 @@
 import {
-  caseStudies,
+  listedCaseStudies,
   type CaseStudy,
 } from "@/lib/case-studies";
 import {
@@ -105,7 +105,9 @@ export function homeStructuredData(locale: Locale) {
         inLanguage: locale,
         mainEntity: { "@id": PERSON_ID },
         isPartOf: { "@id": WEBSITE_ID },
-        hasPart: caseStudies.map((study) => ({
+        // Only the studies the home page actually lists are parts of it;
+        // unlisted case pages remain reachable on their own.
+        hasPart: listedCaseStudies.map((study) => ({
           "@id": `${absoluteUrl(localePath(locale, `/work/${study.slug}`))}#case-study`,
         })),
       },
@@ -167,7 +169,8 @@ export function caseStudyStructuredData(
         about: {
           "@type": "SoftwareApplication",
           name: productName,
-          url: study.liveUrl,
+          // Private internal tools have no public URL; omit rather than invent.
+          ...(study.liveUrl ? { url: study.liveUrl } : {}),
         },
       },
       {

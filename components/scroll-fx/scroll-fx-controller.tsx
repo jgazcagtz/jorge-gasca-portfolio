@@ -337,6 +337,21 @@ export function ScrollFxController() {
         }
       };
 
+      /** The work track pins below the sticky site header, so its sticky range
+       * starts at the header's height rather than at the viewport top. */
+      const trackPin = (stageRect: DOMRect) => {
+        const offset =
+          Number.parseFloat(
+            getComputedStyle(document.documentElement).getPropertyValue(
+              "--header-height",
+            ),
+          ) || 0;
+        return {
+          offset,
+          range: Math.max(1, stageRect.height - window.innerHeight + offset),
+        };
+      };
+
       /** Reads fresh rects and returns the document scroll position that shows
        * the focused card fully inside the pinned viewport — or null when it is
        * already visible. Geometry is computed per call; nothing is cached. */
@@ -344,21 +359,26 @@ export function ScrollFxController() {
         if (!trackEl || !workViewport || !trackStrip) return null;
         const vh = window.innerHeight;
         const stageRect = trackEl.getBoundingClientRect();
-        const pinRange = Math.max(1, stageRect.height - vh);
+        const { offset: pinOffset, range: pinRange } = trackPin(stageRect);
         const y = window.scrollY;
-        const p = clamp(-stageRect.top / pinRange);
+        const p = clamp((pinOffset - stageRect.top) / pinRange);
         const trackRect = trackStrip.getBoundingClientRect();
-        const viewportWidth = workViewport.clientWidth;
-        const shift = viewportWidth - trackRect.width;
+        const viewportRect = workViewport.getBoundingClientRect();
+        const shift = workViewport.clientWidth - trackRect.width;
         if (shift >= -1) return null; // track fits; nothing to correct
         const trackLeft0 = trackRect.left - p * shift;
         const cardRect = card.getBoundingClientRect();
-        const gutter =
-          Number.parseFloat(getComputedStyle(trackStrip).paddingLeft) || 24;
+        // The visible band, in client coordinates: the pinned viewport's box
+        // minus the track's own horizontal padding (read, not assumed).
+        const trackStyle = getComputedStyle(trackStrip);
+        const leftBound =
+          viewportRect.left + (Number.parseFloat(trackStyle.paddingLeft) || 0);
+        const rightBound =
+          viewportRect.right - (Number.parseFloat(trackStyle.paddingRight) || 0);
         if (
-          cardRect.left >= gutter - 1 &&
-          cardRect.right <= viewportWidth - gutter + 1 &&
-          cardRect.top >= -1 &&
+          cardRect.left >= leftBound - 1 &&
+          cardRect.right <= rightBound + 1 &&
+          cardRect.top >= pinOffset - 1 &&
           cardRect.bottom <= vh + 1
         ) {
           return null; // already fully visible
@@ -366,17 +386,19 @@ export function ScrollFxController() {
         const anchor = trackLeft0 + (cardRect.left - trackRect.left);
         const cardWidth = cardRect.width;
         // cardScreenLeft(p) = anchor + p * shift, decreasing in p (shift < 0).
-        const pMin = (viewportWidth - gutter - cardWidth - anchor) / shift;
-        const pMax = (gutter - anchor) / shift;
+        const pMin = (rightBound - cardWidth - anchor) / shift;
+        const pMax = (leftBound - anchor) / shift;
         let pTarget: number;
         if (pMin <= pMax) {
           // Minimal movement: clamp current progress into the visible band.
           pTarget = clamp(p, pMin, pMax);
         } else {
           // Card wider than the visible span: center it instead of clipping.
-          pTarget = (viewportWidth / 2 - cardWidth / 2 - anchor) / shift;
+          pTarget =
+            (leftBound + (rightBound - leftBound - cardWidth) / 2 - anchor) /
+            shift;
         }
-        return stageRect.top + y + clamp(pTarget) * pinRange;
+        return stageRect.top - pinOffset + y + clamp(pTarget) * pinRange;
       };
 
       /** Per-frame correction while a focus session is live. Returns true
@@ -462,16 +484,20 @@ export function ScrollFxController() {
         }
 
         for (const { t, rect } of frames) {
+          // The track pins below the sticky header; the other pinned stages
+          // pin at the viewport top.
+          const pinOffset =
+            t.kind === "pin" && t.key === "track" ? trackPin(rect).offset : 0;
           const range =
             t.kind === "pin"
-              ? Math.max(1, rect.height - vh)
+              ? Math.max(1, rect.height - vh + pinOffset)
               : t.kind === "exit"
                 ? Math.max(1, rect.height)
                 : Math.max(1, vh * 0.9 + rect.height);
           const p =
             t.kind === "enter"
               ? clamp((vh - rect.top) / range)
-              : clamp(-rect.top / range);
+              : clamp((pinOffset - rect.top) / range);
           if (Math.abs(p - t.p) < 0.0006) continue;
           t.p = p;
           dirty = true;

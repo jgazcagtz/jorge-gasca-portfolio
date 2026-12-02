@@ -454,6 +454,159 @@
   will-change: transform;
 }
 
+/* ---------- Pinned track card composition (enhanced desktop) ----------
+   Inside the pinned viewport every card is exactly as tall as the visible
+   area: a flexible media band on top and a content-sized text block below.
+   This keeps each card whole — never cropped by the header or the fold —
+   and gives the strip one shared top edge and rhythm. The static and mobile
+   layouts keep their own composition above. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  :global(html.fx-enhanced) [data-fx="track"] .productCard {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  /* Media band: fills whatever height the text block leaves. The visual is
+     positioned absolutely inside it so the image chain always resolves. */
+  :global(html.fx-enhanced) [data-fx="track"] .productMedia {
+    order: initial;
+    min-height: 0;
+  }
+
+  :global(html.fx-enhanced) [data-fx="track"] .productMediaVisual {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Landing captures keep their hero at the top, so anchor the crop there. */
+  :global(html.fx-enhanced) [data-fx="track"] .productMediaVisual img {
+    object-position: top center;
+  }
+
+  /* One composition for every card, including the lead and OrdenAI (both use
+     other arrangements in the static layout). */
+  :global(html.fx-enhanced) [data-fx="track"] .productBody,
+  :global(html.fx-enhanced) [data-fx="track"] .productCard[data-variant="lead"] .productBody,
+  :global(html.fx-enhanced) [data-fx="track"] .productCard[data-product="ordenai"] .productBody {
+    padding: clamp(16px, 2.6svh, 30px) clamp(22px, 2.6vw, 40px) clamp(16px, 2.4svh, 28px);
+    border-top: 4px solid var(--case-accent);
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+  }
+
+  :global(html.fx-enhanced) [data-fx="track"] .productBody h3,
+  :global(html.fx-enhanced) [data-fx="track"] .productCard[data-variant="lead"] .productBody h3 {
+    margin-top: 12px;
+    font-size: clamp(1.6rem, 0.7rem + 1.5vw, 2.5rem);
+    line-height: 1;
+  }
+
+  :global(html.fx-enhanced) [data-fx="track"] .productSummary {
+    margin-top: 10px;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  :global(html.fx-enhanced) [data-fx="track"] .cardResult {
+    padding-top: 14px;
+  }
+
+  :global(html.fx-enhanced) [data-fx="track"] .cardResult p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  :global(html.fx-enhanced) [data-fx="track"] .textLink {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+}
+
+/* Short laptop screens: tighten the text block so the media band keeps a
+   useful height. */
+@media (min-width: 901px) and (max-height: 780px) and (prefers-reduced-motion: no-preference) {
+  :global(html.fx-enhanced) [data-fx="track"] .productBody,
+  :global(html.fx-enhanced) [data-fx="track"] .productCard[data-variant="lead"] .productBody,
+  :global(html.fx-enhanced) [data-fx="track"] .productCard[data-product="ordenai"] .productBody {
+    padding: 14px clamp(18px, 2.2vw, 30px) 14px;
+  }
+
+  :global(html.fx-enhanced) [data-fx="track"] .productBody h3,
+  :global(html.fx-enhanced) [data-fx="track"] .productCard[data-variant="lead"] .productBody h3 {
+    margin-top: 8px;
+    font-size: clamp(1.4rem, 0.6rem + 1.3vw, 2rem);
+  }
+
+  :global(html.fx-enhanced) [data-fx="track"] .productSummary {
+    margin-top: 8px;
+    -webkit-line-clamp: 1;
+  }
+
+  :global(html.fx-enhanced) [data-fx="track"] .cardResult {
+    padding-top: 10px;
+  }
+
+  :global(html.fx-enhanced) [data-fx="track"] .cardResult p {
+    -webkit-line-clamp: 1;
+  }
+
+  :global(html.fx-enhanced) [data-fx="track"] .textLink {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+}
+
+/* ---------- Web-development set: two cards side by side, using the same
+   media-band-over-text composition as the signature cards, so landscape
+   evidence is never squeezed into a portrait column. */
+.webGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 20px;
+}
+
+.productCard[data-variant="wide"] .productMedia {
+  aspect-ratio: 16 / 9;
+}
+
+.productCard[data-variant="wide"] .productMediaVisual {
+  position: absolute;
+  inset: 0;
+}
+
+.productCard[data-variant="wide"] .productMediaVisual img {
+  aspect-ratio: auto;
+}
+
+.productCard[data-variant="wide"] .productBody {
+  padding: 26px 28px 24px;
+}
+
+.productCard[data-variant="wide"] .productBody h3 {
+  margin-top: 18px;
+  font-size: var(--step-2);
+}
+
+.productCard[data-variant="wide"] .productSummary {
+  font-size: 0.88rem;
+}
+
+.productCard[data-variant="wide"] .cardResult {
+  padding-top: 18px;
+}
+
+/* A schematic keeps its title and "not a screenshot" stamp in view. */
+.productMedia[data-classification="diagram"] .productMediaVisual img {
+  object-position: top center;
+}
+
 .cardIndex,
 .cardStage {
   position: absolute;
@@ -1080,6 +1233,11 @@
     grid-column: 1 / -1;
   }
 
+  /* Web cards stack into one column; each keeps its media band and text. */
+  .webGrid {
+    grid-template-columns: 1fr;
+  }
+
   .testimonialsGrid {
     grid-template-columns: 1fr;
   }
@@ -1232,13 +1390,15 @@
 
   .productBody,
   .productCard[data-variant="lead"] .productBody,
-  .productCard[data-variant="compact"] .productBody {
+  .productCard[data-variant="compact"] .productBody,
+  .productCard[data-variant="wide"] .productBody {
     padding: 20px 18px;
   }
 
   .productBody h3,
   .productCard[data-variant="lead"] .productBody h3,
-  .productCard[data-variant="compact"] .productBody h3 {
+  .productCard[data-variant="compact"] .productBody h3,
+  .productCard[data-variant="wide"] .productBody h3 {
     font-size: clamp(2rem, 10vw, 2.65rem);
   }
 
@@ -1248,6 +1408,12 @@
 
   .productCard[data-variant="compact"] .productSummary {
     display: none;
+  }
+
+  /* On phones the band is short; give web cards a taller one so the stage
+     chip does not cover most of the evidence. */
+  .productCard[data-variant="wide"] .productMedia {
+    aspect-ratio: 3 / 2;
   }
 
   .approachTrace > li {

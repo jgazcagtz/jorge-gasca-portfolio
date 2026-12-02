@@ -27,6 +27,7 @@ export type HomeCopy = {
     title: string;
     intro: string;
     featured: string;
+    web: string;
     labs: string;
     viewCase: string;
   };
@@ -123,14 +124,15 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       languages: "Spanish and English",
       primaryCta: "Explore signature work",
       secondaryCta: "Start a conversation",
-      proofLabel: "Seven products. Clear ownership. Honest evidence.",
+      proofLabel: "{count} projects. Clear ownership. Honest evidence.",
     },
     work: {
       eyebrow: "Selected work",
       title: "Proof of how I think, build, and deliver.",
       intro:
-        "Three signature systems lead the story. Every case makes the problem, my role, the result, and the limits easy to scan before you go deeper.",
+        "Three signature systems lead the story, followed by web-development work and more products. Every case makes the problem, my role, the result, and the limits easy to scan before you go deeper.",
       featured: "Signature work",
+      web: "Web development",
       labs: "More products and experiments",
       viewCase: "Read case study",
     },
@@ -252,7 +254,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         },
         {
           question: "What does the portfolio evidence show?",
-          answer: "Seven products with clear ownership and honest limitations. Each case study labels its stage (live MVP, live pilot, simulated POC), separates what shipped from what it changed, and states which checks were verified and what stayed hard, with privacy-reviewed desktop, mobile, and walkthrough media."
+          answer: "Each case study labels its stage (live MVP, live pilot, simulated POC, live client site), separates what shipped from what it changed, and states which checks were verified and what stayed hard, with privacy-reviewed desktop, mobile, and walkthrough media."
         },
         {
           question: "Where can I see role-focused CVs?",
@@ -301,14 +303,15 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       languages: "Español e inglés",
       primaryCta: "Explorar proyectos clave",
       secondaryCta: "Iniciar una conversación",
-      proofLabel: "Siete productos. Responsabilidad clara. Evidencia honesta.",
+      proofLabel: "{count} proyectos. Responsabilidad clara. Evidencia honesta.",
     },
     work: {
       eyebrow: "Proyectos destacados",
       title: "Evidencia de cómo pienso, construyo y entrego.",
       intro:
-        "Tres sistemas clave abren la historia. Cada caso permite entender rápido el problema, mi rol, el resultado y los límites antes de profundizar.",
+        "Tres sistemas clave abren la historia, seguidos por proyectos de desarrollo web y más productos. Cada caso permite entender rápido el problema, mi rol, el resultado y los límites antes de profundizar.",
       featured: "Proyectos clave",
+      web: "Desarrollo web",
       labs: "Más productos y experimentos",
       viewCase: "Ver proyecto",
     },
@@ -430,7 +433,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         },
         {
           question: "¿Qué muestra la evidencia del portafolio?",
-          answer: "Siete productos con responsabilidad clara y límites honestos. Cada caso etiqueta su etapa (MVP en vivo, piloto en vivo, POC simulado), distingue qué se lanzó de qué cambió, y señala qué revisiones quedaron verificadas y qué siguió difícil, con medios revisados en privacidad."
+          answer: "Cada caso etiqueta su etapa (MVP en vivo, piloto en vivo, POC simulado, sitio de cliente en vivo), distingue qué se lanzó de qué cambió, y señala qué revisiones quedaron verificadas y qué siguió difícil, con medios revisados en privacidad."
         },
         {
           question: "¿Dónde puedo ver los CVs por tipo de puesto?",

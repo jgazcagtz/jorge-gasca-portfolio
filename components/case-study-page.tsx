@@ -134,6 +134,7 @@ const evidenceLabels: Record<Locale, Record<EvidenceClassification, string>> = {
     "guest-runtime": "Public guest flow",
     simulation: "Simulation",
     illustration: "Illustration",
+    diagram: "Schematic · not a screenshot",
   },
   es: {
     "public-marketing": "Página pública del producto",
@@ -141,6 +142,7 @@ const evidenceLabels: Record<Locale, Record<EvidenceClassification, string>> = {
     "guest-runtime": "Recorrido público de invitado",
     simulation: "Simulación",
     illustration: "Ilustración",
+    diagram: "Esquema · no es una captura",
   },
 };
 
@@ -200,9 +202,13 @@ export function CaseStudyPage({
           <h1 id="case-title">{copy.title}</h1>
           <p className={styles.heroSummary}>{copy.summary}</p>
           <div className={styles.heroActions}>
-            <ActionLink href={study.liveUrl} external>
-              {ui.live}
-            </ActionLink>
+            {/* Private internal tools have no public URL; the stage and
+                source labels above already say so. */}
+            {study.liveUrl ? (
+              <ActionLink href={study.liveUrl} external>
+                {ui.live}
+              </ActionLink>
+            ) : null}
             {study.sourceUrl ? (
               <a
                 className={styles.sourceLink}

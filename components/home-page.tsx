@@ -23,7 +23,7 @@ import {
 } from "@/components/scroll-fx/section-heading-fx";
 import fx from "@/components/scroll-fx/scroll-fx.module.css";
 import {
-  caseStudies,
+  homeWorkGroups,
   visibleCardMetrics,
   type CaseStudy,
 } from "@/lib/case-studies";
@@ -100,18 +100,27 @@ function ProductCard({
   study,
   locale,
   variant,
+  index,
 }: {
   study: CaseStudy;
   locale: Locale;
-  variant: "lead" | "standard" | "compact";
+  variant: "lead" | "standard" | "compact" | "wide";
+  /** Visible position in the work section's reading order (1-based). */
+  index: number;
 }) {
   const copy = study.copy[locale];
   const cardStyle: CardStyle = {
     "--case-accent": accentColors[study.accent],
-    "--reveal-delay": `${Math.min(study.sequence - 1, 3) * 45}ms`,
+    "--reveal-delay": `${Math.min(index - 1, 3) * 45}ms`,
   };
   const labels = fieldLabels[locale];
   const metrics = visibleCardMetrics(study);
+  const imageSizes =
+    variant === "lead"
+      ? "(max-width: 900px) 100vw, 64vw"
+      : variant === "wide"
+        ? "(max-width: 900px) 100vw, 46vw"
+        : "(max-width: 800px) 100vw, 45vw";
 
   return (
     <article
@@ -121,17 +130,20 @@ function ProductCard({
       data-reveal
       style={cardStyle}
     >
-      <div className={styles.productMedia}>
+      <div
+        className={styles.productMedia}
+        data-classification={study.media.desktop.classification}
+      >
         <EvidenceMedia
           asset={study.media.desktop}
           locale={locale}
           role="card"
-          sizes={variant === "lead" ? "(max-width: 900px) 100vw, 64vw" : "(max-width: 800px) 100vw, 45vw"}
+          sizes={imageSizes}
           className={styles.productMediaVisual}
           transitionName={`case-${study.slug}`}
         />
         <span className={styles.cardIndex} aria-hidden="true">
-          {String(study.sequence).padStart(2, "0")}
+          {String(index).padStart(2, "0")}
         </span>
         <span className={styles.cardStage}>{copy.stageLabel}</span>
       </div>
@@ -189,16 +201,23 @@ export function HomePage({ locale }: { locale: Locale }) {
   const copy = homeCopy[locale];
   const labels = fieldLabels[locale];
   const quotes = visibleTestimonials();
-  const signature = caseStudies
-    .filter((study) => study.featured)
-    .sort((a, b) => a.sequence - b.sequence);
-  const moreWork = caseStudies
-    .filter((study) => !study.featured)
-    .sort((a, b) => a.sequence - b.sequence);
+  // Three project sets: the pinned signature track, web-development work,
+  // and the remaining products and experiments. Unlisted studies never
+  // reach this section.
+  const { signature, web, more: moreWork } = homeWorkGroups();
+  // Visible numbering follows the reading order across the three sets, so
+  // the cards read 01…N even when a study is withdrawn from the section.
+  const readingOrder = [...signature, ...web, ...moreWork];
+  const visibleIndexOf = new Map(
+    readingOrder.map((study, position) => [study.slug, position + 1]),
+  );
+  const pad = (value: number) => String(value).padStart(2, "0");
   const rangeLabel = (list: CaseStudy[]) =>
-    `${String(list[0].sequence).padStart(2, "0")}—${String(
-      list[list.length - 1].sequence,
-    ).padStart(2, "0")}`;
+    list.length > 0
+      ? `${pad(visibleIndexOf.get(list[0].slug) ?? 1)}—${pad(
+          visibleIndexOf.get(list[list.length - 1].slug) ?? 1,
+        )}`
+      : "";
 
   return (
     <main id="main-content">
@@ -254,7 +273,12 @@ export function HomePage({ locale }: { locale: Locale }) {
               <span>{labels.location}</span>
             </div>
             <figcaption>
-              <MetaLabel>{copy.hero.proofLabel}</MetaLabel>
+              <MetaLabel>
+                {copy.hero.proofLabel.replace(
+                  "{count}",
+                  String(readingOrder.length),
+                )}
+              </MetaLabel>
             </figcaption>
           </figure>
         </div>
@@ -304,11 +328,32 @@ export function HomePage({ locale }: { locale: Locale }) {
                     study={study}
                     locale={locale}
                     variant={index === 0 ? "lead" : "standard"}
+                    index={visibleIndexOf.get(study.slug) ?? index + 1}
                   />
                 ))}
               </div>
             </div>
           </div>
+
+          {web.length > 0 ? (
+            <>
+              <div className={styles.collectionHeader}>
+                <MetaLabel>{copy.work.web}</MetaLabel>
+                <span aria-hidden="true">{rangeLabel(web)}</span>
+              </div>
+              <div className={`${styles.webGrid} ${fx.moreGridFx}`}>
+                {web.map((study) => (
+                  <ProductCard
+                    key={study.slug}
+                    study={study}
+                    locale={locale}
+                    variant="wide"
+                    index={visibleIndexOf.get(study.slug) ?? 1}
+                  />
+                ))}
+              </div>
+            </>
+          ) : null}
 
           <div className={styles.collectionHeader}>
             <MetaLabel>{copy.work.labs}</MetaLabel>
@@ -316,7 +361,13 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
           <div className={`${styles.moreGrid} ${fx.moreGridFx}`}>
             {moreWork.map((study) => (
-              <ProductCard key={study.slug} study={study} locale={locale} variant="compact" />
+              <ProductCard
+                key={study.slug}
+                study={study}
+                locale={locale}
+                variant="compact"
+                index={visibleIndexOf.get(study.slug) ?? 1}
+              />
             ))}
           </div>
         </div>
