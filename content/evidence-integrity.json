@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "reviewedAt": "2026-08-12",
+  "reviewedAt": "2026-12-01",
   "reviewer": "Privacy and file-identity review completed under portfolio-owner direction",
   "assets": [
     {
@@ -357,6 +357,54 @@
       "mimeType": "image/png",
       "sha256": "399ea273dce44c79a30e4d543561966135645855b639ef648c81cc8b8949a810",
       "bytes": 108228,
+      "publicUseApproved": true,
+      "privacyReviewed": true,
+      "publicationBasis": "owner-authorized-portfolio-evidence"
+    },
+    {
+      "id": "musas-beauty-desktop-png",
+      "assetId": "musas-beauty-desktop",
+      "src": "/evidence/musas-beauty/musas-beauty-desktop.png",
+      "format": "png",
+      "mimeType": "image/png",
+      "sha256": "6c0472cfafb3e7ee1c20c837cfce9dd50eee42931d48f61580a3714d0cad44b0",
+      "bytes": 985832,
+      "publicUseApproved": true,
+      "privacyReviewed": true,
+      "publicationBasis": "owner-authorized-portfolio-evidence"
+    },
+    {
+      "id": "musas-beauty-mobile-png",
+      "assetId": "musas-beauty-mobile",
+      "src": "/evidence/musas-beauty/musas-beauty-mobile.png",
+      "format": "png",
+      "mimeType": "image/png",
+      "sha256": "fbb0a86445537173874cc95a19575365b839701228d9c1505acec36240dda8f3",
+      "bytes": 276611,
+      "publicUseApproved": true,
+      "privacyReviewed": true,
+      "publicationBasis": "owner-authorized-portfolio-evidence"
+    },
+    {
+      "id": "ixeli-desktop-png",
+      "assetId": "ixeli-desktop",
+      "src": "/evidence/ixeli/ixeli-desktop.png",
+      "format": "png",
+      "mimeType": "image/png",
+      "sha256": "7ca0a4415e72172e286a2d9132e52f45c2093f8ecdbb10d74893b55c49552167",
+      "bytes": 114483,
+      "publicUseApproved": true,
+      "privacyReviewed": true,
+      "publicationBasis": "owner-authorized-portfolio-evidence"
+    },
+    {
+      "id": "ixeli-mobile-png",
+      "assetId": "ixeli-mobile",
+      "src": "/evidence/ixeli/ixeli-mobile.png",
+      "format": "png",
+      "mimeType": "image/png",
+      "sha256": "fa3231f05ab08bbe755f380ef61eba9c12a529f5f9779bd5ad7cfcb47d924050",
+      "bytes": 43383,
       "publicUseApproved": true,
       "privacyReviewed": true,
       "publicationBasis": "owner-authorized-portfolio-evidence"

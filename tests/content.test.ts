@@ -5,6 +5,9 @@ import { describe, expect, it } from "vitest";
 import {
   caseStudies,
   caseStudySlugs,
+  getNextCaseStudy,
+  homeWorkGroups,
+  listedCaseStudies,
   type CaseStudy,
   type EvidenceAsset,
 } from "../lib/case-studies";
@@ -51,6 +54,8 @@ const expectedLaunchSlugs = [
   "zentix-office",
   "tonalli-ai",
   "pizzago",
+  "musas-beauty",
+  "ixeli",
 ] as const;
 const locales = ["en", "es"] as const;
 const evidenceClassifications = [
@@ -59,6 +64,7 @@ const evidenceClassifications = [
   "guest-runtime",
   "simulation",
   "illustration",
+  "diagram",
 ] as const;
 
 function evidenceAssets(study: CaseStudy): EvidenceAsset[] {
@@ -96,12 +102,85 @@ describe("portfolio content contract", () => {
       "minitiendai",
       "ordenai",
     ]);
-    expect(caseStudies.filter((study) => !study.featured)).toHaveLength(4);
+    expect(caseStudies.filter((study) => !study.featured)).toHaveLength(6);
+  });
+
+  it("lists eight studies on the home page in three groups and never an unlisted one", () => {
+    const { signature, web, more } = homeWorkGroups();
+    expect(signature.map((study) => study.slug)).toEqual([
+      "zentix",
+      "minitiendai",
+      "ordenai",
+    ]);
+    expect(web.map((study) => study.slug)).toEqual(["musas-beauty", "ixeli"]);
+    expect(more.map((study) => study.slug)).toEqual([
+      "hablaya",
+      "tonalli-ai",
+      "pizzago",
+    ]);
+
+    // Zentix Office is withdrawn from the home section but stays published.
+    expect(caseStudies.find((study) => study.slug === "zentix-office")?.unlisted).toBe(true);
+    expect(listedCaseStudies.map((study) => study.slug)).not.toContain(
+      "zentix-office",
+    );
+    expect(listedCaseStudies).toHaveLength(8);
+    expect(
+      [...signature, ...web, ...more].map((study) => study.slug).sort(),
+    ).toEqual(listedCaseStudies.map((study) => study.slug).sort());
+
+    // Every listed study is a reachable "next case"; an unlisted one never is.
+    for (const study of caseStudies) {
+      expect(getNextCaseStudy(study.slug).unlisted, study.slug).not.toBe(true);
+    }
+    // A withdrawn study does not break the chain around it.
+    expect(getNextCaseStudy("hablaya").slug).toBe("tonalli-ai");
+    expect(getNextCaseStudy("ixeli").slug).toBe("zentix");
+  });
+
+  it("gives the web-development projects honest stages, evidence, and no walkthrough", () => {
+    const musas = caseStudies.find((study) => study.slug === "musas-beauty");
+    const ixeli = caseStudies.find((study) => study.slug === "ixeli");
+
+    expect(musas).toMatchObject({
+      group: "web",
+      stage: "live-client-site",
+      sourceVisibility: "private",
+      liveUrl: "https://musas.beauty/",
+    });
+    expect(musas?.media.walkthrough).toBeNull();
+    expect(musas?.media.desktop.classification).toBe("public-marketing");
+
+    // A private internal tool publishes no URL and no invented screenshot.
+    expect(ixeli).toMatchObject({ group: "web", stage: "internal-tool" });
+    expect(ixeli?.liveUrl).toBeUndefined();
+    expect(ixeli?.sourceUrl).toBeUndefined();
+    expect(ixeli?.media.walkthrough).toBeNull();
+    expect(ixeli?.media.desktop.classification).toBe("diagram");
+    expect(ixeli?.media.mobile.classification).toBe("diagram");
+    for (const locale of locales) {
+      // Shared authorship and the schematic nature are stated, not implied.
+      expect(ixeli?.copy[locale].limitations.join(" ").toLowerCase()).toContain(
+        locale === "en" ? "not a capture" : "no una captura",
+      );
+      expect(ixeli?.copy[locale].limitations.join(" ").toLowerCase()).toContain(
+        locale === "en" ? "most of the codebase" : "la mayor parte del código",
+      );
+      expect(musas?.copy[locale].limitations.join(" ").toLowerCase()).toContain(
+        locale === "en" ? "not processed online" : "no se procesan en línea",
+      );
+    }
   });
 
   it("keeps public and private source policies explicit", () => {
     for (const study of caseStudies) {
-      expect(() => new URL(study.liveUrl)).not.toThrow();
+      const liveUrl = study.liveUrl;
+      if (liveUrl) {
+        expect(() => new URL(liveUrl)).not.toThrow();
+      } else {
+        // Only a private internal tool may omit its public URL.
+        expect(study.stage).toBe("internal-tool");
+      }
       if (study.sourceVisibility === "public") {
         expect(study.sourceUrl).toBeDefined();
         expect(() => new URL(study.sourceUrl ?? "")).not.toThrow();

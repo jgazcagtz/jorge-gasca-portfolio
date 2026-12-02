@@ -7,14 +7,17 @@ export type CaseStudySlug =
   | "ordenai"
   | "zentix-office"
   | "tonalli-ai"
-  | "pizzago";
+  | "pizzago"
+  | "musas-beauty"
+  | "ixeli";
 
 export type EvidenceClassification =
   | "public-marketing"
   | "synthetic-demo"
   | "guest-runtime"
   | "simulation"
-  | "illustration";
+  | "illustration"
+  | "diagram";
 
 type EvidenceAssetBase = {
   id: string;
@@ -88,15 +91,22 @@ export type CaseStudy = {
   slug: CaseStudySlug;
   featured: boolean;
   sequence: number;
+  /** Withdrawn from the home work section; the case page stays reachable. */
+  unlisted?: boolean;
+  /** "web" groups client and internal web-development work on the home page. */
+  group?: "web";
   stage:
     | "live-saas"
     | "live-edtech"
     | "live-mvp"
     | "live-pilot"
     | "simulated-poc"
-    | "live-demo";
+    | "live-demo"
+    | "live-client-site"
+    | "internal-tool";
   sourceVisibility: "private" | "public";
-  liveUrl: string;
+  /** Absent when there is no public URL (private internal tools). */
+  liveUrl?: string;
   sourceUrl?: string;
   accent: "violet" | "coral" | "lime" | "orange" | "blue" | "cyan";
   stack: string[];
@@ -113,6 +123,8 @@ const makeMedia = (
     captureDate?: string;
     classification: EvidenceClassification;
     walkthroughClassification?: EvidenceClassification;
+    /** `false` when no walkthrough video is published for this project. */
+    walkthrough?: boolean;
     alt: Record<Locale, string>;
     caveat: Record<Locale, string>;
     durationSeconds: number;
@@ -151,24 +163,28 @@ const makeMedia = (
         es: `${config.product.es} en móvil.`,
       },
     },
-    walkthrough: {
-      ...common,
-      classification: config.walkthroughClassification ?? config.classification,
-      id: `${config.slug}-walkthrough`,
-      kind: "video",
-      src: `${basePath}-walkthrough.webm`,
-      poster: `${basePath}-desktop.png`,
-      sources: {
-        webm: `${basePath}-walkthrough.webm`,
-        mp4: `${basePath}-walkthrough.mp4`,
-      },
-      durationSeconds: config.durationSeconds,
-      viewport: { width: 1440, height: 900 },
-      caption: {
-        en: `Short walkthrough of ${config.product.en}.`,
-        es: `Recorrido breve por ${config.product.es}.`,
-      },
-    },
+    walkthrough:
+      config.walkthrough === false
+        ? null
+        : {
+            ...common,
+            classification:
+              config.walkthroughClassification ?? config.classification,
+            id: `${config.slug}-walkthrough`,
+            kind: "video",
+            src: `${basePath}-walkthrough.webm`,
+            poster: `${basePath}-desktop.png`,
+            sources: {
+              webm: `${basePath}-walkthrough.webm`,
+              mp4: `${basePath}-walkthrough.mp4`,
+            },
+            durationSeconds: config.durationSeconds,
+            viewport: { width: 1440, height: 900 },
+            caption: {
+              en: `Short walkthrough of ${config.product.en}.`,
+              es: `Recorrido breve por ${config.product.es}.`,
+            },
+          },
   };
 };
 
@@ -727,6 +743,8 @@ export const caseStudies: CaseStudy[] = [
     slug: "zentix-office",
     featured: false,
     sequence: 5,
+    // Withdrawn from the home work section; the case page stays reachable.
+    unlisted: true,
     stage: "simulated-poc",
     sourceVisibility: "private",
     liveUrl: "https://zentix-office.vercel.app/demo/",
@@ -1120,6 +1138,248 @@ export const caseStudies: CaseStudy[] = [
       },
     },
   },
+  {
+    slug: "musas-beauty",
+    featured: false,
+    sequence: 8,
+    group: "web",
+    stage: "live-client-site",
+    sourceVisibility: "private",
+    liveUrl: "https://musas.beauty/",
+    accent: "violet",
+    stack: [
+      "Next.js 15",
+      "TypeScript",
+      "Tailwind CSS",
+      "Google Sheets API",
+      "DeepSeek",
+      "Vercel",
+    ],
+    media: makeMedia({
+      slug: "musas-beauty",
+      product: { en: "Musas Care & Body", es: "Musas Care & Body" },
+      captureUrl: "https://musas.beauty/",
+      captureDate: "2026-12-01",
+      classification: "public-marketing",
+      walkthrough: false,
+      alt: {
+        en: "Musas Care & Body homepage with its headline, appointment buttons, and a line-art portrait illustration.",
+        es: "Portada de Musas Care & Body con su titular, botones para agendar y una ilustración de línea de un rostro.",
+      },
+      caveat: {
+        en: "Only the public marketing homepage is shown. No appointment record, client account, admin panel, or conversation with the assistant was opened or captured.",
+        es: "Solo se muestra la portada pública del sitio. No se abrió ni capturó ninguna cita, cuenta de clienta, panel de administración ni conversación con la asistente.",
+      },
+      durationSeconds: 0,
+    }),
+    copy: {
+      en: {
+        title: "Musas Care & Body — A studio website with real appointment booking",
+        seoTitle: "Musas Care & Body Case Study | Jorge Gasca",
+        seoDescription:
+          "How Jorge Gasca built musas.beauty: a studio website with a treatment guide, real appointment booking into Google Sheets, an AI assistant, and a private admin panel.",
+        stageLabel: "Live client website",
+        sourceLabel: "Private source",
+        role: "Full-stack web developer",
+        cardResult:
+          "Built and shipped the studio's production site: treatments guide, real appointment booking into the studio's spreadsheet, an AI assistant, and a private admin panel.",
+        summary:
+          "musas.beauty is the website of a body-care and contouring studio in Monterrey: a guide by zone, treatments and packages, a store, an AI assistant named Musa, and appointment requests that are saved for real in the studio's Google Sheet.",
+        ownership:
+          "I designed and developed the whole site as its sole author: the public pages, the booking and chat endpoints, the private admin panel, the visual system, the deployment, and the custom domain.",
+        challenge:
+          "A studio with a personal, sensitive service needed a site that explains treatments without overpromising, lets a client request a real appointment, and gives the owner a booking log she can actually read.",
+        actions: [
+          "I designed and built the public site: zone guide, treatments, packages, store, and FAQ, with a custom visual system in Tailwind.",
+          "I built the booking flow and the server endpoint that validates each appointment and writes it to the studio's Google Sheet.",
+          "I integrated the Musa assistant as a server-side adapter with input validation, rate limiting, timeouts, and an explicit simulated mode.",
+          "I built the private admin panel with server-side session authentication and shipped the site on Vercel with the musas.beauty domain and SSL.",
+        ],
+        outcome:
+          "The result is a live client site where a visitor can explore the treatments and request an appointment that lands in the studio's own spreadsheet.",
+        decisionRationale:
+          "I persisted bookings into Google Sheets with a service account signed using Node's native crypto, instead of adding a database, so the owner can read every request in a tool she already uses and the storage can be swapped later without touching the interface.",
+        reflection:
+          "Musas taught me that a booking form is a promise about a handoff. The interface matters less than making sure the request reaches the owner reliably and that the site never invents a price or a schedule.",
+        currentStatus:
+          "Musas is live at musas.beauty, served over HTTPS from Vercel, with the www host redirecting to the main domain. The repository is private.",
+        limitations: [
+          "The screenshots show the public homepage only; appointment records, client accounts, the admin panel, and conversations with the assistant are not published.",
+          "Payments are not processed online: the checkout simulates card, transfer, and in-studio payment, and real payment happens by transfer or at the studio, confirmed by WhatsApp.",
+          "The assistant works through an adapter: without a provider key it runs in an explicitly labeled simulated mode, and no conversation logs are published.",
+        ],
+        coverAlt:
+          "Musas Care & Body homepage with its headline, appointment buttons, and a line-art portrait illustration.",
+        videoDescription:
+          "No walkthrough video is published for this client project.",
+        videoTranscript:
+          "No walkthrough video is published for this client project; the public homepage screenshots are the evidence shown.",
+      },
+      es: {
+        title: "Musas Care & Body — Sitio web de estética con agenda de citas real",
+        seoTitle: "Caso Musas Care & Body | Jorge Gasca",
+        seoDescription:
+          "Cómo Jorge Gasca construyó musas.beauty: sitio de un estudio de estética con guía de tratamientos, agenda de citas real en Google Sheets, asistente de IA y panel privado.",
+        stageLabel: "Sitio web de cliente en producción",
+        sourceLabel: "Código privado",
+        role: "Desarrollador web full-stack",
+        cardResult:
+          "Construí y publiqué el sitio en producción del estudio: guía de tratamientos, agenda de citas real en la hoja de cálculo del estudio, asistente de IA y panel privado.",
+        summary:
+          "musas.beauty es el sitio de un estudio de cuidado y contorno corporal en Monterrey: guía por zona, tratamientos y paquetes, tienda, una asistente de IA llamada Musa y solicitudes de cita que se guardan de verdad en la hoja de Google del estudio.",
+        ownership:
+          "Diseñé y desarrollé todo el sitio como único autor: las páginas públicas, los endpoints de agenda y chat, el panel privado, el sistema visual, el despliegue y el dominio propio.",
+        challenge:
+          "Un estudio con un servicio personal y delicado necesitaba un sitio que explicara los tratamientos sin prometer de más, permitiera pedir una cita real y le diera a la dueña un registro de citas que de verdad pudiera revisar.",
+        actions: [
+          "Diseñé y construí el sitio público: guía por zona, tratamientos, paquetes, tienda y preguntas, con un sistema visual propio en Tailwind.",
+          "Construí el flujo de agenda y el endpoint que valida cada cita y la escribe en la hoja de Google del estudio.",
+          "Integré a la asistente Musa como adaptador del servidor, con validación de entrada, límite de peticiones, tiempos de espera y un modo simulado explícito.",
+          "Construí el panel privado con sesión validada en el servidor y publiqué el sitio en Vercel con el dominio musas.beauty y SSL.",
+        ],
+        outcome:
+          "El resultado es un sitio de cliente en producción donde cualquier persona puede revisar los tratamientos y pedir una cita que llega a la hoja del propio estudio.",
+        decisionRationale:
+          "Guardé las citas en Google Sheets con una cuenta de servicio firmada con el crypto nativo de Node, en vez de agregar una base de datos, para que la dueña pueda leer cada solicitud en una herramienta que ya usa y el almacenamiento se pueda cambiar después sin tocar la interfaz.",
+        reflection:
+          "Musas me enseñó que un formulario de cita es una promesa de entrega. La interfaz importa menos que asegurarse de que la solicitud le llegue a la dueña y de que el sitio nunca invente un precio ni un horario.",
+        currentStatus:
+          "Musas está en vivo en musas.beauty, servido con HTTPS desde Vercel y con el dominio www redirigiendo al principal. El repositorio es privado.",
+        limitations: [
+          "Las capturas muestran solo la portada pública; no se publican registros de citas, cuentas de clientas, el panel de administración ni conversaciones con la asistente.",
+          "Los pagos no se procesan en línea: el checkout simula tarjeta, transferencia y pago en el estudio, y el pago real es por transferencia o en el establecimiento, confirmado por WhatsApp.",
+          "La asistente funciona con un adaptador: sin una llave del proveedor opera en un modo simulado claramente señalado, y no se publican conversaciones.",
+        ],
+        coverAlt:
+          "Portada de Musas Care & Body con su titular, botones para agendar y una ilustración de línea.",
+        videoDescription:
+          "No se publica un video de recorrido para este proyecto de cliente.",
+        videoTranscript:
+          "No se publica un video de recorrido para este proyecto de cliente; la evidencia que se muestra son las capturas de la portada pública.",
+      },
+    },
+  },
+  {
+    slug: "ixeli",
+    featured: false,
+    sequence: 9,
+    group: "web",
+    stage: "internal-tool",
+    sourceVisibility: "private",
+    accent: "blue",
+    stack: [
+      "Vue 3",
+      "Vite",
+      "TypeScript",
+      "Pinia",
+      "ECharts",
+      "Fastify",
+      "Node.js",
+    ],
+    media: makeMedia({
+      slug: "ixeli",
+      product: { en: "Ixeli Mission Control", es: "Ixeli Mission Control" },
+      // No capture exists: the panel is private. This identifier states the
+      // provenance of a schematic (it still parses as a URL for the contract).
+      captureUrl: "schematic:ixeli-mission-control",
+      captureDate: "2026-12-01",
+      classification: "diagram",
+      walkthrough: false,
+      alt: {
+        en: "Schematic of Ixeli Mission Control: a Vue dashboard over a Fastify API, in front of agents, watchdogs, and deploy scripts.",
+        es: "Esquema de Ixeli Mission Control: un panel en Vue sobre una API Fastify, frente a agentes, watchdogs y scripts de despliegue.",
+      },
+      caveat: {
+        en: "This is a schematic drawn from the project's repository structure, not a screenshot. The panel is private and authenticated, so its interface is not published.",
+        es: "Este es un esquema dibujado a partir de la estructura del repositorio del proyecto, no una captura. El panel es privado y con autenticación, así que su interfaz no se publica.",
+      },
+      durationSeconds: 0,
+    }),
+    copy: {
+      en: {
+        title: "Ixeli Mission Control — A private operations dashboard for AI services",
+        seoTitle: "Ixeli Mission Control Case Study | Jorge Gasca",
+        seoDescription:
+          "How Jorge Gasca built Ixeli Mission Control: a private Vue 3 and ECharts dashboard over a Fastify API for operating agents, watchdogs, and deployments.",
+        stageLabel: "Private internal tool",
+        sourceLabel: "Private source",
+        role: "Web developer, primary author",
+        cardResult:
+          "Built a private operations dashboard in Vue 3 over a Fastify API for monitoring agents, watchdogs, and deployments from one place.",
+        summary:
+          "Ixeli Mission Control is a private operations panel for the Ixeli AI services: a single-page Vue dashboard with charts over a TypeScript API, in front of agent profiles, service watchdogs, deploy scripts, and server sampling.",
+        ownership:
+          "I wrote most of the codebase: the Vue dashboard, the Fastify API, and the operating scripts around them. Other contributors committed changes and product direction came from the team.",
+        challenge:
+          "Running several AI services means watching agents, restarts, deployments, and servers at the same time. The team needed one screen to see what is running and act on it instead of jumping between scripts and terminals.",
+        actions: [
+          "I built the single-page dashboard in Vue 3 with Pinia state, routing, and ECharts visualizations for the service data.",
+          "I wrote the Fastify API in TypeScript that fronts the operations data for the panel.",
+          "I organized the operating scripts around the panel: agent profiles, a service watchdog, deploy scripts, and server sampling.",
+        ],
+        outcome:
+          "The result is a private dashboard from which the Ixeli AI services, their agents, and their operating scripts can be monitored in one place.",
+        decisionRationale:
+          "I kept the web panel and the API as separate small packages in one repository, so each can be deployed where it is needed and the dashboard never has to share a runtime with the services it watches.",
+        reflection:
+          "This project taught me that an operations panel is only useful if the team trusts it at a glance, so the data flow had to stay simple and each script observable.",
+        currentStatus:
+          "The panel is private and internal. There is no public URL; the evidence published here is a schematic drawn from the repository structure.",
+        limitations: [
+          "The panel is private and authenticated, so no interface screenshot is published; the image here is a schematic, not a capture.",
+          "I authored most of the codebase, not all of it: other contributors committed changes and product direction came from the team.",
+          "No usage metrics are published; this case does not claim uptime, incident counts, or time saved.",
+        ],
+        coverAlt:
+          "Schematic of Ixeli Mission Control: a Vue dashboard over a Fastify API, in front of agents, watchdogs, and deploy scripts.",
+        videoDescription:
+          "No walkthrough video is published for this private tool.",
+        videoTranscript:
+          "No walkthrough video is published for this private tool; the schematic is the only evidence shown.",
+      },
+      es: {
+        title: "Ixeli Mission Control — Panel privado de operaciones para servicios de IA",
+        seoTitle: "Caso Ixeli Mission Control | Jorge Gasca",
+        seoDescription:
+          "Cómo Jorge Gasca construyó Ixeli Mission Control: un panel privado en Vue 3 y ECharts sobre una API Fastify para operar agentes, watchdogs y despliegues.",
+        stageLabel: "Herramienta interna privada",
+        sourceLabel: "Código privado",
+        role: "Desarrollador web, autor principal",
+        cardResult:
+          "Construí un panel privado de operaciones en Vue 3 sobre una API Fastify para monitorear agentes, watchdogs y despliegues desde un solo lugar.",
+        summary:
+          "Ixeli Mission Control es un panel privado de operaciones para los servicios de Ixeli AI: una aplicación de una sola página en Vue con gráficas sobre una API en TypeScript, frente a perfiles de agentes, watchdogs de servicios, scripts de despliegue y muestreo de servidores.",
+        ownership:
+          "Escribí la mayor parte del código: el panel en Vue, la API en Fastify y los scripts de operación alrededor. Otras personas del equipo hicieron cambios y la dirección de producto vino del equipo.",
+        challenge:
+          "Operar varios servicios de IA significa vigilar al mismo tiempo agentes, reinicios, despliegues y servidores. El equipo necesitaba una sola pantalla para ver qué está corriendo y actuar, en lugar de saltar entre scripts y terminales.",
+        actions: [
+          "Construí el panel de una sola página en Vue 3, con estado en Pinia, ruteo y gráficas en ECharts para los datos de los servicios.",
+          "Escribí la API en Fastify con TypeScript que entrega los datos de operación al panel.",
+          "Organicé los scripts de operación alrededor del panel: perfiles de agentes, un watchdog de servicios, scripts de despliegue y muestreo de servidores.",
+        ],
+        outcome:
+          "El resultado es un panel privado desde el que se pueden monitorear en un solo lugar los servicios de Ixeli AI, sus agentes y sus scripts de operación.",
+        decisionRationale:
+          "Mantuve el panel web y la API como paquetes pequeños y separados dentro del mismo repositorio, para que cada uno se despliegue donde se necesita y el panel nunca comparta entorno con los servicios que vigila.",
+        reflection:
+          "Este proyecto me enseñó que un panel de operaciones solo sirve si el equipo confía en él de un vistazo, así que el flujo de datos tenía que ser simple y cada script, observable.",
+        currentStatus:
+          "El panel es privado e interno. No tiene URL pública; la evidencia que se publica aquí es un esquema dibujado a partir de la estructura del repositorio.",
+        limitations: [
+          "El panel es privado y con autenticación, así que no se publica ninguna captura de su interfaz; la imagen de este caso es un esquema, no una captura.",
+          "Escribí la mayor parte del código, no todo: otras personas del equipo hicieron cambios y la dirección de producto vino del equipo.",
+          "No se publican métricas de uso; este caso no afirma tiempos de actividad, número de incidentes ni tiempo ahorrado.",
+        ],
+        coverAlt:
+          "Esquema de Ixeli Mission Control: un panel en Vue sobre una API Fastify, frente a agentes, watchdogs y scripts de despliegue.",
+        videoDescription:
+          "No se publica un video de recorrido para esta herramienta privada.",
+        videoTranscript:
+          "No se publica un video de recorrido para esta herramienta privada; el esquema es la única evidencia que se muestra.",
+      },
+    },
+  },
 ];
 
 export const caseStudySlugs = caseStudies.map((item) => item.slug);
@@ -1156,8 +1416,37 @@ export function getNextCaseStudy(slug: CaseStudySlug) {
     "zentix-office",
     "tonalli-ai",
     "pizzago",
+    "musas-beauty",
+    "ixeli",
   ];
   const currentIndex = atlasOrder.indexOf(slug);
-  const nextSlug = atlasOrder[(currentIndex + 1) % atlasOrder.length];
-  return caseStudies.find((item) => item.slug === nextSlug) ?? caseStudies[0];
+  // Unlisted studies stay reachable by URL but never become a "next" target.
+  for (let step = 1; step <= atlasOrder.length; step += 1) {
+    const nextSlug = atlasOrder[(currentIndex + step) % atlasOrder.length];
+    const next = caseStudies.find((item) => item.slug === nextSlug);
+    if (next && !next.unlisted) return next;
+  }
+  return caseStudies[0];
+}
+
+const bySequence = (a: CaseStudy, b: CaseStudy) => a.sequence - b.sequence;
+
+/** Case studies shown on the home page, in reading order. */
+export const listedCaseStudies = caseStudies
+  .filter((study) => !study.unlisted)
+  .sort(bySequence);
+
+/**
+ * The three project sets of the home work section. Order matters: it is the
+ * reading order used for the visible numbering (01, 02, …) on the cards.
+ */
+export function homeWorkGroups() {
+  const signature = listedCaseStudies.filter((study) => study.featured);
+  const web = listedCaseStudies.filter(
+    (study) => !study.featured && study.group === "web",
+  );
+  const more = listedCaseStudies.filter(
+    (study) => !study.featured && study.group !== "web",
+  );
+  return { signature, web, more };
 }

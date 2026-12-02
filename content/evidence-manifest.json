@@ -458,7 +458,79 @@
       },
       "durationSeconds": 21.8,
       "audioStreams": 0
+    },
+    {
+      "id": "musas-beauty-desktop",
+      "product": "Musas Care & Body",
+      "stage": "Live client website · Private source",
+      "captureUrl": "https://musas.beauty/",
+      "kind": "image",
+      "evidenceType": "public-marketing",
+      "classification": "public-marketing",
+      "src": "/evidence/musas-beauty/musas-beauty-desktop.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "captureDate": "2026-12-01",
+      "privacyReviewed": true,
+      "privacyApproval": "approved-for-public-portfolio",
+      "caveat": "Public marketing homepage only. No appointment record, client account, admin panel, or assistant conversation was opened or captured."
+    },
+    {
+      "id": "musas-beauty-mobile",
+      "product": "Musas Care & Body",
+      "stage": "Live client website · Private source",
+      "captureUrl": "https://musas.beauty/",
+      "kind": "image",
+      "evidenceType": "public-marketing",
+      "classification": "public-marketing",
+      "src": "/evidence/musas-beauty/musas-beauty-mobile.png",
+      "viewport": {
+        "width": 390,
+        "height": 693
+      },
+      "captureDate": "2026-12-01",
+      "privacyReviewed": true,
+      "privacyApproval": "approved-for-public-portfolio",
+      "caveat": "Public marketing homepage only. No appointment record, client account, admin panel, or assistant conversation was opened or captured."
+    },
+    {
+      "id": "ixeli-desktop",
+      "product": "Ixeli Mission Control",
+      "stage": "Private internal tool · Private source",
+      "captureUrl": "schematic:ixeli-mission-control",
+      "kind": "image",
+      "evidenceType": "diagram",
+      "classification": "diagram",
+      "src": "/evidence/ixeli/ixeli-desktop.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "captureDate": "2026-12-01",
+      "privacyReviewed": true,
+      "privacyApproval": "approved-for-public-portfolio",
+      "caveat": "Schematic drawn from the project's repository structure, not a screenshot. The panel is private and authenticated, so its interface is not published."
+    },
+    {
+      "id": "ixeli-mobile",
+      "product": "Ixeli Mission Control",
+      "stage": "Private internal tool · Private source",
+      "captureUrl": "schematic:ixeli-mission-control",
+      "kind": "image",
+      "evidenceType": "diagram",
+      "classification": "diagram",
+      "src": "/evidence/ixeli/ixeli-mobile.png",
+      "viewport": {
+        "width": 390,
+        "height": 693
+      },
+      "captureDate": "2026-12-01",
+      "privacyReviewed": true,
+      "privacyApproval": "approved-for-public-portfolio",
+      "caveat": "Schematic drawn from the project's repository structure, not a screenshot. The panel is private and authenticated, so its interface is not published."
     }
   ],
-  "lastUpdated": "2026-09-19"
+  "lastUpdated": "2026-12-01"
 }

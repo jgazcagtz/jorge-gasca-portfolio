@@ -1,11 +1,27 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
+// Every published case study (all have a reachable /work/[slug] page).
 const slugs = [
   "zentix",
   "hablaya",
   "minitiendai",
   "ordenai",
   "zentix-office",
+  "tonalli-ai",
+  "pizzago",
+  "musas-beauty",
+  "ixeli",
+] as const;
+
+// The studies listed in the home work section. Zentix Office is withdrawn
+// from the section but its case page stays published.
+const listedSlugs = [
+  "zentix",
+  "minitiendai",
+  "ordenai",
+  "musas-beauty",
+  "ixeli",
+  "hablaya",
   "tonalli-ai",
   "pizzago",
 ] as const;
@@ -31,6 +47,8 @@ const productNames = {
   "zentix-office": "Zentix Office",
   "tonalli-ai": "Tonalli AI",
   pizzago: "PizzaGo",
+  "musas-beauty": "Musas Care & Body",
+  ixeli: "Ixeli Mission Control",
 } as const;
 
 const chapterIds = [
@@ -213,9 +231,9 @@ test("mobile opening presents one portrait and reaches signature work within 1.5
 
 test("every project card exposes its title as a semantic heading", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator("#work article")).toHaveCount(slugs.length);
+  await expect(page.locator("#work article")).toHaveCount(listedSlugs.length);
 
-  for (const slug of slugs) {
+  for (const slug of listedSlugs) {
     const route = `/work/${slug}`;
     const link = page.locator(`#work a[href="${route}"]`).first();
     await expect(link, route).toBeVisible();
@@ -618,7 +636,7 @@ test("reduced motion keeps the complete home and case-study content available", 
 
   await page.locator("#work").scrollIntoViewIfNeeded();
   await expect(page.locator("#work")).toBeVisible();
-  await expect(page.locator("#work article")).toHaveCount(slugs.length);
+  await expect(page.locator("#work article")).toHaveCount(listedSlugs.length);
 
   await page.goto("/work/zentix", { waitUntil: "networkidle" });
   for (const id of chapterIds) {

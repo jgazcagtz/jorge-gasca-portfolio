@@ -333,11 +333,12 @@
 
   :global(html.fx-enhanced) .workViewport {
     position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100svh;
+    /* Pin below the sticky site header so no card is ever covered by it. */
+    top: var(--header-height);
+    height: calc(100vh - var(--header-height));
+    height: calc(100svh - var(--header-height));
     display: flex;
-    align-items: center;
+    align-items: stretch;
     overflow: clip;
     /* Container for the track's end-range: 100cqw is the visible layout
        width (no scrollbar), unlike 100vw which overshot by the scrollbar. */
@@ -350,7 +351,10 @@
     width: max-content;
     gap: clamp(22px, 3vw, 52px);
     align-items: stretch;
-    padding: 24px var(--page-gutter) 8px;
+    /* No horizontal padding: the section already supplies the page gutter, so
+       the first card's left edge and the last card's right edge line up with
+       the header's content edges instead of sitting a second gutter inside. */
+    padding: clamp(20px, 4svh, 44px) 0;
     transform: translate3d(
         calc(var(--fx-p, 0) * (100cqw - 100%)),
         0,
@@ -359,13 +363,20 @@
       skewX(calc(var(--fx-veln, 0) * -1.3deg));
   }
 
+  /* Every card fills the pinned viewport's content box, so each one is shown
+     whole: the media band flexes to the remaining height and the text block
+     below it is content-sized (see the track card rules in home-page.css).
+     All cards share a top edge and a height, so nothing is ever cropped by
+     the header or the fold. */
   :global(html.fx-enhanced) .signatureTrack > article {
-    width: min(56vw, 780px);
+    width: min(52vw, 760px);
     flex: 0 0 auto;
+    align-self: stretch;
+    min-height: 0;
   }
 
   :global(html.fx-enhanced) .signatureTrack > article[data-variant="lead"] {
-    width: min(64vw, 920px);
+    width: min(64vw, 980px);
   }
 
   /* layered parallax inside each travelling card body */
@@ -401,12 +412,14 @@
     transition-delay: 0ms;
   }
 
-  /* leading panel marker inside the pinned viewport (localized via attr) */
+  /* leading panel marker inside the pinned viewport (localized via attr).
+     The viewport already starts below the header, so this is measured from
+     its own top edge. */
   :global(html.fx-enhanced) .workViewport::before {
     content: attr(data-track-label);
     position: absolute;
-    top: calc(var(--header-height) + 14px);
-    left: var(--page-gutter);
+    top: 14px;
+    left: 0;
     color: var(--annotation-ink);
     font-family: var(--font-mono), ui-monospace, monospace;
     font-size: 0.62rem;

@@ -9,6 +9,8 @@ const slugs = [
   "zentix-office",
   "tonalli-ai",
   "pizzago",
+  "musas-beauty",
+  "ixeli",
 ] as const;
 
 const auditedRoutes = [

@@ -1,3 +1,4 @@
+import { listedCaseStudies } from "@/lib/case-studies";
 import styles from "./scroll-fx.module.css";
 
 /**
@@ -8,8 +9,10 @@ import styles from "./scroll-fx.module.css";
  *
  * Copy stays stage-correct and factual: it echoes the work section's own
  * framing ("Selected work") and the honest stage range of the case studies
- * (live products through pilots and demos). No blanket "zero failures"
- * claims, no unsupported date range, and no non-route URL.
+ * (live products through pilots and demos). The project count is derived from
+ * the studies listed on the home page, so it can never drift from what is
+ * actually shown. No blanket "zero failures" claims, no unsupported date
+ * range, and no non-route URL.
  */
 
 const labels = {
@@ -18,19 +21,20 @@ const labels = {
     url: "jgasca.io",
     lineA: "Selected work. From live products to pilots and demos.",
     lineB: "Sales · CRM · AI workflows",
-    statA: "07 CASES",
+    statA: "{count} PROJECTS",
   },
   es: {
     frame: "JG — PORTAFOLIO DE SISTEMAS",
     url: "jgasca.io",
     lineA: "Proyectos destacados. De productos en vivo a pilotos y demos.",
     lineB: "Ventas · CRM · flujos de IA",
-    statA: "07 CASOS",
+    statA: "{count} PROYECTOS",
   },
 } as const;
 
 export function FinaleZoom({ locale }: { locale: "en" | "es" }) {
   const t = labels[locale];
+  const projectCount = String(listedCaseStudies.length).padStart(2, "0");
   return (
     <section className={styles.finale} data-fx="finale" aria-hidden="true">
       <div className={styles.finaleStage}>
@@ -49,7 +53,7 @@ export function FinaleZoom({ locale }: { locale: "en" | "es" }) {
               <strong>{t.lineA}</strong>
               <span>{t.lineB}</span>
               <span className={styles.finaleStats}>
-                <i>{t.statA}</i>
+                <i>{t.statA.replace("{count}", projectCount)}</i>
               </span>
             </span>
           </span>
