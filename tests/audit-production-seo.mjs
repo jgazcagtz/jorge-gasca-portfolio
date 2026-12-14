@@ -64,10 +64,17 @@ try {
     if (en.startsWith('/writing/')) assert.ok(graph.some(n => n['@type'] === 'BlogPosting' && n.inLanguage === locale));
   }
   for (const path of images) {
-    const response = await fetch(new URL(path,base));
-    assert.equal(response.status, 200, path);
-    assert.match(response.headers.get('content-type'), /^image\//);
-    assert.ok((await response.arrayBuffer()).byteLength > 0);
+    try {
+      const response = await fetch(new URL(path, base));
+      assert.equal(response.status, 200, path);
+      assert.match(response.headers.get('content-type'), /^image\/png/);
+      const png = Buffer.from(await response.arrayBuffer());
+      assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', path);
+      assert.equal(png.readUInt32BE(16), 1200, path);
+      assert.equal(png.readUInt32BE(20), 630, path);
+    } catch (cause) {
+      throw new Error(`Invalid social card: ${path}`, { cause });
+    }
   }
   console.log(`Passed: ${paths.length} sitemap pages, ${images.size} social images, robots.txt and llms.txt.`);
 } finally {

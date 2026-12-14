@@ -46,14 +46,16 @@ const settle = (page: Page) =>
  * the strip's bounding box by a few pixels; wait until it has settled so the
  * measurement reflects the resting layout.
  */
-const waitForTrackRest = (page: Page) =>
+const waitForTrackRest = (page: Page, progress: number) =>
   page.waitForFunction(
-    () => {
+    (target) => {
       const stage = document.querySelector<HTMLElement>('[data-fx="track"]');
-      const skew = Number.parseFloat(stage?.style.getPropertyValue("--fx-veln") ?? "0");
-      return Math.abs(skew) < 0.0005;
+      if (!stage) return false;
+      const skew = Number.parseFloat(stage.style.getPropertyValue("--fx-veln") || "0");
+      const rendered = Number.parseFloat(stage.style.getPropertyValue("--fx-p"));
+      return Math.abs(rendered - target) < 0.001 && Math.abs(skew) < 0.0005;
     },
-    null,
+    progress,
     { timeout: 5_000 },
   );
 
@@ -69,7 +71,7 @@ const trackGeometry = (page: Page) =>
       };
     };
     const headerContent = document.querySelector("header > div");
-    const track = document.querySelector('[data-fx="track"] [class*="signatureTrack"]');
+    const track = document.querySelector('[data-fx="track"] [data-track-label] > div');
     if (!headerContent || !track) throw new Error("header or track missing");
     const cards = [...track.querySelectorAll(":scope > article")].map((card) => ({
       slug: card.getAttribute("data-product"),
@@ -92,11 +94,12 @@ for (const viewport of [
     await page.setViewportSize(viewport);
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await expect(page.locator("html")).toHaveClass(/fx-enhanced/);
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
     const header = await headerHeight(page);
 
     for (const progress of [0, 0.5, 1]) {
       await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), await trackScrollY(page, progress));
-      await waitForTrackRest(page);
+      await waitForTrackRest(page, progress);
       await settle(page);
       const { cards, header: headerBox, viewport: vp } = await trackGeometry(page);
 
@@ -108,7 +111,10 @@ for (const viewport of [
 
       if (progress === 0) {
         // The first card's left edge lines up with the header's content edge.
-        expect(Math.abs(cards[0].left - headerBox.left)).toBeLessThanOrEqual(1);
+        await expect.poll(async () => {
+          const geometry = await trackGeometry(page);
+          return Math.abs(geometry.cards[0].left - geometry.header.left);
+        }).toBeLessThanOrEqual(1);
       }
       if (progress === 1) {
         // The last card's right edge lines up with the header's content edge.

@@ -136,12 +136,14 @@ test.describe("work track keyboard focus (enhanced desktop)", () => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await expect(page.locator("html")).toHaveClass(/fx-enhanced/);
     await tabIntoTrack(page);
+    await expectFocusedInView(page);
+    await markVisited(page);
 
     // Cross the whole track forward, verifying every stop's geometry after
     // frames — a real key-driven traversal, not programmatic focus.
     let leftStage = false;
     let firstOutside: FocusInfo | null = null;
-    let forwardStops = 0;
+    let forwardStops = 1;
     for (let press = 0; press < 40 && !leftStage; press += 1) {
       await page.keyboard.press("Tab");
       await settle(page);
@@ -214,8 +216,8 @@ test.describe("work track keyboard focus (enhanced desktop)", () => {
     });
     expect(
       coverage.total,
-      "strip exposes six focusable links (3 cards × title + CTA)",
-    ).toBe(6);
+      "strip exposes one case link for each of the three featured projects",
+    ).toBe(3);
     expect(
       coverage.visited,
       "every strip link was focused during the key-driven journey",
@@ -230,10 +232,11 @@ test.describe("work track keyboard focus (enhanced desktop)", () => {
     await tabIntoTrack(page);
 
     // Move a few stops deeper into the track, then resize mid-focus.
-    for (let press = 0; press < 3; press += 1) {
+    for (let press = 0; press < 2; press += 1) {
       await page.keyboard.press("Tab");
       await settle(page);
     }
+    expect(await insideTrack(page)).toBe(true);
     await page.setViewportSize({ width: 1000, height: 720 });
     await settle(page);
     await expectFocusedInView(page);

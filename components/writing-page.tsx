@@ -61,13 +61,13 @@ export function WritingIndexPage({ locale }: { locale: Locale }) {
               </div>
               <p>{post.copy[locale].dek}</p>
               <TrackedLink
-                  className={styles.postReadMore}
-                  href={writingPostPath(locale, post.slug)}
-                  eventName="writing_post_open"
-                  eventData={{ slug: post.slug, locale, source: "read-link" }}
-                >
-                  {copy.readPost}
-                  <span aria-hidden="true">→</span>
+                className={styles.postReadMore}
+                href={writingPostPath(locale, post.slug)}
+                eventName="writing_post_open"
+                eventData={{ slug: post.slug, locale, source: "read-link" }}
+              >
+                {copy.readPost}
+                <span aria-hidden="true">→</span>
               </TrackedLink>
             </article>
           ))}
