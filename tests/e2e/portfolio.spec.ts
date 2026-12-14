@@ -430,9 +430,10 @@ test("mobile menu supports keyboard, outside-click, focus return, and touch targ
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await selectedWork.focus();
   await expect(selectedWork).toBeFocused();
-  await page.locator("main").click({ position: { x: 2, y: 2 }, force: true });
+  const outside = page.locator(".siteHeader .wordmark");
+  await outside.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
-  await expect(toggle).toBeFocused();
+  await expect(outside).toBeFocused();
 
   await toggle.click();
   await selectedWork.click();

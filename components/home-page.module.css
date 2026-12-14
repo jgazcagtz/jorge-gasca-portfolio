@@ -136,8 +136,8 @@
 }
 
 .heroSummary {
-  max-width: 860px;
-  margin-top: 30px;
+  max-width: 36ch;
+  margin-top: clamp(18px, 2vw, 28px);
   color: var(--text-muted);
   font-family: var(--font-display), Georgia, serif;
   font-size: var(--step-2);
@@ -394,6 +394,11 @@
   transition: text-decoration-color var(--motion-fast) ease;
 }
 
+.productCardLink > span {
+  font: 0.48em/1 var(--font-mono), monospace;
+  vertical-align: middle;
+}
+
 .productCardLink:hover,
 .productCardLink:focus-visible {
   text-decoration: underline;
@@ -598,9 +603,7 @@
   font-size: 0.88rem;
 }
 
-.productCard[data-variant="wide"] .cardResult {
-  padding-top: 18px;
-}
+
 
 /* A schematic keeps its title and "not a screenshot" stamp in view. */
 .productMedia[data-classification="diagram"] .productMediaVisual img {
@@ -685,8 +688,7 @@
 .cardResult {
   display: grid;
   gap: 8px;
-  margin-top: auto;
-  padding-top: clamp(28px, 4vw, 58px);
+  margin: 0;
 }
 
 .cardMetrics {
@@ -781,9 +783,7 @@
   display: none;
 }
 
-.productCard[data-variant="compact"] .cardResult {
-  padding-top: 28px;
-}
+
 
 .approachSection {
   position: relative;

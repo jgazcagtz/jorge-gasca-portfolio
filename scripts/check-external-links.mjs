@@ -5,8 +5,6 @@ const urls = [
   "https://ordenai.cloud/",
   "https://zentix-office.vercel.app/demo/",
   "https://tonalli.cloud/app",
-  "https://pizzago.online/",
-  "https://pizzago.online/tienda.html",
   "https://musas.beauty/",
   "https://github.com/jgazcagtz",
 ];

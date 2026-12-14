@@ -44,7 +44,7 @@ import {
   homeStructuredData,
   writingPostStructuredData,
 } from "../app/_seo/structured-data";
-import { MARBLISM_PARTNER_URL, SITE_URL } from "../lib/site";
+import { CONTACT, MARBLISM_PARTNER_URL, SITE_URL } from "../lib/site";
 
 const expectedLaunchSlugs = [
   "zentix",
@@ -175,11 +175,10 @@ describe("portfolio content contract", () => {
   it("keeps public and private source policies explicit", () => {
     for (const study of caseStudies) {
       const liveUrl = study.liveUrl;
-      if (liveUrl) {
-        expect(() => new URL(liveUrl)).not.toThrow();
+      if (study.slug === "pizzago" || study.stage === "internal-tool") {
+        expect(liveUrl).toBeUndefined();
       } else {
-        // Only a private internal tool may omit its public URL.
-        expect(study.stage).toBe("internal-tool");
+        expect(() => new URL(liveUrl ?? "")).not.toThrow();
       }
       if (study.sourceVisibility === "public") {
         expect(study.sourceUrl).toBeDefined();
@@ -570,6 +569,15 @@ describe("portfolio content contract", () => {
       "Product Development Manager at MiniTiendAI, March 2024 to May 2025",
     );
     expect(llms.toLowerCase()).toContain("sales automation");
+    expect(CONTACT.linkedIn).toBe("https://linkedin.com/in/jorge-gasca-guti%C3%A9rrez-4580b2210");
+    expect(llms.match(/^- LinkedIn: (\S+)$/m)?.[1]).toBe(CONTACT.linkedIn);
+    for (const locale of locales) {
+      const person = homeStructuredData(locale)["@graph"].find(node => node["@type"] === "Person");
+      expect(person).toMatchObject({ sameAs: expect.arrayContaining([CONTACT.linkedIn]) });
+      for (const study of caseStudies) {
+        expect(llms).toContain(`${SITE_URL}${locale === "es" ? "/es" : ""}/work/${study.slug}`);
+      }
+    }
     expect(llms).toContain("https://wa.me/525533355687");
     expect(llms).toContain("gascagtz@gmail.com");
     expect(llms).toContain(MARBLISM_PARTNER_URL);
@@ -605,7 +613,7 @@ describe("writing content, dates, and schema", () => {
       const metadata = writingPostMetadata(locale, post);
       const openGraph = metadata.openGraph as Record<string, unknown> | undefined;
       expect(openGraph?.publishedTime).toBe("2026-10-17T00:00:00-06:00");
-      expect(openGraph?.modifiedTime).toBe("2026-10-17T00:00:00-06:00");
+      expect(openGraph?.modifiedTime).toBeUndefined();
     }
   });
 
@@ -705,7 +713,7 @@ describe("writing content, dates, and schema", () => {
         url: string;
       };
       expect(posting.datePublished).toBe("2026-10-17T00:00:00-06:00");
-      expect(posting.dateModified).toBe(posting.datePublished);
+      expect(posting.dateModified).toBeUndefined();
       expect(posting.author["@id"]).toBe(`${SITE_URL}/#jorge-gasca`);
       expect(posting.url).toContain(`/${locale === "es" ? "es/" : ""}writing/${post.slug}`);
     }

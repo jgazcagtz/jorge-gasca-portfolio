@@ -76,12 +76,7 @@
   text-wrap: balance;
 }
 
-.postCard h2 a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.postCard h2 a:focus-visible {
+.postReadMore:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 4px;
 }
@@ -94,6 +89,9 @@
 }
 
 .postReadMore {
+  justify-self: start;
+  min-height: 44px;
+  text-underline-offset: 0.25em;
   display: inline-flex;
   align-items: center;
   gap: 8px;

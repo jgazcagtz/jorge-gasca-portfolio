@@ -149,13 +149,6 @@ function ProductCard({
       </div>
 
       <div className={`${styles.productBody} ${fx.cardBodyFx}`}>
-        <div className={styles.cardRole}>
-          <span>{labels.role}</span>
-          <strong>{copy.role}</strong>
-        </div>
-        {/* The link wraps the title (and the CTA below) — not the whole
-            card — so its accessible name is the case study, not the card's
-            entire body copy. */}
         <h3>
           <TrackedLink
             className={styles.productCardLink}
@@ -164,9 +157,13 @@ function ProductCard({
             eventName="case_study_open"
             eventData={{ slug: study.slug, locale, source: "home_card" }}
           >
-            {copy.title}
+            {copy.title} <span aria-hidden="true">↗</span>
           </TrackedLink>
         </h3>
+        <div className={styles.cardResult}>
+          <span>{labels.result}</span>
+          <p>{copy.cardResult}</p>
+        </div>
         <p className={styles.productSummary}>{copy.summary}</p>
         {metrics.length > 0 ? (
           <ul className={styles.cardMetrics} aria-label={labels.metrics}>
@@ -178,20 +175,10 @@ function ProductCard({
             ))}
           </ul>
         ) : null}
-        <div className={styles.cardResult}>
-          <span>{labels.result}</span>
-          <p>{copy.cardResult}</p>
+        <div className={styles.cardRole}>
+          <span>{labels.role}</span>
+          <strong>{copy.role}</strong>
         </div>
-        <TrackedLink
-          className={styles.textLink}
-          href={localePath(locale, `/work/${study.slug}`)}
-          transitionTypes={["case-forward"]}
-          eventName="case_study_open"
-          eventData={{ slug: study.slug, locale, source: "home_card" }}
-        >
-          {homeCopy[locale].work.viewCase}
-          <span aria-hidden="true">↗</span>
-        </TrackedLink>
       </div>
     </article>
   );

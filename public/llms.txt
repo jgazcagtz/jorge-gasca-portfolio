@@ -31,15 +31,15 @@ The HTML CV pages are canonical and indexable. Downloadable PDFs are provided fo
 
 - English: https://jgasca.io/
 - Spanish: https://jgasca.io/es
-- Zentix: live B2B SaaS; private source. https://jgasca.io/work/zentix
-- HablaYa: live language-learning product; private source. https://jgasca.io/work/hablaya
-- MiniTiendAI: live storefront MVP; private source. https://jgasca.io/work/minitiendai
-- OrdenAI: limited restaurant-operations pilot; private source. https://jgasca.io/work/ordenai
-- Zentix Office: simulated POC; private source. No longer listed on the home page; the case page remains available. https://jgasca.io/work/zentix-office
-- Tonalli AI: live product demo; private source and provider-dependent features. https://jgasca.io/work/tonalli-ai
-- PizzaGo: live pickup-ordering product with a public demo store; private source. https://jgasca.io/work/pizzago
-- Musas Care & Body (musas.beauty): live client website designed, built, and shipped by Jorge as its sole author; appointment requests are saved to the studio's own spreadsheet; private source; payments are not processed online. https://jgasca.io/work/musas-beauty
-- Ixeli Mission Control: private internal operations dashboard; Jorge is the primary author, not the only contributor; no public URL; the published evidence is a schematic, not a screenshot. https://jgasca.io/work/ixeli
+- Zentix: live B2B SaaS; private source. https://jgasca.io/work/zentix (Español: https://jgasca.io/es/work/zentix)
+- HablaYa: live language-learning product; private source. https://jgasca.io/work/hablaya (Español: https://jgasca.io/es/work/hablaya)
+- MiniTiendAI: live storefront MVP; private source. https://jgasca.io/work/minitiendai (Español: https://jgasca.io/es/work/minitiendai)
+- OrdenAI: limited restaurant-operations pilot; private source. https://jgasca.io/work/ordenai (Español: https://jgasca.io/es/work/ordenai)
+- Zentix Office: simulated POC; private source. No longer listed on the home page; the case page remains available. https://jgasca.io/work/zentix-office (Español: https://jgasca.io/es/work/zentix-office)
+- Tonalli AI: live product demo; private source and provider-dependent features. https://jgasca.io/work/tonalli-ai (Español: https://jgasca.io/es/work/tonalli-ai)
+- PizzaGo: pickup-ordering software documented through historical demo evidence; current demo availability is not verified; private source. https://jgasca.io/work/pizzago (Español: https://jgasca.io/es/work/pizzago)
+- Musas Care & Body (musas.beauty): live client website designed, built, and shipped by Jorge as its sole author; appointment requests are saved to the studio's own spreadsheet; private source; payments are not processed online. https://jgasca.io/work/musas-beauty (Español: https://jgasca.io/es/work/musas-beauty)
+- Ixeli Mission Control: private internal operations dashboard; Jorge is the primary author, not the only contributor; no public URL; the published evidence is a schematic, not a screenshot. https://jgasca.io/work/ixeli (Español: https://jgasca.io/es/work/ixeli)
 
 Each case study states Jorge's ownership, the current product stage, what can be seen publicly, and what remains limited. Public media uses public or synthetic content and excludes customer and account data.
 
