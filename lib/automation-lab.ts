@@ -189,7 +189,7 @@ export const graphNodes: GraphNode[] = [
       en: "Turns structured requests into ready-to-review outbound drafts.",
       es: "Convierte solicitudes estructuradas en borradores listos para revisar.",
     },
-    stack: ["n8n", "Webhook", "LLM drafting"],
+    stack: ["n8n", "Webhook", "LLM"],
     x: 86,
     y: 39,
   },

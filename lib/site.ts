@@ -90,6 +90,7 @@ export const SHARED_ANCHOR_IDS = [
   "decision",
   "result",
   "evidence",
+  "cv-versions",
   "limitations",
   "technology",
 ] as const;

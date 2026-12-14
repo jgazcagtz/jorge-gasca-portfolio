@@ -243,6 +243,11 @@ export function CaseStudyPage({
             locale={locale}
             classification={evidenceLabels[locale][desktop.classification]}
           />
+          {study.slug === "zentix" && (
+            <p>{locale === "en"
+              ? "Look at the sample conversation and channel options. This public view explains the handoff; it does not show a private CRM update. I kept account changes behind sign-in."
+              : "Observa la conversación de ejemplo y los canales disponibles. Esta vista pública explica cómo se transfiere la atención; no muestra cambios en el CRM privado. Para modificar una cuenta, decidí exigir el inicio de sesión."}</p>
+          )}
         </figure>
       </section>
 
@@ -372,7 +377,7 @@ export function CaseStudyPage({
               ))}
             </div>
             <div className={styles.evidenceGrid}>
-              <figure className={styles.mobileEvidence}>
+              <figure className={styles.mobileEvidence} id="still-evidence" tabIndex={-1}>
                 <EvidenceMedia
                   asset={mobile}
                   locale={locale}
@@ -416,6 +421,7 @@ export function CaseStudyPage({
                     transcriptLabel={ui.transcript}
                     errorMessage={ui.videoError}
                     fallbackLabel={ui.videoFallback}
+                    evidenceLabel={locale === "es" ? "Ver captura del proyecto" : "View project screenshot"}
                   />
                   <figcaption className={styles.videoCaption}>
                     <strong>{evidenceLabels[locale][walkthrough.classification]}</strong>

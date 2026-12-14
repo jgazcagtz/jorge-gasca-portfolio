@@ -1,31 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const slugs = [
-  "zentix",
-  "hablaya",
-  "minitiendai",
-  "ordenai",
-  "zentix-office",
-  "tonalli-ai",
-  "pizzago",
-  "musas-beauty",
-  "ixeli",
-] as const;
-
-const auditedRoutes = [
-  "/",
-  "/es",
-  ...slugs.flatMap((slug) => [`/work/${slug}`, `/es/work/${slug}`]),
-  "/cv",
-  "/es/cv",
-  ...[
-    "gtm-revops",
-    "product-implementation",
-    "ai-automation",
-    "customer-solutions",
-  ].flatMap((slug) => [`/cv/${slug}`, `/es/cv/${slug}`]),
-];
+import { auditedRoutes } from "../public-routes.mjs";
 
 const wcagTags = [
   "wcag2a",
@@ -82,7 +58,8 @@ for (const route of auditedRoutes) {
   test(`${route} has no automatically detectable accessibility violations`, async ({
     page,
   }) => {
-    await page.goto(route, { waitUntil: "domcontentloaded" });
+    const response = await page.goto(route, { waitUntil: "domcontentloaded" });
+    expect(response?.status(), route).toBe(200);
     const results = await new AxeBuilder({ page })
       .withTags(wcagTags)
       .analyze();

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef } from "react";
 
 type MobileNavLink = {
   href: string;
@@ -17,22 +17,19 @@ export function MobileNav({
   navigationLabel: string;
   links: MobileNavLink[];
 }) {
-  const [open, setOpen] = useState(false);
   const panelId = useId();
-  const rootRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const rootRef = useRef<HTMLDetailsElement>(null);
+  const buttonRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (!open) return;
-
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      setOpen(false);
+      if (!rootRef.current?.open || event.key !== "Escape") return;
+      rootRef.current.open = false;
       buttonRef.current?.focus();
     };
     const onPointerDown = (event: PointerEvent) => {
       if (rootRef.current?.contains(event.target as Node)) return;
-      setOpen(false);
+      if (rootRef.current) rootRef.current.open = false;
     };
 
     document.addEventListener("keydown", onKeyDown);
@@ -41,28 +38,26 @@ export function MobileNav({
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [open]);
+  }, []);
 
   return (
-    <div className="mobileNav" ref={rootRef}>
-      <button
+    <details className="mobileNav" ref={rootRef}>
+      <summary
+        role="button"
         ref={buttonRef}
-        type="button"
-        aria-expanded={open}
         aria-controls={panelId}
-        onClick={() => setOpen((current) => !current)}
       >
         <span>{label}</span>
-        <span aria-hidden="true">{open ? "×" : "+"}</span>
-      </button>
-      <nav id={panelId} aria-label={navigationLabel} hidden={!open}>
+        <span aria-hidden="true">+</span>
+      </summary>
+      <nav id={panelId} aria-label={navigationLabel}>
         {links.map((link, index) => (
-          <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
+          <Link key={link.href} href={link.href} onClick={() => { if (rootRef.current) rootRef.current.open = false; }}>
             <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
             {link.label}
           </Link>
         ))}
       </nav>
-    </div>
+    </details>
   );
 }

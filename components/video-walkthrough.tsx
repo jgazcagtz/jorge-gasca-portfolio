@@ -16,6 +16,7 @@ type VideoWalkthroughProps = {
   transcriptLabel: string;
   errorMessage: string;
   fallbackLabel: string;
+  evidenceLabel: string;
 };
 
 export function VideoWalkthrough({
@@ -28,9 +29,17 @@ export function VideoWalkthrough({
   transcriptLabel,
   errorMessage,
   fallbackLabel,
+  evidenceLabel,
 }: VideoWalkthroughProps) {
   const [active, setActive] = useState(false);
   const [failed, setFailed] = useState(false);
+  const rejected = useRef(new Set<string>());
+  const [mp4Unavailable, setMp4Unavailable] = useState(false);
+  function sourceFailed(format: string) {
+    rejected.current.add(format);
+    if (format === "mp4") setMp4Unavailable(true);
+    if (rejected.current.size === 2) setFailed(true);
+  }
   const videoRef = useRef<HTMLVideoElement>(null);
   const fallbackRef = useRef<HTMLDivElement>(null);
   const descriptionId = useId();
@@ -60,9 +69,10 @@ export function VideoWalkthrough({
           data-testid="walkthrough-fallback"
         >
           <p>{errorMessage}</p>
-          <a href={sources.mp4} target="_blank" rel="noreferrer">
+          <a href="#still-evidence">{evidenceLabel}</a>
+          {!mp4Unavailable && <a href={sources.mp4} target="_blank" rel="noreferrer">
             {fallbackLabel}
-          </a>
+          </a>}
         </div>
       ) : active ? (
         <video
@@ -77,10 +87,10 @@ export function VideoWalkthrough({
           aria-label={label}
           aria-describedby={descriptionId}
           data-testid="walkthrough-video"
-          onError={() => setFailed(true)}
+          onError={(event) => { if (event.target === event.currentTarget) setFailed(true); }}
         >
-          <source src={sources.webm} type="video/webm" />
-          <source src={sources.mp4} type="video/mp4" />
+          <source src={sources.webm} type="video/webm" onError={() => sourceFailed("webm")} />
+          <source src={sources.mp4} type="video/mp4" onError={() => sourceFailed("mp4")} />
         </video>
       ) : (
         <button

@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
+import { automationLabSystems, graphNodes } from "@/lib/automation-lab";
 import type { Locale } from "@/lib/site";
 
 /**
@@ -47,8 +48,8 @@ export function LazyAutomationLab({ locale }: { locale: Locale }) {
       {mounted ? (
         <AutomationLab locale={locale} />
       ) : (
-        <p className="automationLabPending" aria-hidden="true">
-          15 nodes / 4 systems
+        <p className="automationLabPending">
+          {locale === "es" ? `Mapa ilustrativo: ${graphNodes.length} nodos / ${automationLabSystems.length} sistemas` : `Illustrative map: ${graphNodes.length} nodes / ${automationLabSystems.length} systems`}
         </p>
       )}
     </div>

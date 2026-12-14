@@ -96,6 +96,17 @@ function GiantWord({ text, align }: { text: string; align?: "left" }) {
   );
 }
 
+const cardContext: Record<Locale, Partial<Record<CaseStudy["slug"], string>>> = {
+  en: {
+    zentix: "The screenshot shows a sample conversation and its channels, not private CRM actions. I kept those behind sign-in.",
+    ordenai: "A restaurant needs one queue even when orders arrive through different channels. The walkthrough follows a sample order, not a live service shift.",
+  },
+  es: {
+    zentix: "La captura muestra una conversación de ejemplo y sus canales. Dejé las acciones privadas del CRM detrás del inicio de sesión.",
+    ordenai: "Aunque los pedidos lleguen por distintos canales, cocina necesita una sola fila. El recorrido sigue un pedido de ejemplo, no un turno real.",
+  },
+};
+
 function ProductCard({
   study,
   locale,
@@ -164,7 +175,7 @@ function ProductCard({
           <span>{labels.result}</span>
           <p>{copy.cardResult}</p>
         </div>
-        <p className={styles.productSummary}>{copy.summary}</p>
+        <p className={styles.productSummary}>{cardContext[locale][study.slug] ?? copy.challenge}</p>
         {metrics.length > 0 ? (
           <ul className={styles.cardMetrics} aria-label={labels.metrics}>
             {metrics.map((metric) => (
@@ -233,7 +244,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           <p className={styles.heroSummary}>{copy.hero.summary}</p>
           <div className={styles.heroActions}>
             <ActionLink href="#work" variant="primary">{copy.hero.primaryCta}</ActionLink>
-            <ActionLink href="#contact" variant="secondary">{copy.hero.secondaryCta}</ActionLink>
+            <ActionLink href={localePath(locale, "/cv")} variant="secondary">{copy.hero.secondaryCta}</ActionLink>
           </div>
           <div className={styles.heroFacts} aria-label={labels.availability}>
             <span>{copy.hero.availability}</span>
@@ -252,7 +263,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               }
               width={1254}
               height={1254}
-              sizes="(max-width: 820px) 112px, 34vw"
+              sizes="(max-width: 560px) 132px, (max-width: 900px) 34vw, clamp(320px, 24.4vw, 390px)"
               preload
             />
             <div className={styles.portraitTop}>
@@ -408,6 +419,12 @@ export function HomePage({ locale }: { locale: Locale }) {
         />
         <AutomationLabOverview locale={locale} />
         <LazyAutomationLab locale={locale} />
+        <p>
+          <a href="https://geosgtm.vercel.app/" rel="external">{locale === "en" ? "Explore The GTM Engine" : "Explora The GTM Engine"}</a>
+          {locale === "en"
+            ? " — an interactive proposal for how a B2B startup in Latin America could use sales signals and decide which follow-ups need human approval."
+            : ": una propuesta interactiva que muestra cómo una startup B2B en América Latina podría usar señales de venta y decidir qué acciones de seguimiento requieren aprobación humana."}
+        </p>
       </section>
 
       <section
@@ -526,7 +543,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 <h3>{item.question}</h3>
                 <span className={styles.faqToggle} aria-hidden="true" />
               </summary>
-              <p>{item.answer}</p>
+              <p>{item.parts ? item.parts.map((part, i) => typeof part === "string" ? part : <a key={i} href={part.href}>{part.label}</a>) : item.answer}</p>
             </details>
           ))}
         </div>

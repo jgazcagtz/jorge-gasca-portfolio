@@ -7,6 +7,7 @@ import { getWritingPost, writingSlugs } from "@/lib/writing";
 
 type Props = { params: Promise<{ slug: string }> };
 
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {

@@ -25,7 +25,7 @@ export function LocaleSwitch({
   useEffect(() => {
     const sync = () => {
       const hash = window.location.hash;
-      setTarget(hash.length > 1 && sharedAnchors.has(hash.slice(1)) ? `${href}${hash}` : href);
+      setTarget(hash.length > 1 && sharedAnchors.has(hash.slice(1)) && document.getElementById(hash.slice(1)) ? `${href}${hash}` : href);
     };
     sync();
     window.addEventListener("hashchange", sync);

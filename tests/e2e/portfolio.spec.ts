@@ -190,10 +190,10 @@ test("mobile opening presents one portrait and reaches signature work within 1.5
     page.locator("main").getByText("Jorge Gasca", { exact: true }).first(),
     page.getByRole("heading", {
       level: 1,
-      name: "I make complex product systems easier to understand, use, and ship.",
+      name: "I build products around the work customers need to do.",
     }),
     page.getByRole("link", { name: /Explore signature work/i }),
-    page.getByRole("link", { name: /Start a conversation/i }),
+    page.getByRole("link", { name: "View my CV", exact: true }),
   ];
   for (const locator of importantElements) {
     await expect(locator).toBeVisible();
@@ -405,12 +405,12 @@ test("mobile menu supports keyboard, outside-click, focus return, and touch targ
   await expectInsideViewport(skipLink, page);
 
   const toggle = page.getByRole("button", { name: "Menu" });
-  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle.locator("..")).not.toHaveAttribute("open", "");
   await expect(toggle).toHaveAttribute("aria-controls", /.+/);
   await expectMinimumTarget(toggle);
 
   await toggle.click();
-  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(toggle.locator("..")).toHaveAttribute("open", "");
   const controlledId = await toggle.getAttribute("aria-controls");
   expect(controlledId).toBeTruthy();
   const menu = page.locator(`#${controlledId}`);
@@ -423,22 +423,22 @@ test("mobile menu supports keyboard, outside-click, focus return, and touch targ
   await expectInsideViewport(selectedWork, page);
 
   await page.keyboard.press("Escape");
-  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle.locator("..")).not.toHaveAttribute("open", "");
   await expect(toggle).toBeFocused();
 
   await toggle.click();
-  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(toggle.locator("..")).toHaveAttribute("open", "");
   await selectedWork.focus();
   await expect(selectedWork).toBeFocused();
   const outside = page.locator(".siteHeader .wordmark");
   await outside.click();
-  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle.locator("..")).not.toHaveAttribute("open", "");
   await expect(outside).toBeFocused();
 
   await toggle.click();
   await selectedWork.click();
   await expect(page).toHaveURL(/\/#work$/);
-  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle.locator("..")).not.toHaveAttribute("open", "");
 });
 
 test("unknown case studies return localized 404 pages", async ({ page }) => {
