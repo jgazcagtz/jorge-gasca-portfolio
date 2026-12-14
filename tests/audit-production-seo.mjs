@@ -1,4 +1,5 @@
 // Run against a local `next start` server: node tests/audit-production-seo.mjs http://127.0.0.1:3000
+import { auditedRoutes } from './public-routes.mjs';
 import assert from 'node:assert/strict';
 import { chromium } from '@playwright/test';
 
@@ -16,8 +17,9 @@ try {
     return response.text();
   };
   const sitemap = await read('/sitemap.xml');
-  const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
-  assert.ok(paths.includes('/') && paths.includes('/es'));
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).href);
+  assert.deepEqual(urls.sort(), auditedRoutes.map(path => new URL(path, origin).href).sort(), 'Sitemap must list each public registry route exactly once');
+  const paths = auditedRoutes;
   assert.ok((await read('/robots.txt')).includes(`${origin}/sitemap.xml`));
   assert.ok((await read('/llms.txt')).includes(linkedin));
   const images = new Set();

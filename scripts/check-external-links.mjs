@@ -1,3 +1,5 @@
+import { classifyAvailability } from "./lib/availability.mjs";
+
 const urls = [
   "https://zentixchatbot.cloud/",
   "https://hablaya.cloud/",
@@ -17,7 +19,7 @@ const results = await Promise.all(
         signal: AbortSignal.timeout(20_000),
         headers: { "user-agent": "jorge-gasca-portfolio-link-check/1.0" },
       });
-      return { url, status: response.status, ok: response.status < 400 };
+      return { url, status: response.status, ok: response.ok };
     } catch (error) {
       return {
         url,
@@ -30,7 +32,8 @@ const results = await Promise.all(
 );
 
 for (const result of results) {
-  console.log(`${result.ok ? "PASS" : "FAIL"} ${result.status} ${result.url}`);
+  const outcome = classifyAvailability(result.status);
+  console.log(`${outcome} ${result.status || "network error"} ${result.url}`);
 }
 
 const failures = results.filter((result) => !result.ok);

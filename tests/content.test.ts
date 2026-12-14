@@ -299,16 +299,15 @@ describe("portfolio content contract", () => {
   });
 
   it("uses the approved bilingual hero promise and conversion actions", () => {
-    expect(homeCopy.en.hero.headline).toBe(
-      "I make complex product systems easier to understand, use, and ship.",
-    );
-    expect(homeCopy.es.hero.headline).toBe(
-      "Convierto sistemas de producto complejos en experiencias claras, útiles y listas para operar.",
-    );
+    expect(homeCopy.en.hero.headline).toMatch(/products.*customers/i);
+    expect(homeCopy.es.hero.headline).toMatch(/productos.*cliente/i);
+    for (const locale of ["en", "es"] as const) {
+      expect(homeCopy[locale].hero.summary).toMatch(/Zentix.*CRM/);
+    }
     expect(homeCopy.en.hero.primaryCta).toBe("Explore signature work");
-    expect(homeCopy.en.hero.secondaryCta).toBe("Start a conversation");
-    expect(homeCopy.es.hero.primaryCta.trim().length).toBeGreaterThan(12);
-    expect(homeCopy.es.hero.secondaryCta.trim().length).toBeGreaterThan(12);
+    expect(homeCopy.en.hero.secondaryCta).toBe("View my CV");
+    expect(homeCopy.es.hero.primaryCta).toBe("Explorar proyectos clave");
+    expect(homeCopy.es.hero.secondaryCta).toBe("Ver mi CV");
   });
 
   it("maps approach steps to intentional capability groups in both locales", () => {

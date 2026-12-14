@@ -1023,7 +1023,7 @@
   pointer-events: none;
 }
 
-:global(body:has(.mobileNav > button[aria-expanded="true"])) .contactSection {
+:global(body:has(.mobileNav[open])) .contactSection {
   content-visibility: visible;
 }
 

@@ -1,4 +1,10 @@
-import type { Locale } from "@/lib/site";
+import { CONTACT, emailHref, localePath, whatsappHref, type Locale } from "@/lib/site";
+
+type AnswerPart = string | { label: string; href: string };
+
+function linkedAnswer(...parts: AnswerPart[]) {
+  return { parts, answer: parts.map(part => typeof part === "string" ? part : part.label).join("") };
+}
 
 export type HomeCopy = {
   nav: {
@@ -97,7 +103,7 @@ export type HomeCopy = {
     eyebrow: string;
     title: string;
     intro: string;
-    items: Array<{ question: string; answer: string }>;
+    items: Array<{ question: string; answer: string; parts?: AnswerPart[] }>;
   };
 };
 
@@ -116,14 +122,14 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     },
     hero: {
       eyebrow: "Product systems · Sales automation · Delivery / Mexico City",
-      headline: "I make complex product systems easier to understand, use, and ship.",
+      headline: "I build products around the work customers need to do.",
       summary:
-        "I connect customer insight, product UX, CRM and AI automation, and hands-on delivery—from the first useful workflow to a release you can check.",
+        "I work across product implementation, customer operations, and automation. At Zentix, I built a handoff that carries conversation context into the CRM so a teammate can pick up where the customer left off.",
       availability:
         "Open to roles in GTM systems, AI automation, and product, plus selected client work across SaaS, CRM, and AI workflows.",
       languages: "Spanish and English",
       primaryCta: "Explore signature work",
-      secondaryCta: "Start a conversation",
+      secondaryCta: "View my CV",
       proofLabel: "{count} projects. Clear ownership. Honest evidence.",
     },
     work: {
@@ -144,7 +150,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       eyebrow: "Automation Lab",
       title: "An animated map of the AI + GTM systems I build.",
       intro:
-        "This system map turns my n8n workflow inventory into a sanitized, animated graph of intake, data enrichment, AI logic, outbound drafting, alerts, and operating loops. The point is the architecture: from business problem to data, automation, AI, and outcome.",
+        "This illustrative map does not show live activity. It turns my n8n workflow inventory into a sanitized, animated graph of intake, data enrichment, AI logic, outbound drafting, alerts, and operating loops. The point is the architecture: from business problem to data, automation, AI, and outcome.",
       recruiterTitle: "Recruiter mode",
       recruiterPoints: [
         "What it automates: lead research, signal monitoring, scoring, drafting, and intake triage.",
@@ -246,7 +252,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         },
         {
           question: "Is Jorge Gasca available for product roles or client work?",
-          answer: "Yes. Jorge is open to product roles and selected client projects in SaaS, CRM, sales automation, and AI systems. Reach him by email at gascagtz@gmail.com, on LinkedIn, or by WhatsApp for project briefs."
+          ...linkedAnswer("Yes. For product roles, contact Jorge at ", { label: CONTACT.email, href: emailHref("en", "role") }, " or on ", { label: "LinkedIn", href: CONTACT.linkedIn }, ". For client projects, share a brief on ", { label: "WhatsApp", href: whatsappHref("en") }, "."),
         },
         {
           question: "Which languages does Jorge Gasca work in?",
@@ -254,11 +260,11 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         },
         {
           question: "What does the portfolio evidence show?",
-          answer: "Each case study labels its stage (live MVP, live pilot, simulated POC, live client site), separates what shipped from what it changed, and states which checks were verified and what stayed hard, with privacy-reviewed desktop, mobile, and walkthrough media."
+          answer: "Each case study labels its stage (live MVP, live pilot, simulated POC, live client site), separates what shipped from what it changed, and states which checks were verified and what stayed hard, with privacy-reviewed screenshots and, where available, a video walkthrough."
         },
         {
           question: "Where can I see role-focused CVs?",
-          answer: "Four bilingual, role-focused CVs live at jgasca.io/cv: GTM and revenue operations, product implementation, AI automation, and customer solutions. Each has matching two-page ATS-friendly PDF downloads."
+          ...linkedAnswer("Explore four bilingual, role-focused CVs at ", { label: "jgasca.io/cv", href: localePath("en", "/cv") }, ": GTM and revenue operations, product implementation, AI automation, and customer solutions. Each has a matching two-page PDF."),
         },
       ],
     },
@@ -295,14 +301,14 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     },
     hero: {
       eyebrow: "Sistemas de producto · Automatización de ventas · Entrega / Ciudad de México",
-      headline: "Convierto sistemas de producto complejos en experiencias claras, útiles y listas para operar.",
+      headline: "Diseño productos a partir de lo que el cliente necesita resolver.",
       summary:
-        "Conecto conocimiento del cliente, UX de producto, CRM y automatización con IA, y entrega práctica: del primer flujo útil a una versión que se puede comprobar.",
+        "Mi trabajo combina implementación de producto, atención al cliente y automatización. En Zentix conecté las conversaciones con el CRM para que el equipo pueda retomar un caso sin pedirle al cliente que cuente todo de nuevo.",
       availability:
         "Estoy abierto a puestos de sistemas GTM, automatización con IA y producto, además de proyectos seleccionados de SaaS, CRM y flujos con IA.",
       languages: "Español e inglés",
       primaryCta: "Explorar proyectos clave",
-      secondaryCta: "Iniciar una conversación",
+      secondaryCta: "Ver mi CV",
       proofLabel: "{count} proyectos. Responsabilidad clara. Evidencia honesta.",
     },
     work: {
@@ -323,10 +329,10 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       eyebrow: "Automation Lab",
       title: "Un mapa animado de los sistemas de IA + GTM que construyo.",
       intro:
-        "Este mapa convierte mi inventario de workflows en n8n en un grafo animado y sanitizado de intake, enriquecimiento de datos, lógica con IA, drafting outbound, alertas y loops operativos. El punto es la arquitectura: del problema de negocio a datos, automatización, IA y resultado.",
+        "Este mapa ilustrativo muestra cómo organizo los flujos en n8n: recepción de solicitudes, enriquecimiento de datos, redacción de mensajes, alertas y revisiones periódicas. No muestra actividad en tiempo real.",
       recruiterTitle: "Modo recruiter",
       recruiterPoints: [
-        "Qué automatiza: research de leads, monitoreo de señales, scoring, drafting e intake con triage.",
+        "Qué automatiza: investigación de prospectos, seguimiento de señales, priorización de solicitudes y redacción de mensajes.",
         "Por qué importa: menos trabajo manual, ciclos de respuesta más rápidos y lógica repetible para decidir.",
         "Qué construí: diseño del workflow, lógica de automatización, pasos con IA y puntos de handoff del sistema.",
       ],
@@ -425,7 +431,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         },
         {
           question: "¿Está Jorge Gasca disponible para puestos o proyectos?",
-          answer: "Sí. Jorge está abierto a puestos de producto y proyectos seleccionados en SaaS, CRM, automatización de ventas y sistemas con IA. Escríbele a gascagtz@gmail.com, por LinkedIn, o por WhatsApp para compartir un brief."
+          ...linkedAnswer("Sí. Para hablar de una vacante, escríbele a ", { label: CONTACT.email, href: emailHref("es", "role") }, " o contáctalo por ", { label: "LinkedIn", href: CONTACT.linkedIn }, ". Para un proyecto, comparte los detalles por ", { label: "WhatsApp", href: whatsappHref("es") }, "."),
         },
         {
           question: "¿En qué idiomas trabaja Jorge Gasca?",
@@ -437,7 +443,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         },
         {
           question: "¿Dónde puedo ver los CVs por tipo de puesto?",
-          answer: "Cuatro CVs bilingües por rol viven en jgasca.io/cv: sistemas GTM y revops, implementación de producto, automatización con IA y customer solutions. Cada uno incluye PDFs ATS de dos páginas."
+          ...linkedAnswer("Consulta los cuatro CV por tipo de puesto en ", { label: "jgasca.io/es/cv", href: localePath("es", "/cv") }, ": operaciones comerciales, implementación de producto, automatización con IA y soluciones para clientes. Cada uno incluye un PDF de dos páginas."),
         },
       ],
     },
