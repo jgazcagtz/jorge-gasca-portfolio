@@ -35,6 +35,10 @@ const accentValues: Record<CvVariant["accent"], string> = {
   lime: "var(--accent-lime)",
 };
 
+function pdfLabel(locale: Locale, variant: CvVariant) {
+  return `${cvUiCopy[locale].download}: ${variant.shortTitle[locale]} (${locale === "en" ? "English" : "español"})`;
+}
+
 function CvIdentity({ locale }: { locale: Locale }) {
   const copy = cvUiCopy[locale];
   return (
@@ -120,7 +124,7 @@ export function CvHubPage({ locale }: { locale: Locale }) {
                   eventName="cv_pdf_download"
                   eventData={{ variant: variant.slug, locale }}
                 >
-                  {copy.download}<span aria-hidden="true">↓</span>
+                  {pdfLabel(locale, variant)}<span aria-hidden="true">↓</span>
                 </TrackedAnchor>
               </div>
             </article>
@@ -196,7 +200,7 @@ export function CvPage({ locale, variant }: { locale: Locale; variant: CvVariant
                     data: { variant: variant.slug, locale },
                   }}
                 >
-                  {copy.download}
+                  {pdfLabel(locale, variant)}
                 </ActionLink>
                 <ActionLink href={emailHref(locale, "role")} variant="secondary">
                   {copy.email}

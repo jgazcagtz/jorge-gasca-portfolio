@@ -15,6 +15,8 @@ import { homeCopy } from "@/lib/home";
 import { HOME_TITLES } from "@/lib/seo";
 import {
   writingHubPath,
+  writingPosts,
+  writingUiCopy,
   writingPostPath,
   type WritingPost,
 } from "@/lib/writing";
@@ -303,6 +305,19 @@ export function cvStructuredData(locale: Locale, variant: CvVariant) {
   };
 }
 
+export function WritingHubStructuredData({ locale }: { locale: Locale }) {
+  const url = absoluteUrl(writingHubPath(locale));
+  const blog = {
+    "@id": `${url}#writing-collection`, "@type": "Blog", url,
+    name: writingUiCopy[locale].title, description: writingUiCopy[locale].intro,
+    inLanguage: locale, author: { "@id": PERSON_ID },
+    blogPost: writingPosts.map(post => ({
+      "@id": `${absoluteUrl(writingPostPath(locale, post.slug))}#blog-posting`,
+    })),
+  };
+  return <StructuredData data={{ "@context": "https://schema.org", "@graph": [blog, personNode(locale)] }} />;
+}
+
 export function writingPostStructuredData(
   locale: Locale,
   post: WritingPost,
@@ -328,7 +343,7 @@ export function writingPostStructuredData(
         alternativeHeadline: copy.dek,
         inLanguage: locale,
         ...(publishedIso
-          ? { datePublished: publishedIso, dateModified: publishedIso }
+          ? { datePublished: publishedIso }
           : {}),
         author: { "@id": PERSON_ID },
         creator: { "@id": PERSON_ID },
@@ -338,7 +353,7 @@ export function writingPostStructuredData(
           "@id": `${hubUrl}#writing-collection`,
           "@type": "Blog",
           url: hubUrl,
-          name: locale === "en" ? "Jorge Gasca — Writing" : "Jorge Gasca — Escritos",
+          name: writingUiCopy[locale].title,
           inLanguage: locale,
           author: { "@id": PERSON_ID },
         },

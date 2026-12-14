@@ -103,9 +103,10 @@ export type CaseStudy = {
     | "simulated-poc"
     | "live-demo"
     | "live-client-site"
+    | "archived-mvp"
     | "internal-tool";
   sourceVisibility: "private" | "public";
-  /** Absent when there is no public URL (private internal tools). */
+  /** Absent when there is no public URL (private tools or unavailable deployments). */
   liveUrl?: string;
   sourceUrl?: string;
   accent: "violet" | "coral" | "lime" | "orange" | "blue" | "cyan";
@@ -1004,9 +1005,8 @@ export const caseStudies: CaseStudy[] = [
     slug: "pizzago",
     featured: false,
     sequence: 7,
-    stage: "live-mvp",
+    stage: "archived-mvp",
     sourceVisibility: "private",
-    liveUrl: "https://pizzago.online/",
     accent: "orange",
     metrics: [
       {
@@ -1057,7 +1057,7 @@ export const caseStudies: CaseStudy[] = [
         seoTitle: "PizzaGo Case Study | Jorge Gasca",
         seoDescription:
           "How Jorge Gasca built PizzaGo: a pickup-ordering storefront, a branch-aware admin panel, and a licensing model for small pizzerias.",
-        stageLabel: "Live product for sale",
+        stageLabel: "Archived storefront demo",
         sourceLabel: "Private source",
         role: "Independent product builder",
         cardResult:
@@ -1081,7 +1081,7 @@ export const caseStudies: CaseStudy[] = [
         reflection:
           "PizzaGo confirmed that the hard part of commerce is not the cart. It is deciding how much the owner can change alone before a developer becomes necessary.",
         currentStatus:
-          "PizzaGo is live at pizzago.online with the sales landing at the root and a public storefront demo. The repository and the license delivery stay private.",
+          "The sales page and storefront demo were recorded in September 2026. Neither currently has a verified live link. The repository and the license delivery stay private.",
         limitations: [
           "The screenshots and walkthrough use the published landing and the public demo store; they do not show a real merchant's orders or revenue.",
           "The orders visible in the landing illustration are product mockups, not customer activity.",
@@ -1099,7 +1099,7 @@ export const caseStudies: CaseStudy[] = [
         seoTitle: "Caso PizzaGo | Jorge Gasca",
         seoDescription:
           "Cómo Jorge Gasca construyó PizzaGo: tienda de pedidos pickup, panel con sucursales y un modelo de licencias para pizzerías pequeñas.",
-        stageLabel: "Producto activo a la venta",
+        stageLabel: "Demo de tienda archivada",
         sourceLabel: "Código privado",
         role: "Creador independiente de producto",
         cardResult:
@@ -1123,7 +1123,7 @@ export const caseStudies: CaseStudy[] = [
         reflection:
           "PizzaGo me confirmó que la parte difícil del comercio no es el carrito, sino decidir cuánto puede cambiar el dueño solo antes de necesitar a un desarrollador.",
         currentStatus:
-          "PizzaGo está activo en pizzago.online con la landing de ventas en la raíz y una demo pública de la tienda. El repositorio y la entrega de licencias siguen siendo privados.",
+          "La página de ventas y la tienda de demostración se grabaron en septiembre de 2026. Ninguna cuenta actualmente con un enlace activo verificado. El repositorio y la entrega de licencias siguen siendo privados.",
         limitations: [
           "Las capturas y el recorrido usan la landing publicada y la tienda de demostración; no muestran pedidos ni ingresos de un comercio real.",
           "Los pedidos que aparecen en la ilustración de la landing son maquetas del producto, no actividad de clientes.",

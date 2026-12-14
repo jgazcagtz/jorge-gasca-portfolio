@@ -130,6 +130,25 @@ test("redirects, sitemap, crawler policy, and PDF headers support canonical disc
   }
 });
 
+test("CV PDF links identify the role and document language", async ({ page }) => {
+  for (const [hub, locale, action, language] of [
+    ["/cv", "en", "Download ATS PDF", "English"],
+    ["/es/cv", "es", "Descargar PDF ATS", "español"],
+  ]) {
+    await page.goto(hub);
+    const roles = locale === "en"
+      ? ["GTM and RevOps", "Product and Implementation", "AI Automation", "Customer Solutions"]
+      : ["GTM y RevOps", "Producto e Implementación", "Automatización con IA", "Soluciones para Clientes"];
+    for (const [index, variant] of variants.entries()) {
+      const name = `${action}: ${roles[index]} (${language})`;
+      const href = `/cv/downloads/jorge-gasca-${variant}-${locale}.pdf`;
+      await expect(page.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
+    }
+    await page.goto(`${hub}/${variants[0]}`);
+    await expect(page.getByRole("link", { name: `${action}: ${roles[0]} (${language})`, exact: true })).toHaveAttribute("download", "");
+  }
+});
+
 test("navigation, homepage experience, footer, and hubs expose CV paths", async ({ page }) => {
   for (const route of ["/", "/es"]) {
     const isSpanish = route === "/es";

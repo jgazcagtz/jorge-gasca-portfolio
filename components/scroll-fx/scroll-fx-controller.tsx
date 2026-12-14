@@ -449,7 +449,8 @@ export function ScrollFxController() {
       let raf = 0;
       let running = false;
 
-      const write = () => {
+      let previousFrame: number | undefined;
+      const write = (now: number) => {
         /* ---- read phase ---- */
         const vh = window.innerHeight;
         const maxScroll = Math.max(1, root.scrollHeight - vh);
@@ -457,7 +458,11 @@ export function ScrollFxController() {
         const progress = clamp(y / maxScroll);
         const dy = y - lastY;
         lastY = y;
-        vel += (dy - vel) * 0.14;
+        // Measure velocity in 60 Hz frame units; decay in elapsed time so a
+        // slow frame rate cannot leave the pinned row skewed for seconds.
+        const framesElapsed = previousFrame === undefined ? 1 : Math.max(0.01, (now - previousFrame) * 0.06);
+        previousFrame = now;
+        vel += (dy / framesElapsed - vel) * (1 - 0.86 ** framesElapsed);
 
         const frames = tracked.map((t) => ({
           t,
@@ -574,6 +579,7 @@ export function ScrollFxController() {
       const wake = () => {
         if (running) return;
         running = true;
+        previousFrame = undefined;
         raf = requestAnimationFrame(write);
       };
 

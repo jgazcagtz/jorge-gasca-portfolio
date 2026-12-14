@@ -33,7 +33,6 @@ export function MobileNav({
     const onPointerDown = (event: PointerEvent) => {
       if (rootRef.current?.contains(event.target as Node)) return;
       setOpen(false);
-      window.requestAnimationFrame(() => buttonRef.current?.focus());
     };
 
     document.addEventListener("keydown", onKeyDown);

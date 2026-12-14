@@ -49,6 +49,7 @@ export function WritingIndexPage({ locale }: { locale: Locale }) {
         <div className={styles.postList}>
           {writingPosts.map((post) => (
             <article key={post.slug} className={styles.postCard}>
+              <h2>{post.copy[locale].title}</h2>
               <div className={styles.postCardMeta}>
                 <AuthorLine locale={locale} />
                 {post.date ? (
@@ -58,26 +59,16 @@ export function WritingIndexPage({ locale }: { locale: Locale }) {
                   </span>
                 ) : null}
               </div>
-              <h2>
-                <TrackedLink
-                  href={writingPostPath(locale, post.slug)}
-                  eventName="writing_post_open"
-                  eventData={{ slug: post.slug, locale }}
-                >
-                  {post.copy[locale].title}
-                </TrackedLink>
-              </h2>
               <p>{post.copy[locale].dek}</p>
-              <span className={styles.postReadMore}>
-                <TrackedLink
-                  href={writingPostPath(locale, post.slug)}
-                  eventName="writing_post_open"
-                  eventData={{ slug: post.slug, locale, source: "read-link" }}
-                >
-                  {copy.readPost}
-                  <span aria-hidden="true">→</span>
-                </TrackedLink>
-              </span>
+              <TrackedLink
+                className={styles.postReadMore}
+                href={writingPostPath(locale, post.slug)}
+                eventName="writing_post_open"
+                eventData={{ slug: post.slug, locale, source: "read-link" }}
+              >
+                {copy.readPost}
+                <span aria-hidden="true">→</span>
+              </TrackedLink>
             </article>
           ))}
         </div>

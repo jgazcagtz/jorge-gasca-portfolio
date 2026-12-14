@@ -163,8 +163,11 @@ test("loaded Automation Lab exposes complete tab semantics and keyboard operatio
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
-  await page.locator('section[id="automation-lab"]').scrollIntoViewIfNeeded();
-  const tablist = page.locator('[role="tablist"]');
+  const lab = page.locator("#automation-lab");
+  const tablist = lab.getByRole("tablist");
+  // The observer watches the interactive block below the static overview,
+  // not the whole section. The placeholder disappears once the block loads.
+  await lab.locator(".automationLabPending").or(tablist).scrollIntoViewIfNeeded();
   await expect(tablist).toBeVisible();
 
   const tabs = tablist.locator('[role="tab"]');

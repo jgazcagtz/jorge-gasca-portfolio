@@ -80,7 +80,7 @@ export function homeMetadata(locale: Locale): Metadata {
       card: "summary_large_image",
       title,
       description: copy.summary,
-      images: [ogImage.url],
+      images: [ogImage],
     },
     category: "technology",
   };
@@ -291,7 +291,7 @@ export function writingPostMetadata(
       title: copy.seoTitle,
       description: copy.seoDescription,
       ...(publishedIso
-        ? { publishedTime: publishedIso, modifiedTime: publishedIso }
+        ? { publishedTime: publishedIso }
         : {}),
       authors: [SITE_URL],
     },
