@@ -10,6 +10,7 @@ import { RevealController } from "@/components/reveal-controller";
 import { VideoWalkthrough } from "@/components/video-walkthrough";
 import {
   getNextCaseStudy,
+  listedCaseStudies,
   type CaseStudy,
   type EvidenceClassification,
 } from "@/lib/case-studies";
@@ -20,7 +21,24 @@ import {
   type Locale,
   whatsappHref,
 } from "@/lib/site";
+import { cvVariantPath, getCvVariant, type CvVariantSlug } from "@/lib/cv";
+import { parseWritingLinks, writingPosts, writingPostPath } from "@/lib/writing";
 import styles from "./case-study-page.module.css";
+
+// Match the operating domain, independently of the linear next-case sequence.
+const relatedWork: Partial<Record<CaseStudy["slug"], {
+  cv: CvVariantSlug;
+  cases: CaseStudy["slug"][];
+}>> = {
+  zentix: { cv: "gtm-revops", cases: ["tonalli-ai", "ixeli"] },
+  hablaya: { cv: "customer-solutions", cases: ["minitiendai", "tonalli-ai"] },
+  minitiendai: { cv: "product-implementation", cases: ["musas-beauty", "pizzago"] },
+  ordenai: { cv: "product-implementation", cases: ["pizzago", "zentix"] },
+  "tonalli-ai": { cv: "ai-automation", cases: ["zentix", "ixeli"] },
+  pizzago: { cv: "product-implementation", cases: ["ordenai", "minitiendai"] },
+  "musas-beauty": { cv: "customer-solutions", cases: ["minitiendai", "pizzago"] },
+  ixeli: { cv: "ai-automation", cases: ["tonalli-ai", "ordenai"] },
+};
 
 const labels = {
   en: {
@@ -158,6 +176,14 @@ export function CaseStudyPage({
   const copy = study.copy[locale];
   const ui = labels[locale];
   const nextStudy = getNextCaseStudy(study.slug);
+  const related = relatedWork[study.slug];
+  const relatedCv = related ? getCvVariant(related.cv) : undefined;
+  const relatedStudies = listedCaseStudies.filter((item) => related?.cases.includes(item.slug));
+  const relatedNotes = writingPosts.filter((post) => post.copy[locale].sections.some((section) =>
+    section.paragraphs.some((paragraph) => parseWritingLinks(paragraph).some((part) =>
+      part.kind === "link" && part.href === localePath(locale, `/work/${study.slug}`),
+    )),
+  ));
   const { desktop, mobile, walkthrough, secondary = [] } = study.media;
   const productName = copy.title.split(" — ")[0];
   const chapters = [
@@ -494,6 +520,30 @@ export function CaseStudyPage({
               {CONTACT.phoneDisplay}<span aria-hidden="true">↗</span>
             </a>
           </section>
+
+          {relatedCv ? (
+            <section className={styles.chapter} aria-labelledby="related-title" data-reveal>
+              <header className={styles.chapterHeader}>
+                <span aria-hidden="true">10</span>
+                <h2 id="related-title">{locale === "en" ? "Related work and role fit" : "Proyectos relacionados y encaje profesional"}</h2>
+              </header>
+              <div className={styles.heroActions}>
+                <ActionLink href={cvVariantPath(locale, relatedCv.slug)} variant="secondary">
+                  {locale === "en" ? "Role CV: " : "CV por perfil: "}{relatedCv.title[locale]}
+                </ActionLink>
+                {relatedStudies.map((item) => (
+                  <ActionLink key={item.slug} href={localePath(locale, `/work/${item.slug}`)} variant="secondary">
+                    {locale === "en" ? "Case study: " : "Caso de estudio: "}{item.copy[locale].title}
+                  </ActionLink>
+                ))}
+                {relatedNotes.map((post) => (
+                  <ActionLink key={post.slug} href={writingPostPath(locale, post.slug)} variant="secondary">
+                    {locale === "en" ? "Note: " : "Nota: "}{post.copy[locale].title}
+                  </ActionLink>
+                ))}
+              </div>
+            </section>
+          ) : null}
 
           <Link
             className={styles.nextCase}

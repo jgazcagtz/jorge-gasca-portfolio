@@ -367,6 +367,40 @@ describe("portfolio content contract", () => {
     }
   });
 
+  it("gives every case a unique product-and-domain SEO title without changing its heading", () => {
+    for (const locale of locales) {
+      const titles = caseStudies.map((study) => study.copy[locale].seoTitle);
+      expect(new Set(titles).size).toBe(caseStudies.length);
+      for (const study of caseStudies) {
+        const copy = study.copy[locale];
+        expect(copy.seoTitle.startsWith(`${copy.title.split(" — ")[0]} — `)).toBe(true);
+        expect(copy.seoTitle).toMatch(/ — .+ \| Jorge Gasca$/);
+        expect(copy.seoTitle.length).toBeLessThanOrEqual(70);
+        expect(copy.seoDescription.length).toBeGreaterThanOrEqual(70);
+        expect(copy.seoDescription.length).toBeLessThanOrEqual(180);
+      }
+    }
+  });
+
+  it("keeps one Person with deduplicated bilingual expertise covering every llms focus term", () => {
+    const llms = readFileSync(join(process.cwd(), "public", "llms.txt"), "utf8");
+    const focus = llms.match(/^- Focus: (.+)\.$/m)?.[1];
+    expect(focus).toBeDefined();
+    const expected = focus!.split(", ").map((term) => term.replace(/^and /, "").toLowerCase());
+    const expertise: string[][] = [];
+    for (const locale of locales) {
+      const people = homeStructuredData(locale)["@graph"].filter((node) => node["@type"] === "Person");
+      expect(people).toHaveLength(1);
+      const terms = people.flatMap((node) => "knowsAbout" in node ? node.knowsAbout : []);
+      expect(terms).toEqual(expect.arrayContaining(["CRM workflows", "Sales automation", "Product UX"]));
+      const normalized = terms.map((term) => term.toLowerCase());
+      expect(new Set(normalized).size).toBe(normalized.length);
+      expect(normalized).toEqual(expect.arrayContaining(expected));
+      expertise.push(terms);
+    }
+    expect(expertise[0]).toEqual(expertise[1]);
+  });
+
   it("removes generation fingerprints, filler roles, and invented claims", () => {
     const llms = readFileSync(join(process.cwd(), "public", "llms.txt"), "utf8");
     const readme = readFileSync(join(process.cwd(), "README.md"), "utf8");
@@ -601,7 +635,11 @@ describe("portfolio content contract", () => {
   });
 });
 
-describe("writing content, dates, and schema", () => {
+const originalWritingPosts = writingPosts.filter((post) => post.slug === "what-verified-means");
+
+describe("original writing post dates and references", () => {
+  const writingPosts = originalWritingPosts;
+
   it("keeps per-post dates: known dates retained, none fabricated or global", () => {
     expect(writingPosts).toHaveLength(1);
     const post = writingPosts[0];
@@ -614,8 +652,20 @@ describe("writing content, dates, and schema", () => {
       expect(openGraph?.publishedTime).toBe("2026-10-17T00:00:00-06:00");
       expect(openGraph?.modifiedTime).toBeUndefined();
     }
+    for (const post of writingPosts) {
+      for (const locale of locales) {
+        const hrefs = post.copy[locale].sections.flatMap((section) => section.paragraphs)
+          .flatMap(parseWritingLinks).filter((part) => part.kind === "link")
+          .map((part) => part.kind === "link" ? part.href : "");
+        const casePrefix = locale === "en" ? "/work/" : "/es/work/";
+        expect(hrefs.some((href) => href.startsWith(`${casePrefix}minitiendai`))).toBe(true);
+        expect(hrefs.some((href) => href.startsWith(`${casePrefix}pizzago`))).toBe(true);
+      }
+    }
   });
+});
 
+describe("writing content, dates, and schema", () => {
   it("provides distinct bilingual sections with headings and real case links", () => {
     for (const post of writingPosts) {
       for (const locale of locales) {
@@ -634,17 +684,47 @@ describe("writing content, dates, and schema", () => {
           }
         }
 
+        const text = copy.sections.flatMap((section) => [section.heading ?? "", ...section.paragraphs]).join(" ").toLowerCase();
+        expect(text).toContain(locale === "en" ? "limitations" : "limitaciones");
+
         const links = copy.sections
           .flatMap((section) => section.paragraphs)
           .flatMap((paragraph) => parseWritingLinks(paragraph))
           .filter((part) => part.kind === "link");
         const hrefs = links.map((link) => (link.kind === "link" ? link.href : ""));
         const casePrefix = locale === "en" ? "/work/" : "/es/work/";
-        expect(hrefs.some((href) => href.startsWith(`${casePrefix}minitiendai`))).toBe(true);
-        expect(hrefs.some((href) => href.startsWith(`${casePrefix}pizzago`))).toBe(true);
+        const relevantCase: Record<string, string> = {
+          "zentix-crm-handoff": "zentix",
+          "minitiendai-storefront-flow": "minitiendai",
+          "pizzago-provider-payments": "pizzago",
+        };
+        if (post.slug in relevantCase) {
+          expect(hrefs).toContain(`${casePrefix}${relevantCase[post.slug]}`);
+        }
       }
 
       expect(post.copy.en.title).not.toBe(post.copy.es.title);
+    }
+  });
+
+  it("publishes exactly three new evidence notes with current dates and unique localized titles", () => {
+    expect(writingPosts).toHaveLength(4);
+    expect(writingPosts.map((post) => post.slug)).toEqual([
+      "what-verified-means",
+      "zentix-crm-handoff",
+      "minitiendai-storefront-flow",
+      "pizzago-provider-payments",
+    ]);
+    for (const locale of locales) {
+      expect(new Set(writingPosts.map((post) => post.copy[locale].seoTitle)).size).toBe(4);
+      for (const post of writingPosts.slice(1)) {
+        expect(post.date).toBe("2026-12-22");
+        const metadata = writingPostMetadata(locale, post);
+        expect(metadata.openGraph).toMatchObject({ publishedTime: "2026-12-22T00:00:00-06:00" });
+        const copy = post.copy[locale];
+        const links = copy.sections.flatMap((section) => section.paragraphs).flatMap(parseWritingLinks);
+        expect(links).toContainEqual({ kind: "link", label: locale === "en" ? "what verified means" : "qué significa verificado", href: `${locale === "es" ? "/es" : ""}/writing/what-verified-means` });
+      }
     }
   });
 

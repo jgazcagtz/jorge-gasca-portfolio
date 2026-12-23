@@ -135,6 +135,38 @@ test("@cross-browser localized home and flagship case smoke", async ({ page }) =
   }
 });
 
+for (const { javaScriptEnabled, width } of [true, false].flatMap((javaScriptEnabled) =>
+  [320, 390].map((width) => ({ javaScriptEnabled, width })),
+)) {
+  test(`home identity and spaced headline survive JavaScript=${javaScriptEnabled} at ${width}px`, async ({ browser }) => {
+    const context = await browser.newContext({
+      javaScriptEnabled,
+      viewport: { width, height: 844 },
+      reducedMotion: "reduce",
+    });
+    const page = await context.newPage();
+    for (const [route, headline, role] of [
+      ["/", "I build products around the work customers need to do.", "Product Specialist at Apollo.io · Mexico City"],
+      ["/es", "Diseño productos a partir de lo que el cliente necesita resolver.", "Product Specialist en Apollo.io · Ciudad de México"],
+    ]) {
+      await page.goto(route, { waitUntil: "networkidle" });
+      const title = page.locator("h1");
+      await expect(title).toHaveAttribute("aria-label", headline);
+      expect(await title.textContent()).toBe(headline);
+      const identity = page.getByText(role, { exact: true });
+      await expect(identity).toBeVisible();
+      expect(await identity.evaluate((element) => element.parentElement!.getBoundingClientRect().height)).toBe(148);
+      expect((await title.boundingBox())!.y).toBe(266);
+      const box = await identity.boundingBox();
+      expect(box!.y).toBeGreaterThanOrEqual(0);
+      expect(box!.y + box!.height).toBeLessThanOrEqual(844);
+      const name = page.locator("main").getByText("Jorge Gasca", { exact: true });
+      await expect(name).toBeVisible();
+    }
+    await context.close();
+  });
+}
+
 for (const route of localizedRoutes) {
   test(`${route} renders without browser errors`, async ({ page }) => {
     const browserErrors: string[] = [];

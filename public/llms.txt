@@ -51,6 +51,12 @@ Short notes on product delivery, GTM systems, and AI automation. The verified la
 - Spanish writing hub: https://jgasca.io/es/writing
 - What verified means when I ship an automation (English): https://jgasca.io/writing/what-verified-means
 - Qué significa verificado cuando entrego una automatización (Spanish): https://jgasca.io/es/writing/what-verified-means
+- The CRM handoff in Zentix starts with customer context (English): https://jgasca.io/writing/zentix-crm-handoff
+- El traspaso al CRM en Zentix empieza por el contexto (Spanish): https://jgasca.io/es/writing/zentix-crm-handoff
+- MiniTiendAI: a store creation flow that does not depend on AI (English): https://jgasca.io/writing/minitiendai-storefront-flow
+- MiniTiendAI: llegar a una tienda sin depender de la IA (Spanish): https://jgasca.io/es/writing/minitiendai-storefront-flow
+- PizzaGo: payment links mark the edge of the ordering flow (English): https://jgasca.io/writing/pizzago-provider-payments
+- PizzaGo: el enlace de pago marca hasta dónde llega la evidencia (Spanish): https://jgasca.io/es/writing/pizzago-provider-payments
 
 ## Marblism partnership
 

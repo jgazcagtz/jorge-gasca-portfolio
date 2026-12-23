@@ -233,3 +233,45 @@ test("the client website links to its live domain and publishes no walkthrough",
   await expect(page.getByTestId("walkthrough-play")).toHaveCount(0);
   await expect(page.getByText("Esquema")).toHaveCount(0);
 });
+
+for (const locale of ["en", "es"] as const) {
+  test(`${locale}: listed cases expose domain-related CVs, cases, and referenced notes without JavaScript`, async ({ browser, request }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    const prefix = locale === "es" ? "/es" : "";
+    const expected = [
+      ["zentix", "gtm-revops"],
+      ["hablaya", "customer-solutions"],
+      ["minitiendai", "product-implementation"],
+      ["ordenai", "product-implementation"],
+      ["tonalli-ai", "ai-automation"],
+      ["pizzago", "product-implementation"],
+      ["musas-beauty", "customer-solutions"],
+      ["ixeli", "ai-automation"],
+    ];
+    for (const [slug, role] of expected) {
+      await page.goto(`${prefix}/work/${slug}`, { waitUntil: "domcontentloaded" });
+      const related = page.locator('section[aria-labelledby="related-title"]');
+      await expect(related).toBeVisible();
+      await expect(related.locator(`a[href="${prefix}/cv/${role}"]`)).toHaveCount(1);
+      const hrefs = await related.locator("a").evaluateAll((links) => links.map((link) => link.getAttribute("href")!));
+      const cases = hrefs.filter((href) => href.startsWith(`${prefix}/work/`));
+      expect(cases).toHaveLength(2);
+      expect(new Set(cases).size).toBe(2);
+      expect(cases).not.toContain(`${prefix}/work/${slug}`);
+      expect(hrefs).not.toContain(`${prefix}/work/zentix-office`);
+      const notes = hrefs.filter((href) => href.startsWith(`${prefix}/writing/`));
+      const expectedNotes = ["minitiendai", "pizzago"].includes(slug)
+        ? [`${prefix}/writing/what-verified-means`] : [];
+      const noteForCase: Record<string, string> = {
+        zentix: "zentix-crm-handoff",
+        minitiendai: "minitiendai-storefront-flow",
+        pizzago: "pizzago-provider-payments",
+      };
+      if (slug in noteForCase) expectedNotes.push(`${prefix}/writing/${noteForCase[slug]}`);
+      expect(notes).toEqual(expectedNotes);
+      for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200);
+    }
+    await context.close();
+  });
+}

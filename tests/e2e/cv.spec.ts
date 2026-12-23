@@ -41,6 +41,37 @@ test("@cross-browser CV hubs and focused profiles render server content", async 
   }
 });
 
+test("recruiter can reach a role CV, download its PDF, and draft contact in both languages", async ({ page }) => {
+  for (const [home, hub, locale] of [["/", "/cv", "en"], ["/es", "/es/cv", "es"]]) {
+    await page.goto(home);
+    await page.locator(`main a[href="${hub}"]`).first().click();
+    await expect(page).toHaveURL(new RegExp(`${hub}$`));
+    await page.locator(`#cv-versions a[href="${hub}/gtm-revops"]`).click();
+    await expect(page).toHaveURL(new RegExp(`${hub}/gtm-revops$`));
+    const download = page.waitForEvent("download");
+    await page.locator("main a[download]").click();
+    expect((await download).suggestedFilename()).toBe(`jorge-gasca-gtm-revops-${locale}.pdf`);
+    const contact = page.locator('main a[href^="mailto:"][href*="subject="]');
+    await expect(contact).toBeVisible();
+    await expect(contact).toHaveAttribute("href", /^mailto:gascagtz@gmail\.com\?subject=.+&body=.+/);
+  }
+});
+
+test("first role CV title and actions intersect the initial mobile viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const route of ["/cv", "/es/cv"]) {
+    await page.goto(route, { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    const card = page.locator("#cv-versions article").first();
+    await expect(card).toBeInViewport({ ratio: 0.25 });
+    await expect(card.locator("h2")).toBeInViewport({ ratio: 1 });
+    for (const action of await card.locator("a").all()) {
+      await expect(action).toBeInViewport({ ratio: 0.75 });
+    }
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+  }
+});
+
 for (const viewport of cvViewports) {
   test(`all CV routes avoid overflow in both themes at ${viewport.width}x${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport);
@@ -162,4 +193,19 @@ test("navigation, homepage experience, footer, and hubs expose CV paths", async 
     await expect(page.locator(`a[href="/cv/${variant}"]`)).toBeVisible();
     await expect(page.locator(`a[href="/cv/downloads/jorge-gasca-${variant}-en.pdf"]`)).toBeVisible();
   }
+});
+
+test("every role CV exposes a localized writing-hub link in server content", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  for (const prefix of ["", "/es"]) {
+    for (const variant of variants) {
+      await page.goto(`${prefix}/cv/${variant}`, { waitUntil: "domcontentloaded" });
+      const writing = page.locator(`main a[href="${prefix}/writing"]`);
+      await expect(writing).toHaveCount(1);
+      await expect(writing).toHaveAccessibleName(prefix === ""
+        ? "Read product and automation notes" : "Leer notas de producto y automatización");
+    }
+  }
+  await context.close();
 });

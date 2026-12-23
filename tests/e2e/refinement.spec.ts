@@ -230,3 +230,19 @@ test("automation lab overview ships in initial HTML without JavaScript", async (
   expect((html.match(/data-system=/g) ?? []).length).toBe(4);
   expect(html.toLowerCase()).toContain("limit");
 });
+
+test("reading content keeps a 14px screen floor without enlarging annotation labels", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const prefix of ["", "/es"]) {
+    for (const [route, selector] of [
+      [prefix || "/", '[class*="heroFacts"], [class*="cardRole"] strong, [class*="cardResult"] p, [class*="productSummary"], [class*="approachCopy"] p, [class*="timeline"] p, [class*="partnerBand"] p'],
+      [`${prefix}/work/zentix`, '[class*="chapterNav"] a, [class*="proofSequence"] p, [class*="stackList"] li, [class*="nextCase"] > span:nth-child(2)'],
+      [`${prefix}/cv/gtm-revops`, '[class*="truthNote"], [class*="roleList"] li, [class*="experienceItem"] > ul, [class*="projectHighlights"] p, [class*="skillGrid"] p, [class*="credentialsSection"] ul, [class*="resumeContact"] p'],
+    ]) {
+      await page.goto(route, { waitUntil: "domcontentloaded" });
+      const sizes = await page.locator(selector).evaluateAll((elements) => elements.map((element) => ({ text: element.textContent?.slice(0, 80), size: parseFloat(getComputedStyle(element).fontSize) })));
+      expect(sizes.length, route).toBeGreaterThan(0);
+      for (const item of sizes) expect(item.size, `${route}: ${item.text}`).toBeGreaterThanOrEqual(14);
+    }
+  }
+});

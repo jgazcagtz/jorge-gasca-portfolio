@@ -242,7 +242,7 @@ export const caseStudies: CaseStudy[] = [
     copy: {
       en: {
         title: "Zentix — AI agents that keep customer context together",
-        seoTitle: "Zentix Case Study | Jorge Gasca",
+        seoTitle: "Zentix — AI conversations and CRM context | Jorge Gasca",
         seoDescription:
           "How Jorge Gasca designed and built Zentix workflows for AI-assisted conversations, CRM context, and human handoff.",
         stageLabel: "Live B2B SaaS",
@@ -281,7 +281,7 @@ export const caseStudies: CaseStudy[] = [
       },
       es: {
         title: "Zentix — Agentes de IA que conservan el contexto del cliente",
-        seoTitle: "Caso Zentix | Jorge Gasca",
+        seoTitle: "Zentix — Conversaciones con IA y contexto CRM | Jorge Gasca",
         seoDescription:
           "Cómo Jorge Gasca diseñó y construyó en Zentix los flujos de conversaciones con IA, contexto de CRM y atención humana.",
         stageLabel: "SaaS B2B en vivo",
@@ -373,7 +373,7 @@ export const caseStudies: CaseStudy[] = [
     copy: {
       en: {
         title: "HablaYa — Language practice that stays in one place",
-        seoTitle: "HablaYa Case Study | Jorge Gasca",
+        seoTitle: "HablaYa — Guided language practice | Jorge Gasca",
         seoDescription:
           "How Jorge Gasca built a responsive language-learning journey across lessons, text and voice practice, vocabulary, and progress.",
         stageLabel: "Live EdTech product",
@@ -412,7 +412,7 @@ export const caseStudies: CaseStudy[] = [
       },
       es: {
         title: "HablaYa — Práctica de idiomas en un solo recorrido",
-        seoTitle: "Caso HablaYa | Jorge Gasca",
+        seoTitle: "HablaYa — Práctica guiada de idiomas | Jorge Gasca",
         seoDescription:
           "Cómo Jorge Gasca construyó un recorrido responsive para aprender idiomas con lecciones, práctica por texto y voz, vocabulario y progreso.",
         stageLabel: "Producto EdTech en vivo",
@@ -530,7 +530,7 @@ export const caseStudies: CaseStudy[] = [
     copy: {
       en: {
         title: "MiniTiendAI — A simpler path from idea to online store",
-        seoTitle: "MiniTiendAI Case Study | Jorge Gasca",
+        seoTitle: "MiniTiendAI — Store creation and WhatsApp orders | Jorge Gasca",
         seoDescription:
           "How Jorge Gasca led MiniTiendAI product development for store creation, responsive shopping, cart, and WhatsApp ordering.",
         stageLabel: "Live MVP",
@@ -570,7 +570,7 @@ export const caseStudies: CaseStudy[] = [
       },
       es: {
         title: "MiniTiendAI — Un camino sencillo de la idea a la tienda",
-        seoTitle: "Caso MiniTiendAI | Jorge Gasca",
+        seoTitle: "MiniTiendAI — Tiendas y pedidos por WhatsApp | Jorge Gasca",
         seoDescription:
           "Cómo Jorge Gasca lideró el desarrollo de MiniTiendAI: creación de tiendas, compra responsive, carrito y pedidos por WhatsApp.",
         stageLabel: "MVP en vivo",
@@ -662,7 +662,7 @@ export const caseStudies: CaseStudy[] = [
     copy: {
       en: {
         title: "OrdenAI — Restaurant orders without the channel gaps",
-        seoTitle: "OrdenAI Case Study | Jorge Gasca",
+        seoTitle: "OrdenAI — Multichannel restaurant orders | Jorge Gasca",
         seoDescription:
           "How Jorge Gasca designed OrdenAI to connect restaurant order capture, kitchen work, inventory, and customer channels.",
         stageLabel: "Live pilot",
@@ -701,7 +701,7 @@ export const caseStudies: CaseStudy[] = [
       },
       es: {
         title: "OrdenAI — Pedidos de restaurante sin perderlos entre canales",
-        seoTitle: "Caso OrdenAI | Jorge Gasca",
+        seoTitle: "OrdenAI — Pedidos de restaurante multicanal | Jorge Gasca",
         seoDescription:
           "Cómo Jorge Gasca diseñó OrdenAI para conectar pedidos, cocina, inventario y canales de atención en restaurantes.",
         stageLabel: "Piloto en vivo",
@@ -793,7 +793,7 @@ export const caseStudies: CaseStudy[] = [
     copy: {
       en: {
         title: "Zentix Office — Showing an AI-team idea without faking activity",
-        seoTitle: "Zentix Office POC | Jorge Gasca",
+        seoTitle: "Zentix Office — AI-team simulation | Jorge Gasca",
         seoDescription:
           "How Jorge Gasca built a bilingual, clearly labeled simulation for evaluating an AI-team concept before integration.",
         stageLabel: "Simulated POC",
@@ -832,7 +832,7 @@ export const caseStudies: CaseStudy[] = [
       },
       es: {
         title: "Zentix Office — Explicar un equipo de IA sin fingir actividad",
-        seoTitle: "POC Zentix Office | Jorge Gasca",
+        seoTitle: "Zentix Office — Simulación de un equipo de IA | Jorge Gasca",
         seoDescription:
           "Cómo Jorge Gasca construyó una simulación bilingüe y claramente identificada para evaluar el concepto de un equipo de IA antes de integrarlo.",
         stageLabel: "POC simulado",
@@ -923,7 +923,7 @@ export const caseStudies: CaseStudy[] = [
     copy: {
       en: {
         title: "Tonalli AI — One workspace for models, tools, and follow-up",
-        seoTitle: "Tonalli AI Case Study | Jorge Gasca",
+        seoTitle: "Tonalli AI — Models and tools in one workspace | Jorge Gasca",
         seoDescription:
           "How Jorge Gasca designed Tonalli AI to connect multi-model chat, tools, files, artifacts, voice, and scheduled follow-up.",
         stageLabel: "Live product demo",
@@ -962,7 +962,7 @@ export const caseStudies: CaseStudy[] = [
       },
       es: {
         title: "Tonalli AI — Modelos, herramientas y seguimiento en un mismo lugar",
-        seoTitle: "Caso Tonalli AI | Jorge Gasca",
+        seoTitle: "Tonalli AI — Modelos y herramientas en un espacio | Jorge Gasca",
         seoDescription:
           "Cómo Jorge Gasca diseñó Tonalli AI para conectar chat multimodelo, herramientas, archivos, artefactos, voz y seguimiento programado.",
         stageLabel: "Demo de producto en vivo",
@@ -1054,7 +1054,7 @@ export const caseStudies: CaseStudy[] = [
     copy: {
       en: {
         title: "PizzaGo — Pickup ordering and branch admin for small pizzerias",
-        seoTitle: "PizzaGo Case Study | Jorge Gasca",
+        seoTitle: "PizzaGo — Pickup orders and branch admin | Jorge Gasca",
         seoDescription:
           "How Jorge Gasca built PizzaGo: a pickup-ordering storefront, a branch-aware admin panel, and a licensing model for small pizzerias.",
         stageLabel: "Archived storefront demo",
@@ -1096,7 +1096,7 @@ export const caseStudies: CaseStudy[] = [
       },
       es: {
         title: "PizzaGo — Pedidos pickup y panel con sucursales para pizzerías",
-        seoTitle: "Caso PizzaGo | Jorge Gasca",
+        seoTitle: "PizzaGo — Pedidos pickup y gestión de sucursales | Jorge Gasca",
         seoDescription:
           "Cómo Jorge Gasca construyó PizzaGo: tienda de pedidos pickup, panel con sucursales y un modelo de licencias para pizzerías pequeñas.",
         stageLabel: "Demo de tienda archivada",
@@ -1175,7 +1175,7 @@ export const caseStudies: CaseStudy[] = [
     copy: {
       en: {
         title: "Musas Care & Body — A studio website with real appointment booking",
-        seoTitle: "Musas Care & Body Case Study | Jorge Gasca",
+        seoTitle: "Musas Care & Body — Studio booking website | Jorge Gasca",
         seoDescription:
           "How Jorge Gasca built musas.beauty: a studio website with a treatment guide, real appointment booking into Google Sheets, an AI assistant, and a private admin panel.",
         stageLabel: "Live client website",
@@ -1217,7 +1217,7 @@ export const caseStudies: CaseStudy[] = [
       },
       es: {
         title: "Musas Care & Body — Sitio web de estética con agenda de citas real",
-        seoTitle: "Caso Musas Care & Body | Jorge Gasca",
+        seoTitle: "Musas Care & Body — Sitio web para agendar citas | Jorge Gasca",
         seoDescription:
           "Cómo Jorge Gasca construyó musas.beauty: sitio de un estudio de estética con guía de tratamientos, agenda de citas real en Google Sheets, asistente de IA y panel privado.",
         stageLabel: "Sitio web de cliente en producción",
@@ -1298,7 +1298,7 @@ export const caseStudies: CaseStudy[] = [
     copy: {
       en: {
         title: "Ixeli Mission Control — A private operations dashboard for AI services",
-        seoTitle: "Ixeli Mission Control Case Study | Jorge Gasca",
+        seoTitle: "Ixeli Mission Control — Private AI operations | Jorge Gasca",
         seoDescription:
           "How Jorge Gasca built Ixeli Mission Control: a private Vue 3 and ECharts dashboard over a Fastify API for operating agents, watchdogs, and deployments.",
         stageLabel: "Private internal tool",
@@ -1339,7 +1339,7 @@ export const caseStudies: CaseStudy[] = [
       },
       es: {
         title: "Ixeli Mission Control — Panel privado de operaciones para servicios de IA",
-        seoTitle: "Caso Ixeli Mission Control | Jorge Gasca",
+        seoTitle: "Ixeli Mission Control — Operaciones privadas de IA | Jorge Gasca",
         seoDescription:
           "Cómo Jorge Gasca construyó Ixeli Mission Control: un panel privado en Vue 3 y ECharts sobre una API Fastify para operar agentes, watchdogs y despliegues.",
         stageLabel: "Herramienta interna privada",

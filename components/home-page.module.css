@@ -114,6 +114,14 @@
   line-height: 1;
 }
 
+.heroRole {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
 .hero h1 {
   position: relative;
   max-width: 1120px;
@@ -1267,7 +1275,13 @@
     grid-row: 1;
     align-content: center;
     min-height: 148px;
+    gap: 0;
     margin: 0;
+  }
+
+  .name {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+    font-weight: 650;
   }
 
   .heroPortraitCard {
@@ -1548,4 +1562,20 @@
   font-weight: 760;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+/* Reading content has a 14px floor; annotation labels retain their hierarchy. */
+@media screen {
+  .heroFacts,
+  .cardRole,
+  .cardResult p,
+  .timeline p,
+  .partnerBand p,
+  .partnerBand > a,
+  .textLink,
+  .phoneLink,
+  .approachTrace > li > ul li,
+  .contactGrid article > p:not(:first-child) {
+    font-size: 0.875rem;
+  }
 }
