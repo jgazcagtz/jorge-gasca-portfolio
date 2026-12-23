@@ -909,6 +909,20 @@
   }
 }
 
+@media screen {
+  .backLink,
+  .sourceLink,
+  .privateSource,
+  .chapterNav a,
+  .proofSequence p,
+  .evidenceGrid figcaption > span,
+  .stackList li,
+  .directContact,
+  .nextCase > span:nth-child(2) {
+    font-size: 0.875rem;
+  }
+}
+
 @media print {
   .caseProgress,
   .chapterNav {

@@ -79,6 +79,11 @@ function personNode(locale: Locale) {
       "Marketing operations",
       "Customer enablement",
       "Conversational AI",
+      "Product delivery",
+      "Sales and CRM automation",
+      "AI workflows",
+      "Responsive QA",
+      "Web/API delivery",
     ],
     contactPoint: {
       "@type": "ContactPoint",

@@ -237,6 +237,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className={styles.heroIdentity}>
             <p className={styles.eyebrow}>{copy.hero.eyebrow}</p>
             <p className={styles.name}>Jorge Gasca</p>
+            <p className={styles.heroRole}>{copy.hero.role}</p>
           </div>
           <h1 id="hero-title" aria-label={copy.hero.headline}>
             <WordSpans text={copy.hero.headline} />

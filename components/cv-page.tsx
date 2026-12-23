@@ -26,6 +26,7 @@ import {
   localePath,
   type Locale,
 } from "@/lib/site";
+import { writingHubPath } from "@/lib/writing";
 import styles from "./cv-page.module.css";
 
 const accentValues: Record<CvVariant["accent"], string> = {
@@ -67,11 +68,6 @@ export function CvHubPage({ locale }: { locale: Locale }) {
           <div className={styles.hubActions}>
             <ActionLink href="#cv-versions" variant="primary">{copy.hubPrimary}</ActionLink>
             <ActionLink href={`${localePath(locale)}#work`} variant="secondary">{copy.hubSecondary}</ActionLink>
-          </div>
-          <div className={styles.hubFacts}>
-            <span>{copy.current}</span>
-            <span>{copy.location}</span>
-            <span>{cvLanguages[locale].join(" | ")}</span>
           </div>
         </div>
         <figure className={styles.hubPortrait}>
@@ -131,6 +127,12 @@ export function CvHubPage({ locale }: { locale: Locale }) {
           ))}
         </div>
       </section>
+
+      <div className={styles.hubFacts}>
+        <span>{copy.current}</span>
+        <span>{copy.location}</span>
+        <span>{cvLanguages[locale].join(" | ")}</span>
+      </div>
 
       <section className={styles.sharedSection} aria-labelledby="cv-shared-title">
         <SectionHeading
@@ -332,6 +334,11 @@ export function CvPage({ locale, variant }: { locale: Locale; variant: CvVariant
 
       <div className={styles.backLink}>
         <ActionLink href={cvHubPath(locale)} variant="quiet">{copy.back}</ActionLink>
+      </div>
+      <div className={styles.backLink}>
+        <ActionLink href={writingHubPath(locale)} variant="quiet">
+          {locale === "en" ? "Read product and automation notes" : "Leer notas de producto y automatización"}
+        </ActionLink>
       </div>
     </main>
   );

@@ -21,6 +21,7 @@ export type HomeCopy = {
   hero: {
     eyebrow: string;
     headline: string;
+    role: string;
     summary: string;
     availability: string;
     languages: string;
@@ -123,8 +124,9 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     hero: {
       eyebrow: "Product systems · Sales automation · Delivery / Mexico City",
       headline: "I build products around the work customers need to do.",
+      role: "Product Specialist at Apollo.io · Mexico City",
       summary:
-        "I work across product implementation, customer operations, and automation. At Zentix, I built a handoff that carries conversation context into the CRM so a teammate can pick up where the customer left off.",
+        "Bilingual Product Specialist at Apollo.io in Mexico City. I build products like Zentix, CRM automation, and AI workflows in Spanish and English.",
       availability:
         "Open to roles in GTM systems, AI automation, and product, plus selected client work across SaaS, CRM, and AI workflows.",
       languages: "Spanish and English",
@@ -302,8 +304,9 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     hero: {
       eyebrow: "Sistemas de producto · Automatización de ventas · Entrega / Ciudad de México",
       headline: "Diseño productos a partir de lo que el cliente necesita resolver.",
+      role: "Product Specialist en Apollo.io · Ciudad de México",
       summary:
-        "Mi trabajo combina implementación de producto, atención al cliente y automatización. En Zentix conecté las conversaciones con el CRM para que el equipo pueda retomar un caso sin pedirle al cliente que cuente todo de nuevo.",
+        "Product Specialist bilingüe en Apollo.io, Ciudad de México. Construyo productos como Zentix, automatizaciones de CRM y flujos con IA en español e inglés.",
       availability:
         "Estoy abierto a puestos de sistemas GTM, automatización con IA y producto, además de proyectos seleccionados de SaaS, CRM y flujos con IA.",
       languages: "Español e inglés",

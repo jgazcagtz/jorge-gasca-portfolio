@@ -718,6 +718,86 @@
 }
 
 @media (max-width: 720px) {
+  .hubHero {
+    position: relative;
+    min-height: 0;
+    gap: 0;
+    padding-block: 16px;
+  }
+
+  .hubHeroCopy h1 {
+    max-width: calc(100% - 80px);
+    margin: 8px 0;
+    font-size: 2.25rem;
+  }
+
+  .hubHeroCopy > p {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .hubActions {
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .hubPortrait {
+    position: absolute;
+    top: 56px;
+    right: 0;
+    width: 64px;
+    min-height: 0;
+    height: 72px;
+  }
+
+  .hubPortrait::before {
+    inset: 4px;
+  }
+
+  .hubPortrait figcaption {
+    display: none;
+  }
+
+  .variantSection {
+    padding-block: 12px;
+  }
+
+  .variantSection > div:first-child {
+    gap: 8px;
+  }
+
+  .variantSection > div:first-child h2 {
+    font-size: 2rem;
+  }
+
+  .variantGrid {
+    margin-top: 8px;
+  }
+
+  .variantCardTop {
+    order: -3;
+  }
+
+  .variantCardTop > span:first-child {
+    width: 32px;
+    height: 32px;
+  }
+
+  .variantCard h2 {
+    order: -2;
+    margin: 8px 0;
+    font-size: 2rem;
+  }
+
+  .variantCardActions {
+    order: -1;
+    margin: 0 0 24px;
+  }
+
+  .hubFacts {
+    margin-block: 0 32px;
+  }
+
   .hubFacts,
   .variantGrid,
   .sharedStats,
@@ -731,6 +811,7 @@
 
   .variantCard {
     min-height: 0;
+    padding: 20px;
   }
 
   .sharedStats > div {
@@ -1062,5 +1143,32 @@
     justify-content: flex-end;
     color: #fff;
     font-size: 6.5pt;
+  }
+}
+
+/* Screen legibility must not alter the independently verified print layout. */
+@media screen {
+  .hubFacts,
+  .hubPortrait figcaption span,
+  .variantCard > ul,
+  .variantCardActions > a,
+  .variantCardActions > a:last-child,
+  .breadcrumbs,
+  .fullName,
+  .identityLine,
+  .truthNote,
+  .roleList li,
+  .experienceLead span,
+  .experienceLead small,
+  .experienceItem > ul,
+  .projectHighlights p,
+  .projectHighlights a,
+  .projectHighlights small,
+  .buildInventory li,
+  .buildInventory li span,
+  .skillGrid p,
+  .credentialsSection ul,
+  .resumeContact p {
+    font-size: 0.875rem;
   }
 }

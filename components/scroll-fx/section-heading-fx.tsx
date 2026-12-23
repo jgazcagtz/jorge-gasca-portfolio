@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import styles from "./scroll-fx.module.css";
 
 /**
@@ -23,13 +23,15 @@ export function WordSpans({
   return (
     <span className={styles.wordRow} aria-hidden="true">
       {words.map((word, index) => (
-        <span
-          className={styles.word}
-          style={{ "--wi": index + baseDelay } as CSSProperties}
-          key={`${word}-${index}`}
-        >
-          <span className={styles.wordInner}>{word}</span>
-        </span>
+        <Fragment key={`${word}-${index}`}>
+          {index > 0 ? <span style={{ fontSize: 0 }}>{" "}</span> : null}
+          <span
+            className={styles.word}
+            style={{ "--wi": index + baseDelay } as CSSProperties}
+          >
+            <span className={styles.wordInner}>{word}</span>
+          </span>
+        </Fragment>
       ))}
     </span>
   );
