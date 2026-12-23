@@ -722,12 +722,12 @@
     position: relative;
     min-height: 0;
     gap: 0;
-    padding-block: 24px;
+    padding-block: 16px;
   }
 
   .hubHeroCopy h1 {
     max-width: calc(100% - 80px);
-    margin: 12px 0;
+    margin: 8px 0;
     font-size: 2.25rem;
   }
 
@@ -738,7 +738,7 @@
 
   .hubActions {
     gap: 8px;
-    margin-top: 18px;
+    margin-top: 12px;
   }
 
   .hubPortrait {
@@ -759,11 +759,11 @@
   }
 
   .variantSection {
-    padding-block: 16px;
+    padding-block: 12px;
   }
 
   .variantSection > div:first-child {
-    gap: 12px;
+    gap: 8px;
   }
 
   .variantSection > div:first-child h2 {
@@ -771,7 +771,7 @@
   }
 
   .variantGrid {
-    margin-top: 12px;
+    margin-top: 8px;
   }
 
   .variantCardTop {
@@ -785,7 +785,7 @@
 
   .variantCard h2 {
     order: -2;
-    margin: 12px 0;
+    margin: 8px 0;
     font-size: 2rem;
   }
 
@@ -811,6 +811,7 @@
 
   .variantCard {
     min-height: 0;
+    padding: 20px;
   }
 
   .sharedStats > div {
