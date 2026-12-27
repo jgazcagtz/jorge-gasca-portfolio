@@ -9,7 +9,8 @@ export type CaseStudySlug =
   | "tonalli-ai"
   | "pizzago"
   | "musas-beauty"
-  | "ixeli";
+  | "ixeli"
+  | "aseo";
 
 export type EvidenceClassification =
   | "public-marketing"
@@ -1380,6 +1381,81 @@ export const caseStudies: CaseStudy[] = [
       },
     },
   },
+  {
+    slug: "aseo",
+    featured: false,
+    sequence: 10,
+    stage: "internal-tool",
+    sourceVisibility: "private",
+    accent: "cyan",
+    stack: ["TypeScript", "Next.js", "Playwright", "GitHub Actions", "Git worktrees", "Native SVG/CSS"],
+    media: makeMedia({
+      slug: "aseo", product: { en: "ASEO", es: "ASEO" },
+      captureUrl: "schematic:aseo-architecture", captureDate: "2026-12-26", classification: "diagram", walkthrough: false,
+      alt: { en: "Four ASEO agents and nine workflow elements.", es: "Cuatro agentes ASEO y nueve elementos de proceso." },
+      caveat: { en: "Schematic — not a screenshot", es: "Esquema — no es una captura de pantalla" }, durationSeconds: 0,
+    }),
+    copy: {
+  en: {
+    title: "ASEO — Multi-Agent Software Engineering Orchestration",
+    seoTitle: "ASEO — Multi-Agent Software Engineering | Jorge Gasca",
+    seoDescription: "Explore ASEO, a four-agent software engineering architecture designed by Jorge Gasca, with interactive orchestration diagrams and 167 verified end-to-end tests.",
+    stageLabel: "Internal engineering system",
+    sourceLabel: "Private source",
+    role: "Designer and developer",
+    cardResult: "Four specialized agent roles; 167/167 E2E tests passed before and after merge.",
+    summary: "I designed and implemented a four-agent architecture that coordinates planning, software implementation, independent review and automated verification across AI-assisted development workflows. I applied the system to a real bilingual software project, with 167 end-to-end tests passing both before and after integration.",
+    ownership: "I independently designed and implemented ASEO to explore how specialized AI agents could collaborate across planning, software implementation, review and verification. I defined the orchestration logic, agent responsibilities, execution boundaries and quality controls, then applied the architecture to a real software delivery workflow.",
+    challenge: "AI-assisted implementation needs explicit ownership, review boundaries and reproducible verification. A plausible narrative alone cannot establish that a change satisfies its acceptance criteria or survives integration into the actual application.",
+    actions: [
+      "Defined four specialized roles with explicit permissions, structured handoffs and verdict-driven execution boundaries.",
+      "Applied worktree isolation, acceptance criteria and deterministic checks to a real bilingual software delivery workflow.",
+      "Separated independently visible GitHub evidence from implementation-reported controls and outcomes that were not measured.",
+    ],
+    outcome: "The integrated change is linked to a successful pull request and two successful CI runs, each passing the same 167-test suite. The public evidence supports regression verification, not a claim of faster or fully autonomous development.",
+    decisionRationale: "Separated planning, implementation and review so that the agent writing a change does not approve its own work. External CI complements agent judgments with repeatable checks against the integrated repository.",
+    reflection: "The useful result is a traceable engineering workflow rather than a productivity multiplier. An optimization milestone was reverted after inconclusive measurements, reinforcing the need to distinguish design intent, internal reports and independently visible outcomes.",
+    currentStatus: "Applied internal architecture with private source and public integration evidence. The architecture demonstration represents simulated execution, not a live agent session.",
+    limitations: [
+      "Most browser executions used Chromium; the small Firefox and WebKit smoke subsets do not establish full cross-browser coverage.",
+      "Internal review verdicts and historical audit reductions are implementation-reported; time, cost and comparative productivity gains were not measured.",
+      "The performance optimization was reverted after inconclusive measurements; no performance improvement is claimed.",
+    ],
+    coverAlt: "Schematic of four ASEO agent roles and nine distinct workflow and infrastructure elements.",
+    videoDescription: "Static architecture schematic; no recorded execution is published.",
+    videoTranscript: "No walkthrough video is published for this internal engineering system.",
+  },
+  es: {
+    title: "ASEO — Orquestación multiagente para ingeniería de software",
+    seoTitle: "ASEO — Ingeniería de software multiagente | Jorge Gasca",
+    seoDescription: "Conoce ASEO, una arquitectura de cuatro agentes diseñada por Jorge Gasca, con diagramas interactivos y 167 pruebas end-to-end verificadas.",
+    stageLabel: "Sistema interno de ingeniería",
+    sourceLabel: "Código privado",
+    role: "Diseñador y desarrollador",
+    cardResult: "Cuatro roles especializados; 167/167 pruebas E2E aprobadas antes y después de integrar.",
+    summary: "Diseñé e implementé una arquitectura de cuatro agentes que coordina la planificación, implementación de software, revisión independiente y verificación automatizada en procesos de desarrollo asistido por IA. Apliqué el sistema a un proyecto de software bilingüe real, con 167 pruebas end-to-end aprobadas antes y después de la integración.",
+    ownership: "Diseñé e implementé ASEO de manera independiente para explorar cómo distintos agentes de inteligencia artificial podían colaborar en la planificación, implementación, revisión y verificación de software. Definí la lógica de orquestación, las responsabilidades de los agentes, los límites de ejecución y los controles de calidad, y posteriormente apliqué la arquitectura a un proceso real de desarrollo.",
+    challenge: "La implementación asistida por IA necesita responsabilidades explícitas, límites de revisión y verificaciones reproducibles. Una explicación convincente no demuestra por sí sola que un cambio cumpla los criterios de aceptación ni que funcione después de integrarse en la aplicación real.",
+    actions: [
+      "Definí cuatro roles especializados con permisos explícitos, entregas estructuradas y límites de ejecución controlados por dictámenes.",
+      "Apliqué aislamiento con worktrees, criterios de aceptación y verificaciones deterministas a un proceso real de entrega de software bilingüe.",
+      "Separé la evidencia visible en GitHub de los controles reportados por la implementación y de los resultados que no fueron medidos.",
+    ],
+    outcome: "El cambio integrado cuenta con un pull request exitoso y dos ejecuciones de CI aprobadas, cada una con la misma suite de 167 pruebas. La evidencia pública respalda la verificación de regresiones, no una afirmación de desarrollo más rápido o completamente autónomo.",
+    decisionRationale: "Separé planificación, implementación y revisión para que el agente que escribe un cambio no apruebe su propio trabajo. El CI externo complementa los juicios de los agentes con verificaciones repetibles del repositorio integrado.",
+    reflection: "El resultado útil es un proceso de ingeniería trazable, no un multiplicador de productividad. Una optimización se revirtió tras mediciones inconclusas, reforzando la necesidad de distinguir intención de diseño, reportes internos y resultados visibles de forma independiente.",
+    currentStatus: "Arquitectura interna aplicada, con código privado y evidencia pública de integración. La demostración representa una ejecución simulada, no una sesión de agentes en vivo.",
+    limitations: [
+      "La mayoría de las pruebas de navegador usó Chromium; los pequeños subconjuntos de Firefox y WebKit no demuestran cobertura completa entre navegadores.",
+      "Los dictámenes internos y las reducciones históricas de auditoría son reportados por la implementación; no se midieron ahorros de tiempo, costos ni productividad comparativa.",
+      "La optimización de rendimiento se revirtió tras mediciones inconclusas; no se afirma una mejora de rendimiento.",
+    ],
+    coverAlt: "Esquema de cuatro roles de agentes ASEO y nueve elementos distintos de proceso e infraestructura.",
+    videoDescription: "Esquema estático de arquitectura; no se publica una ejecución grabada.",
+    videoTranscript: "No se publica un video de recorrido para este sistema interno de ingeniería.",
+  },
+},
+  },
 ];
 
 export const caseStudySlugs = caseStudies.map((item) => item.slug);
@@ -1418,6 +1494,7 @@ export function getNextCaseStudy(slug: CaseStudySlug) {
     "pizzago",
     "musas-beauty",
     "ixeli",
+    "aseo",
   ];
   const currentIndex = atlasOrder.indexOf(slug);
   // Unlisted studies stay reachable by URL but never become a "next" target.

@@ -41,6 +41,8 @@ The HTML CV pages are canonical and indexable. Downloadable PDFs are provided fo
 - Musas Care & Body (musas.beauty): live client website designed, built, and shipped by Jorge as its sole author; appointment requests are saved to the studio's own spreadsheet; private source; payments are not processed online. https://jgasca.io/work/musas-beauty (Español: https://jgasca.io/es/work/musas-beauty)
 - Ixeli Mission Control: private internal operations dashboard; Jorge is the primary author, not the only contributor; no public URL; the published evidence is a schematic, not a screenshot. https://jgasca.io/work/ixeli (Español: https://jgasca.io/es/work/ixeli)
 
+- ASEO — Multi-Agent Software Engineering Orchestration: internal engineering system; private source; 167/167 pre-merge and post-merge E2E tests. Interactive architecture demonstration is simulated execution; results are tiered as verified, implementation-reported or unmeasured. https://jgasca.io/work/aseo (Español: https://jgasca.io/es/work/aseo)
+
 Each case study states Jorge's ownership, the current product stage, what can be seen publicly, and what remains limited. Public media uses public or synthetic content and excludes customer and account data.
 
 ## Writing

@@ -1,0 +1,15 @@
+.root { margin-top: 2rem; color: var(--text-primary); }
+.controls { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+.controls button { min-height: 44px; min-width: 44px; border: 1px solid var(--border-strong); border-radius: .4rem; padding: .7rem 1rem; color: var(--text-primary); background: var(--surface-raised); font: inherit; cursor: pointer; }
+.controls button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--text-primary); border-color: var(--text-primary); }
+.controls button:focus-visible { outline: 3px solid var(--text-primary); outline-offset: 4px; }
+.runs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.run { min-width: 0; padding: 1.5rem; border: 2px solid var(--border-strong); border-radius: 1rem; background: var(--surface-raised); }
+.run[data-selected="true"] { border-color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--text-primary); }
+.run h4 { margin-top: 0; font-size: 1.2rem; }
+.highlight { font-weight: 650; border-left: 3px solid currentColor; padding-left: .5rem; }
+.browser { display: block; }
+.links { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; }
+.links a { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) { .controls button, .run { transition: border-color 160ms ease, background-color 160ms ease; } }
+@media (max-width: 650px) { .runs { grid-template-columns: 1fr; } .run { padding: 1rem; } }

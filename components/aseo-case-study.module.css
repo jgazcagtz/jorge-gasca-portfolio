@@ -1,0 +1,49 @@
+.page { max-width: 1240px; margin: auto; padding: 5rem 2rem; line-height: 1.7; }
+.page h1 { font-size: clamp(2.4rem, 5vw, 4.8rem); line-height: 1.08; max-width: 22ch; letter-spacing: -.04em; }
+.page h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); line-height: 1.2; letter-spacing: -.025em; }
+.page h3 { line-height: 1.35; }
+.page > section { margin-block: 6rem; scroll-margin-top: 6rem; }
+.page a { text-underline-offset: .25em; }
+.page a:focus-visible, .page summary:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+.hero { padding-bottom: 3rem; }
+.eyebrow { text-transform: uppercase; letter-spacing: .13em; font-size: .8rem; }
+.lead { font-size: clamp(1.15rem, 2vw, 1.45rem); max-width: 78ch; }
+.tags, .actions { display: flex; flex-wrap: wrap; gap: .65rem; padding: 0; list-style: none; }
+.tags li { border: 1px solid #81949b66; border-radius: 2rem; padding: .3rem .8rem; font-size: .85rem; }
+.actions a { border: 1px solid #81949b99; border-radius: .5rem; padding: .75rem 1rem; }
+.desktop { margin: 1rem 0 4rem; }
+.desktop img, .mobile img { display: block; width: 100%; height: auto; border-radius: .75rem; }
+.mobile { width: min(100%, 390px); margin: 3rem auto; }
+.notice { border-left: 4px solid #287a91; padding: 1rem 1.5rem; background: #287a9110; }
+.agentGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.agent { border: 2px solid #287a91; border-radius: 1rem; padding: 1.25rem; background: #287a910d; }
+.agent h3 { font-size: 1.1rem; }
+.agent p { font-size: .95rem; }
+.workflow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; list-style: none; padding: 0; }
+.workflow li { border: 1px dashed #81949b; border-radius: .25rem; padding: 1rem; }
+.workflow p { font-size: .9rem; margin-bottom: 0; }
+.page details { border-block-end: 1px solid #81949b66; padding: 1.2rem 0; }
+.page summary { cursor: pointer; font-weight: 650; }
+.page dt { font-weight: 650; }
+.page dd { margin: .35rem 0 1rem; }
+.milestones { padding-left: 1.5rem; }
+.milestones li { padding: .5rem 0 .5rem 1rem; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.metrics > div { border: 1px solid #81949b66; border-radius: .75rem; padding: 1.2rem; }
+.metrics .value { font-size: 2.6rem; letter-spacing: -.04em; margin-block: .4rem; }
+.metrics dd:last-child { font-size: .8rem; }
+.chart { width: min(100%, 640px); height: auto; fill: currentColor; }
+.chart rect { fill: #287a91; }
+.chart text { font-size: 16px; }
+.tableWrap { overflow-x: auto; }
+.page table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.page caption { text-align: left; font-weight: 650; padding-block: 1rem; }
+.page th, .page td { padding: .9rem; text-align: left; border-bottom: 1px solid #81949b66; white-space: nowrap; }
+.buckets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.buckets article { border-top: 3px solid #287a91; padding: .5rem 0; }
+.buckets ul { padding-left: 1.2rem; }
+.glossary { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 2rem; }
+.next, .contact { padding: 2rem; border: 1px solid #81949b66; border-radius: 1rem; }
+.nextCase { font-size: 1.6rem; }
+@media (max-width: 900px) { .agentGrid, .metrics { grid-template-columns: repeat(2, 1fr); } .buckets { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .page { padding: 3rem 1.2rem; } .page > section { margin-block: 4rem; } .agentGrid, .workflow, .metrics, .glossary { grid-template-columns: 1fr; } .next, .contact { padding: 1.2rem; } }

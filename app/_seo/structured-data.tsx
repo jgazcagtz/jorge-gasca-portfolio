@@ -84,6 +84,13 @@ function personNode(locale: Locale) {
       "AI workflows",
       "Responsive QA",
       "Web/API delivery",
+      "Multi-agent systems",
+      "AI orchestration",
+      "Agentic workflows",
+      "Context engineering",
+      "Developer tooling",
+      "Automated QA",
+      "Applied AI engineering",
     ],
     contactPoint: {
       "@type": "ContactPoint",

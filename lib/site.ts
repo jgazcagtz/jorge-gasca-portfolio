@@ -93,4 +93,9 @@ export const SHARED_ANCHOR_IDS = [
   "cv-versions",
   "limitations",
   "technology",
+  "architecture",
+  "verification",
+  "engineering",
+  "role",
+  "glossary",
 ] as const;

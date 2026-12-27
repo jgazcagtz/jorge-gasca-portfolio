@@ -98,10 +98,12 @@ function GiantWord({ text, align }: { text: string; align?: "left" }) {
 
 const cardContext: Record<Locale, Partial<Record<CaseStudy["slug"], string>>> = {
   en: {
+    aseo: "Four defined agent roles with public regression evidence: 167/167 E2E tests passed before and after merge; source is private.",
     zentix: "The screenshot shows a sample conversation and its channels, not private CRM actions. I kept those behind sign-in.",
     ordenai: "A restaurant needs one queue even when orders arrive through different channels. The walkthrough follows a sample order, not a live service shift.",
   },
   es: {
+    aseo: "Cuatro roles de agentes definidos con evidencia pública: 167/167 pruebas E2E aprobadas antes y después de integrar; código privado.",
     zentix: "La captura muestra una conversación de ejemplo y sus canales. Dejé las acciones privadas del CRM detrás del inicio de sesión.",
     ordenai: "Aunque los pedidos lleguen por distintos canales, cocina necesita una sola fila. El recorrido sigue un pedido de ejemplo, no un turno real.",
   },
