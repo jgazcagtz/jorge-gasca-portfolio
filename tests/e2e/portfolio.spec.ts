@@ -11,6 +11,7 @@ const slugs = [
   "pizzago",
   "musas-beauty",
   "ixeli",
+  "aseo",
 ] as const;
 
 // The studies listed in the home work section. Zentix Office is withdrawn
@@ -24,6 +25,7 @@ const listedSlugs = [
   "hablaya",
   "tonalli-ai",
   "pizzago",
+  "aseo",
 ] as const;
 
 const localizedRoutes = [
@@ -49,6 +51,7 @@ const productNames = {
   pizzago: "PizzaGo",
   "musas-beauty": "Musas Care & Body",
   ixeli: "Ixeli Mission Control",
+  aseo: "ASEO",
 } as const;
 
 const chapterIds = [

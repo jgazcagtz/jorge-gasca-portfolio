@@ -132,13 +132,13 @@ for (const viewport of [
   });
 }
 
-test("home lists eight projects in three numbered sets and never the withdrawn one", async ({
+test("home lists nine projects in three numbered sets and never the withdrawn one", async ({
   page,
 }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
   const section = page.locator("#work");
-  await expect(section.locator("article")).toHaveCount(8);
+  await expect(section.locator("article")).toHaveCount(9);
   await expect(section.locator('article[data-product="zentix-office"]')).toHaveCount(0);
   await expect(page.locator('main a[href*="zentix-office"]')).toHaveCount(0);
 
@@ -162,6 +162,7 @@ test("home lists eight projects in three numbered sets and never the withdrawn o
     "hablaya",
     "tonalli-ai",
     "pizzago",
+    "aseo",
   ]);
   // The web-development set uses the wide card variant.
   expect(order.filter(([slug]) => slug === "musas-beauty" || slug === "ixeli").map(([, , variant]) => variant)).toEqual([
@@ -170,10 +171,10 @@ test("home lists eight projects in three numbered sets and never the withdrawn o
   ]);
 
   // The project count in the hero caption is derived from the listed studies.
-  await expect(page.getByText("8 projects. Clear ownership. Honest evidence.")).toHaveCount(1);
+  await expect(page.getByText("9 projects. Clear ownership. Honest evidence.")).toHaveCount(1);
 
   await page.goto("/es", { waitUntil: "domcontentloaded" });
-  await expect(page.getByText("8 proyectos. Responsabilidad clara. Evidencia honesta.")).toHaveCount(1);
+  await expect(page.getByText("9 proyectos. Responsabilidad clara. Evidencia honesta.")).toHaveCount(1);
   await expect(page.locator("#work")).toContainText("Desarrollo web");
 });
 
@@ -190,7 +191,7 @@ test("the withdrawn study stays published and is skipped by the next-case chain"
   await expect(page.locator('a[class*="nextCase"]')).toHaveAttribute("href", "/work/tonalli-ai");
 
   // The last listed study wraps back to the first.
-  await page.goto("/work/ixeli", { waitUntil: "domcontentloaded" });
+  await page.goto("/work/aseo", { waitUntil: "domcontentloaded" });
   await expect(page.locator('a[class*="nextCase"]')).toHaveAttribute("href", "/work/zentix");
 });
 
@@ -248,6 +249,7 @@ for (const locale of ["en", "es"] as const) {
       ["pizzago", "product-implementation"],
       ["musas-beauty", "customer-solutions"],
       ["ixeli", "ai-automation"],
+      ["aseo", "ai-automation"],
     ];
     for (const [slug, role] of expected) {
       await page.goto(`${prefix}/work/${slug}`, { waitUntil: "domcontentloaded" });

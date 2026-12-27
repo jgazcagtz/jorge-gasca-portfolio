@@ -56,6 +56,7 @@ const expectedLaunchSlugs = [
   "pizzago",
   "musas-beauty",
   "ixeli",
+  "aseo",
 ] as const;
 const locales = ["en", "es"] as const;
 const evidenceClassifications = [
@@ -102,10 +103,10 @@ describe("portfolio content contract", () => {
       "minitiendai",
       "ordenai",
     ]);
-    expect(caseStudies.filter((study) => !study.featured)).toHaveLength(6);
+    expect(caseStudies.filter((study) => !study.featured)).toHaveLength(7);
   });
 
-  it("lists eight studies on the home page in three groups and never an unlisted one", () => {
+  it("lists nine studies on the home page in three groups and never an unlisted one", () => {
     const { signature, web, more } = homeWorkGroups();
     expect(signature.map((study) => study.slug)).toEqual([
       "zentix",
@@ -117,6 +118,7 @@ describe("portfolio content contract", () => {
       "hablaya",
       "tonalli-ai",
       "pizzago",
+      "aseo",
     ]);
 
     // Zentix Office is withdrawn from the home section but stays published.
@@ -124,7 +126,7 @@ describe("portfolio content contract", () => {
     expect(listedCaseStudies.map((study) => study.slug)).not.toContain(
       "zentix-office",
     );
-    expect(listedCaseStudies).toHaveLength(8);
+    expect(listedCaseStudies).toHaveLength(9);
     expect(
       [...signature, ...web, ...more].map((study) => study.slug).sort(),
     ).toEqual(listedCaseStudies.map((study) => study.slug).sort());
@@ -135,7 +137,8 @@ describe("portfolio content contract", () => {
     }
     // A withdrawn study does not break the chain around it.
     expect(getNextCaseStudy("hablaya").slug).toBe("tonalli-ai");
-    expect(getNextCaseStudy("ixeli").slug).toBe("zentix");
+    expect(getNextCaseStudy("ixeli").slug).toBe("aseo");
+    expect(getNextCaseStudy("aseo").slug).toBe("zentix");
   });
 
   it("gives the web-development projects honest stages, evidence, and no walkthrough", () => {

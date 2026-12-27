@@ -408,6 +408,30 @@
       "publicUseApproved": true,
       "privacyReviewed": true,
       "publicationBasis": "owner-authorized-portfolio-evidence"
+    },
+    {
+      "id": "aseo-desktop",
+      "assetId": "aseo-desktop",
+      "src": "/evidence/aseo/aseo-desktop.png",
+      "format": "png",
+      "mimeType": "image/png",
+      "sha256": "a9947c382ad93514a43f1891ff8fad14dcb1d825f72d40af3465c50c9fc1645f",
+      "bytes": 74092,
+      "publicUseApproved": true,
+      "privacyReviewed": true,
+      "publicationBasis": "owner-authorized-portfolio-evidence"
+    },
+    {
+      "id": "aseo-mobile",
+      "assetId": "aseo-mobile",
+      "src": "/evidence/aseo/aseo-mobile.png",
+      "format": "png",
+      "mimeType": "image/png",
+      "sha256": "b45b7a74ef680c2bf0fdba8fee47600b8d639176af6f13fb02f67d7fa7397f4a",
+      "bytes": 35809,
+      "publicUseApproved": true,
+      "privacyReviewed": true,
+      "publicationBasis": "owner-authorized-portfolio-evidence"
     }
   ]
 }

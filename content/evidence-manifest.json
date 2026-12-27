@@ -530,6 +530,42 @@
       "privacyReviewed": true,
       "privacyApproval": "approved-for-public-portfolio",
       "caveat": "Schematic drawn from the project's repository structure, not a screenshot. The panel is private and authenticated, so its interface is not published."
+    },
+    {
+      "id": "aseo-desktop",
+      "product": "ASEO",
+      "stage": "Internal engineering system · Private source",
+      "captureUrl": "schematic:aseo-architecture",
+      "kind": "image",
+      "evidenceType": "diagram",
+      "classification": "diagram",
+      "src": "/evidence/aseo/aseo-desktop.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "captureDate": "2026-12-26",
+      "privacyReviewed": true,
+      "privacyApproval": "approved-for-public-portfolio",
+      "caveat": "Schematic — not a screenshot"
+    },
+    {
+      "id": "aseo-mobile",
+      "product": "ASEO",
+      "stage": "Internal engineering system · Private source",
+      "captureUrl": "schematic:aseo-architecture",
+      "kind": "image",
+      "evidenceType": "diagram",
+      "classification": "diagram",
+      "src": "/evidence/aseo/aseo-mobile.png",
+      "viewport": {
+        "width": 390,
+        "height": 693
+      },
+      "captureDate": "2026-12-26",
+      "privacyReviewed": true,
+      "privacyApproval": "approved-for-public-portfolio",
+      "caveat": "Schematic — not a screenshot"
     }
   ],
   "lastUpdated": "2026-12-01"

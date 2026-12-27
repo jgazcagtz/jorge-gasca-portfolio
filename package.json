@@ -13,7 +13,7 @@
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:content": "vitest run tests/content.test.ts && node --test tests/availability.test.mjs",
+    "test:content": "vitest run tests/content.test.ts tests/aseo.test.ts && node --test tests/availability.test.mjs",
     "cv:pdf": "node scripts/generate-cv-pdfs.mjs",
     "test:cv": "node scripts/verify-cv-pdfs.mjs",
     "test:links": "node scripts/check-external-links.mjs",

@@ -1,0 +1,20 @@
+.root { color: var(--text-primary); }
+.legend { font-weight: 650; margin-top: 2rem; }
+.agents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.agent { display: flex; flex-direction: column; gap: .6rem; min-height: 44px; padding: 1.3rem; border: 2px solid var(--border-strong); border-radius: 1rem; background: var(--surface-raised); color: var(--text-primary); text-align: left; font: inherit; cursor: pointer; }
+.agent strong { font-size: 1.2rem; }
+.agent[aria-pressed="true"] { border-color: var(--text-primary); box-shadow: inset 0 0 0 2px var(--text-primary); }
+.agent[data-active="true"], .workflow li[data-active="true"] { background: color-mix(in srgb, var(--accent-cyan) 12%, var(--surface-raised)); }
+.agent:focus-visible, .root summary:focus-visible { outline: 3px solid var(--text-primary); outline-offset: 5px; }
+.kind { display: block; font-size: .78rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.marker { display: block; font-size: .8rem; font-weight: 650; border-left: 3px solid currentColor; padding-left: .5rem; }
+.workflow { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; padding: 0; }
+.workflow li { min-width: 0; padding: 1rem; border: 1px dashed var(--border-strong); border-radius: .2rem; background: var(--surface-raised); }
+.workflow strong { display: block; margin-top: .4rem; }
+.workflow p { font-size: .9rem; }
+.explorer { border: 1px solid var(--border-strong); border-radius: 1rem; padding: 1.5rem; margin-block: 2rem; background: var(--surface-raised); }
+.explorer h3 { margin-top: 0; }
+.explorer h4 { font-size: 1.15rem; margin-bottom: .5rem; }
+.explorer dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.5rem; }
+@media (prefers-reduced-motion: no-preference) { .agent { transition: background-color 160ms ease, border-color 160ms ease; } .workflow li { transition: background-color 160ms ease; } }
+@media (max-width: 650px) { .agents, .workflow, .explorer dl { grid-template-columns: 1fr; } .explorer { padding: 1rem; } }

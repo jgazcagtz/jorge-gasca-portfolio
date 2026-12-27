@@ -4,6 +4,7 @@ import {
   caseStudyStructuredData,
   StructuredData,
 } from "@/app/_seo/structured-data";
+import { AseoCaseStudyPage } from "@/components/aseo-case-study-page";
 import { CaseStudyPage } from "@/components/case-study-page";
 import { SiteShell } from "@/components/site-shell";
 import { caseStudySlugs, getCaseStudy } from "@/lib/case-studies";
@@ -30,7 +31,7 @@ export default async function SpanishCaseStudy({ params }: Props) {
   return (
     <SiteShell locale="es" alternateHref={`/work/${study.slug}`}>
       <StructuredData data={caseStudyStructuredData("es", study)} />
-      <CaseStudyPage locale="es" study={study} />
+      {study.slug === "aseo" ? <AseoCaseStudyPage locale="es" /> : <CaseStudyPage locale="es" study={study} />}
     </SiteShell>
   );
 }
